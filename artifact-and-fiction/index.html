@@ -45,7 +45,12 @@ a{color:inherit}
 #dots button i{width:4px;height:4px;border-radius:50%;background:#a2a9b1;transition:all .2s}
 #dots button:hover i{background:var(--ink)}
 #dots button.on i{width:10px;height:10px;background:var(--ink)}
-#dialcap{margin:2px 0 0;font-size:13px;color:#72777d;min-height:18px}
+#door{display:inline-flex;margin-top:10px;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px}
+#door button{height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
+#door button svg{width:13px;height:13px}
+#door button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04)}
+#door button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+#dots[aria-disabled=true]{opacity:.35}
 #tip{margin:10px auto 0;max-width:420px;font-size:13px;color:var(--mute);display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #tip[hidden]{display:none}
 #tip span{background:#f1f2f3;border-radius:999px;padding:4px 10px}
@@ -94,7 +99,8 @@ a{color:inherit}
 .pin i{position:absolute;inset:3px;background:#fff;border:1px solid #202122;box-shadow:1px 1px 0 #202122}
 .fr:hover .pin,.fr.pinned .pin{opacity:1}
 .fr.pinned .pin i{background:var(--red)}
-.fr.drift .th,.fr.drift .tx{opacity:.82}
+.fr.drift .th,.fr.drift .tx{border-style:dashed;border-color:#a2a9b1}
+.fr.drift[data-via]::after{content:attr(data-via);position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;font:italic 15px var(--serif);color:#72777d;white-space:nowrap}
 
 #mark{position:fixed;left:16px;top:16px;z-index:20;padding:10px 16px 11px;border-radius:14px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 #mark h1{margin:0;font:400 30px/1 var(--serif)}
@@ -161,7 +167,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <div id="search">
       <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="Type a word or a phrase" aria-label="Search the archive" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
       <div id="dots" role="slider" tabindex="0" aria-label="Scientific to poetic" aria-valuemin="0" aria-valuemax="8"><span class="end">scientific</span><span id="dotrow"></span><span class="end">poetic</span></div>
-      <div id="dialcap"></div>
+      <div id="door" role="group" aria-label="Who comes to the wall"><button type="button" data-door="0" aria-pressed="false"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="1.5" width="8" height="11" rx="1"/><circle cx="8.6" cy="7.4" r=".7" fill="currentColor" stroke="none"/></svg>Only the word</button><button type="button" data-door="1" aria-pressed="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 12.5V1.5h8v11"/><path d="M3 1.5l5 1.6v10.4L3 12.5"/></svg>Strangers welcome</button></div>
       <div id="status">Opening the archive…</div>
       <div id="tip" hidden><span>Drag anything</span><span>Click a frame to open it</span><span>Place two side by side to connect them</span></div>
     </div>
@@ -203,8 +209,8 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <h2>artifact-and-fiction</h2>
     <p>Every archive is part artifact, part fiction: the objects are real, and the order we put them in is a story. This wall lets you write that story.</p>
     <p>Type a word or a short phrase, like <i>moon over water</i>, and the archive answers with photographs, museum objects, old maps, definitions and Wikipedia articles. The closest matches gather around the search field in large frames; looser ones spiral outward on the golden angle a sunflower uses to pack its seeds.</p>
-    <h3>Scientific to poetic</h3>
-    <p>At the scientific end you get only fragments that contain the word itself: exact, literal matches. Move toward poetic and the wall widens: first to related words, then to words it brings to mind, then to its opposites. The words used are listed under the search field.</p>
+    <h3>Strangers and the dial</h3>
+    <p>Direct matches, fragments that contain your word, always sit at the center. With the door open, strangers arrive too: fragments found through a related word, shown in dashed frames in the outer ring, each with the word that brought it. The dial decides how far they travel, from near relatives at the scientific end to associations and opposites at the poetic end. Close the door to keep only the word itself.</p>
     <h3>Ideas built into the wall</h3>
     <ul>
       <li><b>Aby Warburg's picture atlas.</b> Place one fragment right beside another. If they share a word or a date, a line appears naming it.</li>
@@ -278,9 +284,11 @@ const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scal
 const DOTS=9,dotRow=$('#dotrow');
 dotRow.innerHTML=Array.from({length:DOTS},(_,k)=>`<button type="button" tabindex="-1" data-k="${k}" aria-label="${k===0?'Most scientific':k===DOTS-1?'Most poetic':'Step '+(k+1)}"><i></i></button>`).join('');
 const dialK=()=>Math.round(dialV/100*(DOTS-1));
-const DCAP=['exact matches only','exact matches only','exact matches only','plus related words','plus related words','plus things it brings to mind','plus things it brings to mind','plus opposites','plus opposites'];
-const paintDots=()=>{const k=dialK();$('#dialcap').textContent=DCAP[k];dotRow.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#dots').setAttribute('aria-valuenow',k);$('#dots').setAttribute('aria-valuetext',k<3?'scientific':k>5?'poetic':'in between')};paintDots();
+let door=store.get('door',1);
+const paintDoor=()=>{document.querySelectorAll('#door button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.door===door)));$('#dots').setAttribute('aria-disabled',String(!door));$('#dots').title=door?'How far strangers may travel: near relatives at scientific, distant ones at poetic':'Open the door to let indirect matches in'};
+const paintDots=()=>{const k=dialK();dotRow.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#dots').setAttribute('aria-valuenow',k);$('#dots').setAttribute('aria-valuetext',k<3?'scientific':k>5?'poetic':'in between')};paintDots();paintDoor();
 const setDial=k=>{k=Math.max(0,Math.min(DOTS-1,k));const v=Math.round(k/(DOTS-1)*100);if(v===dialV)return;dialV=v;store.set('dial',v);paintDots();if(query)search(query,{home:true})};
+$('#door').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.door;if(v===door)return;door=v;store.set('door',v);paintDoor();if(query)search(query,{home:true})});
 dotRow.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDial(+b.dataset.k)});
 $('#dots').addEventListener('keydown',e=>{const k=dialK();if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();setDial(k+1)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setDial(k-1)}});
 
@@ -317,15 +325,15 @@ const assocCache=new Map();
 const ABLOCK=/^(\w+ing|parties|party|plot|plots|things?|stuff|ways?|times?|life|world|issues?|problems?|systems?|areas?|sides?|parts?|kinds?|types?|lots?|numbers?|levels?|roles?|copy|copies|writing|market|markets|offshore|illegal|crime|criminal|stolen|fraud|colou?red|clad|clothed|dressed|angry|ugly|dirty|evil|sinful|wicked|naughty|man|men|woman|women|people|person|persons|community|communities|students?|kids?|child|children|girls?|boys?|family|families|folks?|americans?|voters?|leaders?|youth|population|residents?|neighborhoods?|hair|eyes|skin|face|faces|body|bodies|lives|culture|history|churches|families|parents?|athletes?|players?|teams?|business|businesses|owners?|candidates?|officials?)$/;
 async function associations(q,k){
   const key=q+'|'+k;if(assocCache.has(key))return assocCache.get(key);
-  if(!clean(q)||k<3){assocCache.set(key,[]);return []}
-  const enc=encodeURIComponent(q),calls=[['ml',`https://api.datamuse.com/words?ml=${enc}&max=60&md=fp`,1],['jja',`https://api.datamuse.com/words?rel_jja=${enc}&max=40&md=fp`,.95]];
+  if(!clean(q)){assocCache.set(key,[]);return []}
+  const enc=encodeURIComponent(q),calls=[['ml',`https://api.datamuse.com/words?ml=${enc}&max=60&md=fp`,1]];if(k>=3)calls.push(['jja',`https://api.datamuse.com/words?rel_jja=${enc}&max=40&md=fp`,.95]);
   if(k>=5)calls.push(['trg',`https://api.datamuse.com/words?rel_trg=${enc}&max=40&md=fp`,.85]);
   if(k>=7)calls.push(['ant',`https://api.datamuse.com/words?rel_ant=${enc}&max=10&md=fp`,.75]);
   const qs=stem(q).slice(0,4),out=[];
   await Promise.all(calls.map(async([n,u,w])=>{try{const r=await fetchJSON(u,4000);
     const ok=r.filter(x=>{const tg=x.tags||[],f=+((tg.find(t=>t.startsWith('f:'))||'f:0').slice(2));return /^[a-z]{3,16}$/.test(x.word)&&!STOP.has(x.word)&&clean(x.word)&&!ABLOCK.test(x.word)&&f>=1&&!x.word.startsWith(qs)&&!tg.includes('prop')&&(n==='ant'||tg.includes('n'))&&!(tg.includes('v')&&tg.indexOf('v')<tg.indexOf('n'))&&INV.has(stem(x.word))});
     ok.sort((a,b)=>(b.score||0)-(a.score||0));ok.slice(0,n==='ant'?2:n==='ml'?4:6).forEach((x,j)=>out.push({t:x.word,w:w*(1-j/12),rel:n}))}catch(e){}}));
-  const seen=new Set(),res=out.filter(x=>!seen.has(x.t)&&seen.add(x.t)).sort((a,b)=>b.w-a.w).slice(0,k>=7?12:k>=5?10:6);
+  const seen=new Set(),res=out.filter(x=>!seen.has(x.t)&&seen.add(x.t)).sort((a,b)=>b.w-a.w).slice(0,k>=7?12:k>=5?10:k>=3?7:4);
   assocCache.set(key,res);return res;
 }
 
@@ -411,7 +419,7 @@ async function live(q,assoc,k){
   add('commons',commons(q,50,'bitmap','picture'),1,q);add('wikipedia',wikipedia(q),.75,q);add('wiktionary',wiktionary(T.length<=2?q.trim():coreWord),1.2,q);
   if(multi){add('commons',commons(coreWord,30,'bitmap','picture'),.8,'q:'+coreWord);add('met',met(coreWord,10),.75,'q:'+coreWord);add('aic',aic(coreWord,12),.75,'q:'+coreWord);add('rijks',rijks(coreWord,5),.75,'q:'+coreWord)}
   add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,6),.85,q);add('rijks',rijks(q,9),.95,q);add('wellcome',wellcome(q,24),.85,q);add('vam',vam(q,18),.9,q);
-  if(k>=3)assoc.slice(0,k>=7?3:2).forEach(a=>{add('commons',commons(a.t,14,'bitmap','picture'),.6*a.w,a.t);add('cma',cma(a.t,6),.5*a.w,a.t)});
+  if(assoc.length)assoc.slice(0,k>=7?3:2).forEach(a=>{add('commons',commons(a.t,14,'bitmap','picture'),.6*a.w,a.t);add('cma',cma(a.t,6),.5*a.w,a.t)});
   const finish=res=>{res.forEach(x=>{const isQ=x.tag===q||String(x.tag).startsWith('q:');const ts=stem(x.tag);x.r=x.r.filter(it=>x.src==='wiktionary'||(isQ?T.some(t=>it.st.has(t)):it.st.has(ts)))});
   SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});return res};
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
@@ -444,26 +452,30 @@ function rank(q,k,assoc,liveRes){
   const sc=new Map(),put=(it,v)=>{if(it&&!it.bad&&clean(it.t+' '+it.c)&&v>0)sc.set(it.id,Math.max(sc.get(it.id)||0,v))};
   const lit=scoreTerms(qst.map(t=>({t,w:1})));
   for(let i=0;i<N;i++){const it=ITEMS[i];if(lit[i]>0&&!(isText(it)&&it.k!=='definition'&&!qst.some(t=>it.ts.has(t))))put(it,score(it,lit[i]))}
-  if(assoc.length){const po=scoreTerms(assoc.map(a=>({t:a.t,w:a.w})));for(let i=0;i<N;i++){if(po[i]>.15&&!sc.has(ITEMS[i].id)&&!isText(ITEMS[i]))put(ITEMS[i],dd*.45*po[i]*arel(ITEMS[i]))}}
+  const si=new Map(),viaOf=it=>{for(const a of assoc){const t=stem(a.t);if(it.st.has(t))return a.t}return ''},puti=(it,v)=>{if(it&&!it.bad&&!isText(it)&&clean(it.t+' '+it.c)&&v>0&&!sc.has(it.id)){const w=viaOf(it);if(w){it.via=w;si.set(it.id,Math.max(si.get(it.id)||0,v))}}};
+  if(assoc.length){const po=scoreTerms(assoc.map(a=>({t:a.t,w:a.w})));for(let i=0;i<N;i++){if(po[i]>.15)puti(ITEMS[i],(.4+.6*po[i])*arel(ITEMS[i]))}}
   (liveRes||[]).forEach(({r,weight,tag})=>{const isQ=tag===q||String(tag).startsWith('q:');r.forEach((it,j)=>{if(!isQ&&isText(it))return;const pos=1-j/(r.length+8);if(isQ&&it.k==='article'&&!qst.some(t=>it.ts.has(t)))return;
-    const v=isQ?score(it,pos)*(weight>=.9?1:weight/.9*.95+.05):dd*.5*weight*(.6+.4*pos)*Math.max(.4,arel(it));put(it,v)})});
+    if(isQ)put(it,score(it,pos)*(weight>=.9?1:weight/.9*.95+.05));else puti(it,weight*(.6+.4*pos)*Math.max(.4,arel(it)))})});
+  for(const id of si.keys())if(sc.has(id))si.delete(id);
   if(multi){for(const [id,v] of sc){const it=BY.get(id);if(cov(it)<.99)sc.set(id,v*.72)}}
-  const arr=[...sc].sort((a,b)=>b[1]-a[1]);
+  const arr=[...sc].sort((a,b)=>b[1]-a[1]),arrI=[...si].sort((a,b)=>b[1]-a[1]);
+  const nInd=assoc.length?Math.min(arrI.length,Math.max(30,Math.min(80,200-arr.length))):0,dLimit=200-nInd;
   /* pick in order, but push back near-duplicates and over-represented sources */
   const cap={definition:2,article:8,fact:5},cnt={},bySrc={},chosen=[],cand=arr.slice(0,520).map(([id,v])=>({id,v,it:BY.get(id)}));
-  while(chosen.length<200&&cand.length){let best=-1,bv=-1;
+  const pick=(cand,limit)=>{const start=chosen.length;while(chosen.length-start<limit&&cand.length){let best=-1,bv=-1;
     for(let i=0;i<Math.min(cand.length,48);i++){const c=cand[i],it=c.it;let v=c.v;
       let dup=0;for(const ch of chosen){const jj=jac(it.ts,ch.it.ts);if(jj>=.75){dup+=1;if(ch.it.src===it.src)dup+=.5}else if(jj>=.5)dup+=.4;if(dup>=2)break}
       v-=.09*Math.min(2,dup);const ns=bySrc[it.src]||0;if(chosen.length<48&&ns>=10)v-=.05*(ns-9);
       if(v>bv){bv=v;best=i}}
     const c=cand.splice(best,1)[0],ck=cap[c.it.k];if(ck!==undefined){cnt[c.it.k]=(cnt[c.it.k]||0)+1;if(cnt[c.it.k]>ck)continue}
-    chosen.push(c);bySrc[c.it.src]=(bySrc[c.it.src]||0)+1}
-  let out=chosen.map(c=>c.id);
+    chosen.push(c);bySrc[c.it.src]=(bySrc[c.it.src]||0)+1}};
+  pick(cand,dLimit);const nD=chosen.length;pick(arrI.slice(0,300).map(([id,v])=>({id,v,it:BY.get(id)})),nInd);
+  const ind=chosen.slice(nD).map(c=>c.id);let out=chosen.slice(0,nD).map(c=>c.id);
   const head=[],srcRun={},left=out.slice();
   while(head.length<8&&left.length){let pick=left.findIndex(id=>{const it=BY.get(id);if(multi&&head.length<6&&cov(it)<.99&&left.some(j=>cov(BY.get(j))>=.99&&!isText(BY.get(j))))return false;if(isText(it)&&!(it.k==='definition'&&stem(it.t)===qs))return false;return (srcRun[it.src]||0)<3});if(pick<0)pick=left.findIndex(id=>!isText(BY.get(id)));if(pick<0)break;const id=left.splice(pick,1)[0];const s2=BY.get(id).src;srcRun[s2]=(srcRun[s2]||0)+1;head.push(id)}
-  out=[...head,...left];
+  out=[...head,...left];const matches=out.length;out=[...out,...ind];
   pool=arr.filter(([id])=>!out.includes(id)).slice(0,80).map(a=>a[0]);
-  return {out,matches:out.length};
+  return {out,matches,ind:ind.length};
 }
 
 /* ---------- frames ---------- */
@@ -514,7 +526,8 @@ function layoutOrbit(fs){
 function drawRings(list){
   const g=$('#rings');if(mode!=='orbit'||!list.length||!query){g.innerHTML='';return}
   const dist=o=>Math.hypot(o.x/1.35,o.y/.9),q=t=>Math.max(0,...list.filter(o=>o.f.tier===t).map(dist));
-  const rs=[[q('A')+60,'closest'],[q('B')+60,'related'],[q('C')+40,'distant']].filter(r=>r[0]>100);
+  const qd=d=>Math.max(0,...list.filter(o=>!!o.f.drift===d&&o.f.tier==='C').map(dist));const hasInd=list.some(o=>o.f.drift);
+  const rs=[[q('A')+60,'closest'],[q('B')+60,'related'],[(hasInd?qd(false):q('C'))+40,'distant'],...(hasInd?[[qd(true)+50,'distant relatives']]:[])].filter(r=>r[0]>100);
   const op=Math.max(0,1-Object.keys(pins).length*.14);
   g.innerHTML=rs.map(([r,l])=>`<ellipse cx="0" cy="0" rx="${r*1.35}" ry="${r*.9}" style="fill:none;stroke:#e6e7e9;opacity:${op}"/><text class="rl" x="0" y="${-r*.9-8}" text-anchor="middle" style="opacity:${op}">${l}</text>`).join('');
 }
@@ -523,7 +536,7 @@ function drawRings(list){
 function render(out,matches){
   const keep=new Set(out);
   [...W.values()].forEach(f=>{if(!f.pinned&&!keep.has(f.it.id))removeFrame(f)});
-  const fs=[];out.forEach((id,r)=>{const it=BY.get(id);if(!it)return;let f=W.get(id);const drift=r>=matches;if(f){if(!f.pinned)retier(f,r,drift)}else{f=makeFrame(it,r,drift);place(f,(Math.random()-.5)*60,(Math.random()-.5)*40)}f.touched=performance.now();if(!f.pinned)fs.push(f)});
+  const fs=[];out.forEach((id,r)=>{const it=BY.get(id);if(!it)return;let f=W.get(id);const drift=r>=matches;if(f){if(!f.pinned)retier(f,r,drift)}else{f=makeFrame(it,r,drift);place(f,(Math.random()-.5)*60,(Math.random()-.5)*40)}f.touched=performance.now();if(drift&&it.via)f.el.dataset.via='via '+it.via;else delete f.el.dataset.via;if(!f.pinned)fs.push(f)});
   mode==='borges'?layoutBorges(fs):mode==='tidy'?layoutTidy():layoutOrbit(fs);
   requestAnimationFrame(()=>fs.forEach((f,k)=>setTimeout(()=>{f.el.style.opacity=''},Math.min(k*6,700))));
 }
@@ -537,7 +550,7 @@ async function search(q,opts={}){
   let r=rank(q,k,[],[]);render(r.out,r.matches);if(!opts.home)home(true);
   $('#status').innerHTML=`<span class="live"></span>${r.matches} from the built-in archive. <span id="prog">Asking ${SOURCES.filter(s=>s.on).length} archives…</span>`;$('#tip').hidden=true;store.set('tipSeen',1);
   if(!r.matches)[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});
-  const assoc=k>=2?await associations(q,k):[];if(seq!==searchSeq)return;
+  const assoc=door?await associations(q,k):[];if(seq!==searchSeq)return;
   if(assoc.length){r=rank(q,k,assoc,[]);render(r.out,r.matches)}
   const L=await live(q,assoc,k);
   let lr=await L.early;if(seq!==searchSeq)return;
@@ -548,9 +561,9 @@ async function search(q,opts={}){
 }
 function status(q,m,assoc,lr){
   const srcs=lr?new Set(lr.filter(x=>x.r.length).map(x=>x.src)).size:0;
-  let s=m?`${m} ${m===1?'match':'matches'} from ${srcs+(m>0?1:0)} ${srcs?'sources':'source'}`:'Nothing in the archives matches that word yet. Try another, or move the dial toward poetic.';
+  const ni=[...W.values()].filter(f=>f.drift&&!f.pinned).length;let s=m?`${m} ${m===1?'match':'matches'} from ${srcs+(m>0?1:0)} ${srcs?'sources':'source'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct matches, but ${ni} distant relatives came`:'Nothing in the archives matches that yet. Try another word, or open the door to strangers.');
   const ws=assoc.slice(0,9),leap=null;
-  if(ws.length)s+=`<br>Also searching: `+ws.map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ')+(leap?`, and a leap to <span class="w" data-w="${esc(leap.t)}">${esc(leap.t)}</span>`:'');
+  if(ws.length)s+=`<br>Relatives found through: `+ws.map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ')+(leap?`, and a leap to <span class="w" data-w="${esc(leap.t)}">${esc(leap.t)}</span>`:'');
   $('#status').innerHTML=s;$('#srcN').textContent=SOURCES.filter(x=>x.on).length;
 }
 
@@ -642,7 +655,7 @@ view.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)zoo
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 view.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#search form,#dots,input,.pin,.play'))return;
+  if(e.target.closest('#search form,#dots,#door,input,.pin,.play'))return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){act={type:'pinch',d:dist2(),s:cam.s};return}
   const fe=e.target.closest('.fr');
