@@ -152,7 +152,7 @@ a{color:inherit}
     <svg id="lines" viewBox="-8000 -8000 16000 16000" aria-hidden="true"><g id="rings"></g><g id="pairs"></g><g id="cats"></g></svg>
     <div id="search">
       <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="Type a word or a short phrase" aria-label="Search the archive" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
-      <div id="dots" role="slider" tabindex="0" aria-label="Structural to poetic" aria-valuemin="0" aria-valuemax="8"><span class="end">structural</span><span id="dotrow"></span><span class="end">poetic</span></div>
+      <div id="dots" role="slider" tabindex="0" aria-label="Scientific to poetic" aria-valuemin="0" aria-valuemax="8"><span class="end">scientific</span><span id="dotrow"></span><span class="end">poetic</span></div>
       <div id="status">Opening the archive…</div>
     </div>
   </div>
@@ -193,8 +193,8 @@ a{color:inherit}
     <h2>artifact-and-fiction</h2>
     <p>Every archive is part artifact, part fiction: the objects are real, and the order we put them in is a story. This wall lets you write that story.</p>
     <p>Type a word or a short phrase, like <i>moon over water</i>, and the archive answers with photographs, museum objects, old maps, definitions and Wikipedia articles. The closest matches gather around the search field in large frames; looser ones spiral outward on the golden angle a sunflower uses to pack its seeds.</p>
-    <h3>Structural to poetic</h3>
-    <p>At the structural end you get only fragments that contain the word itself. Move toward poetic and the wall widens: first to related words, then to words it brings to mind, then to its opposites. The words used are listed under the search field.</p>
+    <h3>Scientific to poetic</h3>
+    <p>At the scientific end you get only fragments that contain the word itself: exact, literal matches. Move toward poetic and the wall widens: first to related words, then to words it brings to mind, then to its opposites. The words used are listed under the search field.</p>
     <h3>Ideas built into the wall</h3>
     <ul>
       <li><b>Aby Warburg's picture atlas.</b> Place one fragment right beside another. If they share a word or a date, a line appears naming it.</li>
@@ -266,9 +266,9 @@ const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scal
 
 /* ---------- the dotted dial ---------- */
 const DOTS=9,dotRow=$('#dotrow');
-dotRow.innerHTML=Array.from({length:DOTS},(_,k)=>`<button type="button" tabindex="-1" data-k="${k}" aria-label="${k===0?'Most structural':k===DOTS-1?'Most poetic':'Step '+(k+1)}"><i></i></button>`).join('');
+dotRow.innerHTML=Array.from({length:DOTS},(_,k)=>`<button type="button" tabindex="-1" data-k="${k}" aria-label="${k===0?'Most scientific':k===DOTS-1?'Most poetic':'Step '+(k+1)}"><i></i></button>`).join('');
 const dialK=()=>Math.round(dialV/100*(DOTS-1));
-const paintDots=()=>{const k=dialK();dotRow.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#dots').setAttribute('aria-valuenow',k);$('#dots').setAttribute('aria-valuetext',k<3?'structural':k>5?'poetic':'in between')};paintDots();
+const paintDots=()=>{const k=dialK();dotRow.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#dots').setAttribute('aria-valuenow',k);$('#dots').setAttribute('aria-valuetext',k<3?'scientific':k>5?'poetic':'in between')};paintDots();
 const setDial=k=>{k=Math.max(0,Math.min(DOTS-1,k));const v=Math.round(k/(DOTS-1)*100);if(v===dialV)return;dialV=v;store.set('dial',v);paintDots();if(query)search(query,{home:true})};
 dotRow.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDial(+b.dataset.k)});
 $('#dots').addEventListener('keydown',e=>{const k=dialK();if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();setDial(k+1)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setDial(k-1)}});
