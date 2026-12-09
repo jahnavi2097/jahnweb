@@ -368,7 +368,7 @@ async function cma(q,n){
   return (r.data||[]).filter(o=>o.images?.web?.url&&okImage((o.title||'')+' '+(o.type||''),o.type==='Photograph')).map(o=>{const w=o.images.web;return mk({id:'k'+o.id,k:'object',src:'Cleveland Museum of Art',t:o.title||'Untitled',c:[o.title,o.creation_date].filter(Boolean).join(', '),a:(o.creators&&o.creators[0]?.description||o.culture?.[0]||'').slice(0,70),d:o.creation_date||'',l:'CC0',u:safeUrl(o.url),s:safeUrl(w.url),L:safeUrl(o.images.print?.url||w.url),r:+w.width&&+w.height?w.width/w.height:0})});
 }
 async function loc(q,n){
-  const r=await fetchJSON(`https://www.loc.gov/maps/?q=${encodeURIComponent(q)}&fo=json&c=${n}`);
+  const r=await fetchJSON(`https://www.loc.gov/maps/?q=${encodeURIComponent(q)}&fo=json&c=${n}`,9000);
   return (r.results||[]).filter(o=>clean(strip(o.title))).map(o=>{const ims=(o.image_url||[]).filter(u=>/^https:/.test(u));if(!ims.length)return null;const pick=ims.find(u=>/#h=\d+&w=\d+/.test(u)&&/pct:12\.5/.test(u))||ims.find(u=>/#h=/.test(u))||ims[0];const big=ims.find(u=>/pct:25/.test(u))||pick;const m=pick.match(/#h=(\d+)&w=(\d+)/);
     return mk({id:'l'+hash(o.id||o.url),k:'map',src:'Library of Congress',t:strip(o.title).slice(0,120),c:[strip(o.title).replace(/\.$/,''),(o.date||'').slice(0,4)].filter(Boolean).join(', '),d:(o.date||'').slice(0,4),l:'Library of Congress',u:safeUrl(o.url),s:pick.split('#')[0],L:big.split('#')[0],r:m?(+m[2])/(+m[1]):0})}).filter(Boolean);
 }
@@ -410,12 +410,14 @@ async function live(q,assoc,k){
   const coreWord=core?(q.toLowerCase().split(/[^a-zà-ÿ0-9-]+/).find(w=>stem(w)===core)||core):null;
   add('commons',commons(q,50,'bitmap','picture'),1,q);add('wikipedia',wikipedia(q),.75,q);add('wiktionary',wiktionary(T.length<=2?q.trim():coreWord),1.2,q);
   if(multi){add('commons',commons(coreWord,30,'bitmap','picture'),.8,'q:'+coreWord);add('met',met(coreWord,10),.75,'q:'+coreWord);add('aic',aic(coreWord,12),.75,'q:'+coreWord);add('rijks',rijks(coreWord,5),.75,'q:'+coreWord)}
-  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,10),.85,q);add('rijks',rijks(q,9),.95,q);add('wellcome',wellcome(q,24),.85,q);add('vam',vam(q,18),.9,q);
+  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,6),.85,q);add('rijks',rijks(q,9),.95,q);add('wellcome',wellcome(q,24),.85,q);add('vam',vam(q,18),.9,q);
   if(k>=3)assoc.slice(0,k>=7?3:2).forEach(a=>{add('commons',commons(a.t,14,'bitmap','picture'),.6*a.w,a.t);add('cma',cma(a.t,6),.5*a.w,a.t)});
-  const res=await Promise.all(jobs);
-  res.forEach(x=>{const isQ=x.tag===q||String(x.tag).startsWith('q:');const ts=stem(x.tag);x.r=x.r.filter(it=>x.src==='wiktionary'||(isQ?T.some(t=>it.st.has(t)):it.st.has(ts)))});
-  SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});
-  return res;
+  const finish=res=>{res.forEach(x=>{const isQ=x.tag===q||String(x.tag).startsWith('q:');const ts=stem(x.tag);x.r=x.r.filter(it=>x.src==='wiktionary'||(isQ?T.some(t=>it.st.has(t)):it.st.has(ts)))});
+  SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});return res};
+  const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
+  const all=Promise.all(jobs).then(()=>finish(got.slice()));
+  const early=Promise.race([all,new Promise(r=>setTimeout(r,3200))]).then(()=>finish(got.slice()));
+  return {early,all,count:()=>got.length,total:jobs.length};
 }
 async function settleImages(items,ms=3500){
   await Promise.all(items.filter(it=>it.s&&!it.r).map(it=>new Promise(res=>{const im=new Image();const t=setTimeout(()=>{it.bad=true;res()},ms);im.onload=()=>{clearTimeout(t);it.r=im.naturalWidth/im.naturalHeight||1;res()};im.onerror=()=>{clearTimeout(t);it.bad=true;res()};im.referrerPolicy='no-referrer';im.src=it.s})));
@@ -537,9 +539,12 @@ async function search(q,opts={}){
   if(!r.matches)[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});
   const assoc=k>=2?await associations(q,k):[];if(seq!==searchSeq)return;
   if(assoc.length){r=rank(q,k,assoc,[]);render(r.out,r.matches)}
-  const lr=await live(q,assoc,k);if(seq!==searchSeq)return;
-  const fresh=lr.flatMap(x=>x.r);await settleImages(fresh);if(seq!==searchSeq)return;
+  const L=await live(q,assoc,k);
+  let lr=await L.early;if(seq!==searchSeq)return;
+  await settleImages(lr.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;
   r=rank(q,k,assoc,lr);render(r.out,r.matches);status(q,r.matches,assoc,lr);
+  const n0=lr.length;if(L.count()<L.total){const p=$('#prog');$('#status').insertAdjacentHTML('beforeend','<br><span id="late"><span class="live"></span>Still hearing from the slower archives…</span>');
+    const lr2=await L.all;if(seq!==searchSeq)return;const late=$('#late');late&&late.remove();if(lr2.length>n0){await settleImages(lr2.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;r=rank(q,k,assoc,lr2);render(r.out,r.matches);status(q,r.matches,assoc,lr2)}}
 }
 function status(q,m,assoc,lr){
   const srcs=lr?new Set(lr.filter(x=>x.r.length).map(x=>x.src)).size:0;
