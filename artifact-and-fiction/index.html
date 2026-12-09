@@ -27,7 +27,8 @@ a{color:inherit}
 #lines .rl{font:13px var(--sans);fill:#a2a9b1}
 #lines line{stroke:#72777d;stroke-width:1}
 #lines .wl{font:italic 18px var(--serif);fill:#202122;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
-#lines .cat{font:italic 30px var(--serif);fill:#202122;paint-order:stroke;stroke:#fff;stroke-width:8px}
+#lines .cc{font:22px var(--sans);fill:#72777d}
+#lines .cat{font:italic 44px var(--serif);fill:#202122;paint-order:stroke;stroke:#fff;stroke-width:8px}
 
 #search{position:absolute;left:0;top:0;width:460px;transform:translate(-50%,-50%);z-index:5000;text-align:center}
 #search form{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #a2a9b1;border-radius:999px;padding:6px 8px 6px 24px;box-shadow:0 14px 44px -14px rgba(0,0,0,.2);transition:border-color .2s,box-shadow .2s}
@@ -223,6 +224,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const strip=s=>{const d=document.createElement('div');d.innerHTML=String(s||'');return (d.textContent||'').replace(/\s+/g,' ').trim()};
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const tidy=t=>String(t||'').replace(/\s*[-–]?\s*\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{12,}\b/g,'').replace(/\s*\b(DPI|IMG|DSC)\s*[A-Z]?\b\s*[-–]?/g,' ').replace(/\s+([,.;:)])/g,'$1').replace(/\(\s*\)/g,'').replace(/\s{2,}/g,' ').replace(/[\s\-–]+$/,'').trim();
 const STOP=new Set("the and for with from that this was were are its his her their into onto over under about above below near also has have had not but who whom which what when where while than then them they there these those been being one two three four five six seven eight nine ten first second other some such more most very can could would should may might upon via per out off our your you yours mine ours here only just same each any all both few many much own it's photo photograph image picture view file jpg jpeg png wikimedia commons featured english using used left right front back side top bottom during center centre new old area city part known located called".split(' '));
 const stem=w=>{w=w.toLowerCase().replace(/[’']s$/,'').replace(/[^a-zà-ÿ0-9-]/g,'');if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>5&&/(ses|xes|ches|shes)$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);if(w.length>6&&w.endsWith('ing'))return w.slice(0,-3);if(w.length>5&&w.endsWith('ed'))return w.slice(0,-2);return w};
 const stems=t=>{const s=new Set();String(t||'').toLowerCase().split(/[^a-zà-ÿ0-9-]+/).forEach(w=>{const x=stem(w);if(x.length>2&&!STOP.has(x))s.add(x)});return s};
@@ -232,7 +234,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('aaf_'+k))??d}c
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const PEOPLE=/portrait|self-portrait|actor|actress|singer|politician|president|minister|footballer|player|athlete|musician|rapper|author|writer|governor|senator|mayor|wedding|bride|smiling|headshot|\b(he|she) (is|was)\b|\bborn\b/i;
 const GRAPHIC=/martyr|execution|corpse|dead body|killed|massacre|murder|lynch|casualt|wound|blood|nude|naked|crash|gun|rifle|pistol|weapon|bomb|explosion|slaughter/i;
-const HUMAN=/\b(man|men|woman|women|girl|girls|boy|boys|child|children|people|person|sitting|posing|wearing|family|couple|soldiers?|crowd|tourists?|workers?|dancers?|baby|farmers?|vendors?|monks?|nuns?|priests?|fishermen|fisherman|shepherds?|elders?|villagers?|watchman|sellers?|merchants?|guards?|artisans?|weavers?|potters?|craftsm[ae]n|pilgrims?|students?|portrait|also known as|was an? \w+ of)\b/i;
+const HUMAN=/\b(swimmers?|bathers?|surfers?|climbers?|hikers?|riders?|spectators?|visitors?|pedestrians?|man|men|woman|women|girl|girls|boy|boys|child|children|people|person|sitting|posing|wearing|family|couple|soldiers?|crowd|tourists?|workers?|dancers?|baby|farmers?|vendors?|monks?|nuns?|priests?|fishermen|fisherman|shepherds?|elders?|villagers?|watchman|sellers?|merchants?|guards?|artisans?|weavers?|potters?|craftsm[ae]n|pilgrims?|students?|portrait|also known as|was an? \w+ of)\b/i;
 const ART=/painting|oil on|drawing|sculpture|statue|engraving|illustration|fresco|mosaic|woodcut|lithograph|relief|manuscript|tapestry|carving|figurine|stained glass|miniature|print/i;
 const BLOCK=/\b(black\s+(?:african|americans?|m[ae]n|wom[ae]n|persons?|people|boys?|girls?|child\w*)|colou?red\s+(?:m[ae]n|wom[ae]n|people|persons?)|jihad\w*|crusade\w*|infidel\w*|satan\w*|devil\w*|demon\w*|nazi\w*|swastika\w*|hitler|fascis\w*|terror\w*|isis|kkk|racis\w*|slave\w*|genocid\w*|holocaust|massacre\w*|war|wars|warfare|wartime|battle\w*|army|armies|military|soldier\w*|troops?|bomb\w*|guns?|gunfire|rifles?|weapons?|missiles?|kill\w*|murder\w*|death|dead|deaths|corpse\w*|execut\w*|tortur\w*|prison\w*|police|riot\w*|protest\w*|politic\w*|election\w*|president\w*|propaganda|abortion\w*|sex|sexy|sexual\w*|nude\w*|naked|porn\w*|erotic\w*|drugs?|cocaine|heroin|suicid\w*|blood\w*|gore|negro\w*|blackamoor\w*|african-american|afro-american|ethnic\w*|races?|racial\w*|migrants?|refugees?|blasphem\w*|heretic\w*|islamis\w*|zionis\w*|antisemit\w*|caste|hate|hatred|insult\w*|slur\w*)\b/i;
 const clean=t=>!BLOCK.test(String(t||''));
@@ -277,7 +279,7 @@ async function load(){
   for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;$('#status').textContent=`Opening the archive… ${(got/1048576).toFixed(1)} MB`}
   const buf=new Uint8Array(got);let o=0;for(const c of chunks){buf.set(c,o);o+=c.length}
   const D=JSON.parse(new TextDecoder().decode(buf));
-  ITEMS=D.items.map(x=>{const it={id:x.id,k:x.k,t:x.t||'',c:x.c||'',a:x.a||'',l:x.l||'',pos:x.pos,n:x.n,local:true};
+  ITEMS=D.items.map(x=>{const it={id:x.id,k:x.k,t:tidy(x.t),c:tidy(x.c),a:x.a||'',l:x.l||'',pos:x.pos,n:x.n,local:true};
     if(x.f){it.src='Wikimedia Commons';it.s=commonsThumb(x.f,x.x,250);it.L=commonsThumb(x.f,x.x,960);it.r=x.r;it.u='https://commons.wikimedia.org/wiki/File:'+x.f.split('/').pop();if(!it.t)it.t=it.c}
     else{it.src=x.k==='definition'?'Wiktionary':'Wikipedia';it.u=(x.k==='definition'?'https://en.wiktionary.org/wiki/':'https://en.wikipedia.org/wiki/')+encodeURIComponent(String(x.t).replace(/ /g,'_'))}
     return it});
@@ -300,7 +302,7 @@ function scoreTerms(terms){
 
 /* ---------- associations (Datamuse) ---------- */
 const assocCache=new Map();
-const ABLOCK=/^(illegal|crime|criminal|stolen|fraud|colou?red|clad|clothed|dressed|angry|ugly|dirty|evil|sinful|wicked|naughty|man|men|woman|women|people|person|persons|community|communities|students?|kids?|child|children|girls?|boys?|family|families|folks?|americans?|voters?|leaders?|youth|population|residents?|neighborhoods?|hair|eyes|skin|face|faces|body|bodies|lives|culture|history|churches|families|parents?|athletes?|players?|teams?|business|businesses|owners?|candidates?|officials?)$/;
+const ABLOCK=/^(\w+ing|parties|party|plot|plots|things?|stuff|ways?|times?|life|world|issues?|problems?|systems?|areas?|sides?|parts?|kinds?|types?|lots?|numbers?|levels?|roles?|copy|copies|writing|market|markets|offshore|illegal|crime|criminal|stolen|fraud|colou?red|clad|clothed|dressed|angry|ugly|dirty|evil|sinful|wicked|naughty|man|men|woman|women|people|person|persons|community|communities|students?|kids?|child|children|girls?|boys?|family|families|folks?|americans?|voters?|leaders?|youth|population|residents?|neighborhoods?|hair|eyes|skin|face|faces|body|bodies|lives|culture|history|churches|families|parents?|athletes?|players?|teams?|business|businesses|owners?|candidates?|officials?)$/;
 async function associations(q,k){
   const key=q+'|'+k;if(assocCache.has(key))return assocCache.get(key);
   if(!clean(q)||k<3){assocCache.set(key,[]);return []}
@@ -316,7 +318,7 @@ async function associations(q,k){
 }
 
 /* ---------- live sources ---------- */
-const mk=(o)=>{o.st=stems([o.t,o.c,o.a].join(' '));o.ts=stems(o.t);BY.set(o.id,o);return o};
+const mk=(o)=>{o.t=tidy(o.t);o.c=tidy(o.c);o.st=stems([o.t,o.c,o.a].join(' '));o.ts=stems(o.t);BY.set(o.id,o);return o};
 async function commons(q,n,type,kind){
   const ft=type||'bitmap';const prop=ft==='bitmap'?'imageinfo&iiprop=url|extmetadata|size&iiurlwidth=500&iiextmetadatafilter=Artist|LicenseShortName|ImageDescription|ObjectName':'videoinfo&viprop=url|derivatives|extmetadata|size&viurlwidth=500&viextmetadatafilter=Artist|LicenseShortName|ImageDescription|ObjectName';
   const r=await fetchJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=${n}&gsrsearch=${encodeURIComponent(q+' filetype:'+ft+' incategory:Quality_images|Featured_pictures_on_Wikimedia_Commons')}&prop=${prop}`);
@@ -338,16 +340,6 @@ async function wiktionary(q){
   const r=await fetchJSON(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(q)}`);const e=(r.en||[])[0];if(!e)return[];
   const defs=(e.definitions||[]).map(d=>strip(d.definition)).filter(d=>d&&clean(d));if(!defs.length)return[];
   return [mk({id:'d_'+q,k:'definition',src:'Wiktionary',t:q,pos:(e.partOfSpeech||'').toLowerCase(),c:defs[0],c2:defs[1]||'',u:'https://en.wiktionary.org/wiki/'+encodeURIComponent(q)})];
-}
-async function wikiquote(q){
-  const s=await fetchJSON(`https://en.wikiquote.org/w/api.php?action=query&format=json&origin=*&list=search&srsearch=${encodeURIComponent(q)}&srlimit=3`);
-  const titles=(s.query?.search||[]).map(x=>x.title).slice(0,3);if(!titles.length)return[];
-  const r=await fetchJSON(`https://en.wikiquote.org/w/api.php?action=query&format=json&origin=*&prop=extracts&explaintext=1&exchars=6000&titles=${encodeURIComponent(titles.join('|'))}`);
-  const out=[];const qs=stem(q);
-  Object.values(r.query?.pages||{}).forEach(p=>{const lines=(p.extract||'').split('\n').map(x=>x.trim()).filter(Boolean);let best=null;
-    for(let i=0;i<lines.length-1;i++){const L=lines[i];if(L.startsWith('==')||L.length<40||L.length>230)continue;const nx=lines[i+1];if(nx.startsWith('=='))continue;const hit=stems(L).has(qs);if(!best||hit&&!best.hit)best={q:L,by:nx.length<140?nx:'',hit};if(best.hit)break}
-    if(best)out.push(mk({id:'q'+p.pageid+'_'+hash(best.q),k:'quote',src:'Wikiquote',t:p.title,c:best.q,by:best.by||p.title,u:'https://en.wikiquote.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_'))}))});
-  return out.slice(0,3);
 }
 async function met(q,n){
   const s=await fetchJSON(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&q=${encodeURIComponent(q)}`);
@@ -448,7 +440,7 @@ function layoutOrbit(fs){
   relax(list,90);list.forEach(o=>place(o.f,o.x,o.y));drawRings(list);
 }
 function drawRings(list){
-  const g=$('#rings');if(mode!=='orbit'||!list.length){g.innerHTML='';return}
+  const g=$('#rings');if(mode!=='orbit'||!list.length||!query){g.innerHTML='';return}
   const dist=o=>Math.hypot(o.x/1.35,o.y/.9),q=t=>Math.max(0,...list.filter(o=>o.f.tier===t).map(dist));
   const rs=[[q('A')+60,'closest'],[q('B')+60,'related'],[q('C')+40,'distant']].filter(r=>r[0]>100);
   const op=Math.max(0,1-Object.keys(pins).length*.14);
@@ -491,7 +483,7 @@ function status(q,m,assoc,lr){
 function intro(){
   const out=[];const used=new Set();while(out.length<90&&N){const it=ITEMS[Math.random()*N|0];if(used.has(it.id)||isText(it)||!clean(it.t+' '+it.c))continue;used.add(it.id);out.push(it.id)}
   render(out,90);
-  const defs=ITEMS.filter(x=>x.k==='definition');const tri=[0,1,2].map(()=>defs[Math.random()*defs.length|0]?.t||'lantern');
+  const defs=ITEMS.filter(x=>x.k==='definition');const tri=[...new Set(Array.from({length:12},()=>defs[Math.random()*defs.length|0]?.t).filter(Boolean))].slice(0,3);if(!tri.length)tri.push('lantern');
   $('#status').innerHTML='Type a word, or try '+tri.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(', ');
 }
 
@@ -526,17 +518,21 @@ const BORGES=[
  ['et cetera',()=>true]];
 function layoutBorges(fs){
   const left=new Set(fs.filter(f=>!f.pinned)),groups=[];for(const [name,test] of BORGES){const g=[...left].filter(test);g.forEach(f=>left.delete(f));if(g.length)groups.push({name,fs:g})}
-  const n=groups.length,R=Math.max(700,230*n);$('#rings').innerHTML='';const cats=[];
-  groups.forEach((g,k)=>{const a=k/n*Math.PI*2-Math.PI/2,cx=Math.cos(a)*R*1.2,cy=Math.sin(a)*R*.8;
-    const list=g.fs.map((f,m)=>{const r=88*Math.sqrt(m+1),th=m*GA;return {f,x:cx+r*Math.cos(th),y:cy+r*Math.sin(th),w:f.w,h:f.h}});
-    relax(list,60);list.forEach(o=>place(o.f,o.x,o.y));const top=Math.min(...list.map(o=>o.y-o.h/2),cy);cats.push(`<text class="cat" x="${cx}" y="${top-26}" text-anchor="middle">${esc(g.name)}</text>`)});
-  $('#cats').innerHTML=cats.join('');
+  const small=groups.filter(g=>g.fs.length<3&&g.name!=='et cetera');if(small.length){let etc=groups.find(g=>g.name==='et cetera');if(!etc){etc={name:'et cetera',fs:[]};groups.push(etc)}small.forEach(g=>{etc.fs.push(...g.fs);groups.splice(groups.indexOf(g),1)})}
+  const n=groups.length,R=Math.max(760,250*n);$('#rings').innerHTML='';const rings=[];
+  groups.forEach((g,k)=>{const a=k/n*Math.PI*2-Math.PI/2,cx=Math.cos(a)*R*1.25,cy=Math.sin(a)*R*.85;
+    const list=g.fs.map((f,m)=>{const r=90*Math.sqrt(m+1),th=m*GA;return {f,x:cx+r*Math.cos(th),y:cy+r*Math.sin(th),w:f.w,h:f.h}});
+    relax(list,60);list.forEach(o=>place(o.f,o.x,o.y));
+    const mx=list.reduce((s,o)=>s+o.x,0)/list.length,my=list.reduce((s,o)=>s+o.y,0)/list.length;
+    const rx=Math.max(180,...list.map(o=>Math.abs(o.x-mx)+o.w/2))+46,ry=Math.max(140,...list.map(o=>Math.abs(o.y-my)+o.h/2))+46;
+    const d=Math.hypot(mx,my)||1,ux=mx/d,uy=my/d;rings.push(`<line x1="${ux*290}" y1="${uy*120}" x2="${mx-ux*rx}" y2="${my-uy*ry}" style="stroke:#c8ccd1;stroke-width:1;stroke-dasharray:2 5"/><ellipse cx="${mx}" cy="${my}" rx="${rx}" ry="${ry}" style="fill:none;stroke:#d5d8dc;stroke-width:1"/><text class="cat" x="${mx}" y="${my-ry-14}" text-anchor="middle">${esc(g.name)}</text><text class="cc" x="${mx}" y="${my+ry+34}" text-anchor="middle">${g.fs.length} ${g.fs.length===1?'fragment':'fragments'}</text>`)});
+  $('#cats').innerHTML=rings.join('');
 }
 $('#borges').onclick=()=>{const fs=[...W.values()].filter(f=>!f.pinned);
   if(mode==='borges'){mode='orbit';$('#borges').textContent='Shuffle the categories';layoutOrbit(fs);return}
   mode='borges';$('#tidy').classList.remove('on');$('#borges').textContent='Back to the orbit';
   const head=BORGES.slice(0,-1),last=BORGES[BORGES.length-1];for(let i=head.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[head[i],head[j]]=[head[j],head[i]]}BORGES.splice(0,BORGES.length,...head,last);
-  layoutBorges(fs);cam.s=Math.min(cam.s,.38);home(true,true)};
+  layoutBorges(fs);fit([...W.values()])};
 
 /* ---------- tidy ---------- */
 function layoutTidy(){
