@@ -151,7 +151,7 @@ a{color:inherit}
   <div id="world">
     <svg id="lines" viewBox="-8000 -8000 16000 16000" aria-hidden="true"><g id="rings"></g><g id="pairs"></g><g id="cats"></g></svg>
     <div id="search">
-      <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="Type a word" aria-label="Search the archive" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
+      <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="Type a word or a short phrase" aria-label="Search the archive" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
       <div id="dots" role="slider" tabindex="0" aria-label="Structural to poetic" aria-valuemin="0" aria-valuemax="8"><span class="end">structural</span><span id="dotrow"></span><span class="end">poetic</span></div>
       <div id="status">Opening the archive…</div>
     </div>
@@ -160,7 +160,7 @@ a{color:inherit}
 
 <header id="mark"><h1>artifact-and-fiction</h1><p id="count">An archive that answers a word</p></header>
 <div id="top">
-  <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">7</b></button>
+  <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">10</b></button>
   <button class="chip" id="pinsBtn" type="button" aria-label="Show pinned fragments">Pinned <b id="pinN">0</b></button>
   <button class="chip" id="aboutBtn" type="button">About<span>&nbsp;this wall</span></button>
 </div>
@@ -192,7 +192,7 @@ a{color:inherit}
   <div class="panel"><div class="in">
     <h2>artifact-and-fiction</h2>
     <p>Every archive is part artifact, part fiction: the objects are real, and the order we put them in is a story. This wall lets you write that story.</p>
-    <p>Type a word and the archive answers with photographs, museum objects, old maps, definitions and Wikipedia articles. The closest matches gather around the search field in large frames; looser ones spiral outward on the golden angle a sunflower uses to pack its seeds.</p>
+    <p>Type a word or a short phrase, like <i>moon over water</i>, and the archive answers with photographs, museum objects, old maps, definitions and Wikipedia articles. The closest matches gather around the search field in large frames; looser ones spiral outward on the golden angle a sunflower uses to pack its seeds.</p>
     <h3>Structural to poetic</h3>
     <p>At the structural end you get only fragments that contain the word itself. Move toward poetic and the wall widens: first to related words, then to words it brings to mind, then to its opposites. The words used are listed under the search field.</p>
     <h3>Ideas built into the wall</h3>
@@ -205,7 +205,7 @@ a{color:inherit}
     <h3>How to move around</h3>
     <p>Drag the background to pan; pinch or use + and − to zoom. Drag frames anywhere. Click a frame to see it large.</p>
     <h3>Sources and credits</h3>
-    <p class="sm">Images: Wikimedia Commons featured and quality images, each with its creator and license; The Metropolitan Museum of Art, the Art Institute of Chicago and the Cleveland Museum of Art (public-domain and CC0 works only); Library of Congress maps. Text: Wikipedia and Wiktionary, CC BY-SA 4.0. Word associations: Datamuse.</p>
+    <p class="sm">Images: Wikimedia Commons featured and quality images, each with its creator and license; The Metropolitan Museum of Art, the Art Institute of Chicago, the Cleveland Museum of Art and the Rijksmuseum (public-domain and CC0 works only); the Wellcome Collection (public-domain and openly licensed works only); the Victoria and Albert Museum (images used under its non-commercial terms); Library of Congress maps. Text: Wikipedia and Wiktionary, CC BY-SA 4.0. Word associations: Datamuse.</p>
     <p class="sm">A personal, non-commercial project. Photographs of identifiable people, and images or words about violence, war, politics, sex and other charged subjects, are filtered out. Filters aren't perfect: if you see something that shouldn't be here, or something here is yours and you'd like it removed, <a href="https://github.com/jahnavi2097/jahnweb/issues/new" target="_blank" rel="noopener">say so on GitHub</a> and it will come down.</p>
   </div></div>
 </div>
@@ -228,6 +228,7 @@ const tidy=t=>String(t||'').replace(/\s*[-–]?\s*\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z
 const STOP=new Set("the and for with from that this was were are its his her their into onto over under about above below near also has have had not but who whom which what when where while than then them they there these those been being one two three four five six seven eight nine ten first second other some such more most very can could would should may might upon via per out off our your you yours mine ours here only just same each any all both few many much own it's photo photograph image picture view file jpg jpeg png wikimedia commons featured english using used left right front back side top bottom during center centre new old area city part known located called".split(' '));
 const stem=w=>{w=w.toLowerCase().replace(/[’']s$/,'').replace(/[^a-zà-ÿ0-9-]/g,'');if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>5&&/(ses|xes|ches|shes)$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);if(w.length>6&&w.endsWith('ing'))return w.slice(0,-3);if(w.length>5&&w.endsWith('ed'))return w.slice(0,-2);return w};
 const stems=t=>{const s=new Set();String(t||'').toLowerCase().split(/[^a-zà-ÿ0-9-]+/).forEach(w=>{const x=stem(w);if(x.length>2&&!STOP.has(x))s.add(x)});return s};
+const qterms=q=>[...new Set(String(q).toLowerCase().split(/[^a-zà-ÿ0-9-]+/).map(stem).filter(x=>x.length>2&&!STOP.has(x)))];
 const words=t=>esc(t).split(/(\s+)/).map(tok=>{const raw=tok.replace(/&[a-z#0-9]+;/gi,'').replace(/[^A-Za-zÀ-ÿ'-]/g,'');return raw.length>3&&!STOP.has(raw.toLowerCase())?`<span class="w" data-w="${esc(raw.toLowerCase())}">${tok}</span>`:tok}).join('');
 const toast=(m,ms=2600)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),ms)};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('aaf_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('aaf_'+k,JSON.stringify(v))}catch(e){}}};
@@ -258,7 +259,7 @@ const W=new Map();
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',38),pool=[],zTop=10,searchSeq=0;
 const SOURCES=[
  {id:'commons',name:'Wikimedia Commons',on:true,n:0},{id:'wikipedia',name:'Wikipedia',on:true,n:0},{id:'wiktionary',name:'Wiktionary',on:true,n:0},
- {id:'met',name:'The Metropolitan Museum of Art',on:true,n:0},{id:'aic',name:'Art Institute of Chicago',on:true,n:0},{id:'cma',name:'Cleveland Museum of Art',on:true,n:0},{id:'loc',name:'Library of Congress maps',on:true,n:0}];
+ {id:'met',name:'The Metropolitan Museum of Art',on:true,n:0},{id:'aic',name:'Art Institute of Chicago',on:true,n:0},{id:'cma',name:'Cleveland Museum of Art',on:true,n:0},{id:'loc',name:'Library of Congress maps',on:true,n:0},{id:'rijks',name:'Rijksmuseum',on:true,n:0},{id:'wellcome',name:'Wellcome Collection',on:true,n:0},{id:'vam',name:'Victoria and Albert Museum',on:true,n:0}];
 const savedSrc=store.get('src',{});SOURCES.forEach(s=>{if(s.id in savedSrc)s.on=savedSrc[s.id]});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
 const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`};applyCam();
@@ -288,7 +289,7 @@ async function load(){
   VOCAB=[...INV.keys()];
   ITEMS.forEach(it=>String(it.t+' '+it.c).toLowerCase().split(/[^a-z]+/).forEach(w=>{const s=stem(w);if(w.length>3&&!RAW.has(s))RAW.set(s,w)}));
   const ni=ITEMS.filter(x=>!isText(x)).length;
-  $('#count').textContent=`${ni.toLocaleString()} images built in, plus live search of 7 archives`;
+  $('#count').textContent=`${ni.toLocaleString()} images built in, plus live search of 10 archives`;
 }
 
 /* ---------- local scoring ---------- */
@@ -311,7 +312,7 @@ async function associations(q,k){
   if(k>=7)calls.push(['ant',`https://api.datamuse.com/words?rel_ant=${enc}&max=10&md=fp`,.75]);
   const qs=stem(q).slice(0,4),out=[];
   await Promise.all(calls.map(async([n,u,w])=>{try{const r=await fetchJSON(u,4000);
-    const ok=r.filter(x=>{const tg=x.tags||[],f=+((tg.find(t=>t.startsWith('f:'))||'f:0').slice(2));return /^[a-z]{3,16}$/.test(x.word)&&!STOP.has(x.word)&&clean(x.word)&&!ABLOCK.test(x.word)&&f>=1&&!x.word.startsWith(qs)&&!tg.includes('prop')&&(n==='ant'||tg.includes('n'))&&INV.has(stem(x.word))});
+    const ok=r.filter(x=>{const tg=x.tags||[],f=+((tg.find(t=>t.startsWith('f:'))||'f:0').slice(2));return /^[a-z]{3,16}$/.test(x.word)&&!STOP.has(x.word)&&clean(x.word)&&!ABLOCK.test(x.word)&&f>=1&&!x.word.startsWith(qs)&&!tg.includes('prop')&&(n==='ant'||tg.includes('n'))&&!(tg.includes('v')&&tg.indexOf('v')<tg.indexOf('n'))&&INV.has(stem(x.word))});
     ok.sort((a,b)=>(b.score||0)-(a.score||0));ok.slice(0,n==='ant'?2:n==='ml'?4:6).forEach((x,j)=>out.push({t:x.word,w:w*(1-j/12),rel:n}))}catch(e){}}));
   const seen=new Set(),res=out.filter(x=>!seen.has(x.t)&&seen.add(x.t)).sort((a,b)=>b.w-a.w).slice(0,k>=7?12:k>=5?10:6);
   assocCache.set(key,res);return res;
@@ -360,13 +361,48 @@ async function loc(q,n){
   return (r.results||[]).filter(o=>clean(strip(o.title))).map(o=>{const ims=(o.image_url||[]).filter(u=>/^https:/.test(u));if(!ims.length)return null;const pick=ims.find(u=>/#h=\d+&w=\d+/.test(u)&&/pct:12\.5/.test(u))||ims.find(u=>/#h=/.test(u))||ims[0];const big=ims.find(u=>/pct:25/.test(u))||pick;const m=pick.match(/#h=(\d+)&w=(\d+)/);
     return mk({id:'l'+hash(o.id||o.url),k:'map',src:'Library of Congress',t:strip(o.title).slice(0,120),c:[strip(o.title).replace(/\.$/,''),(o.date||'').slice(0,4)].filter(Boolean).join(', '),d:(o.date||'').slice(0,4),l:'Library of Congress',u:safeUrl(o.url),s:pick.split('#')[0],L:big.split('#')[0],r:m?(+m[2])/(+m[1]):0})}).filter(Boolean);
 }
+const MED=/\b(surg\w*|dissect\w*|operat\w*|wound\w*|lesion\w*|tumou?r\w*|ulcer\w*|diseas\w*|syphil\w*|smallpox|plague|lepro\w*|cholera|amputat\w*|patients?|deform\w*|f(o|oe)etus\w*|embryo\w*|post-mortem|autopsy|cadaver\w*|madness|asylum\w*|lunatic\w*|insane|injur\w*|fractur\w*|skulls?|skeletons?|anatom\w*|venereal|genital\w*|childbirth|obstetric\w*|caesarean|vivisect\w*|freak\w*|monstros\w*)\b/i;
+async function wellcome(q,n){
+  const r=await fetchJSON(`https://api.wellcomecollection.org/catalogue/v2/images?query=${encodeURIComponent(q)}&pageSize=${n}&include=source.contributors`);
+  return (r.results||[]).map(o=>{const loc=(o.locations||[])[0]||o.thumbnail;const lic=loc?.license?.id;const t=strip(o.source?.title||'').slice(0,160);
+    if(!loc||!['pdm','cc-0','cc-by'].includes(lic)||!t||MED.test(t)||!okImage(t,false))return null;
+    const base=String(loc.url||'').replace(/\/info\.json$/,'');if(!/^https:\/\/iiif\.wellcomecollection\.org\//.test(base))return null;
+    const maker=(o.source?.contributors||[]).map(c=>c.agent?.label).filter(Boolean)[0]||'';
+    return mk({id:'wc'+o.id,k:'object',src:'Wellcome Collection',t,c:t,a:maker.slice(0,60),l:loc.license.label||'Public domain',u:'https://wellcomecollection.org/works/'+encodeURIComponent(o.source?.id||''),s:`${base}/full/400,/0/default.jpg`,L:`${base}/full/880,/0/default.jpg`,r:o.aspectRatio||0})}).filter(Boolean);
+}
+async function vam(q,n){
+  const r=await fetchJSON(`https://api.vam.ac.uk/v2/objects/search?q=${encodeURIComponent(q)}&images_exist=1&page_size=${n}`);
+  return (r.records||[]).filter(o=>!(o._warningTypes||[]).length&&o._images?._iiif_image_base_url).map(o=>{const t=(o._primaryTitle||o.objectType||'Object').slice(0,120);const cap=[t,o._primaryDate,o._primaryPlace].filter(Boolean).join(', ');
+    if(!okImage(cap+' '+(o.objectType||''),/photograph/i.test(o.objectType||'')))return null;const base=o._images._iiif_image_base_url;if(!/^https:\/\/framemark\.vam\.ac\.uk\//.test(base))return null;
+    const maker=o._primaryMaker?.name&&o._primaryMaker.name!=='Unknown'?o._primaryMaker.name:'';
+    return mk({id:'va'+o.systemNumber,k:'object',src:'Victoria and Albert Museum',t,c:cap,a:maker.slice(0,60),d:o._primaryDate||'',l:'Non-commercial use',u:'https://collections.vam.ac.uk/item/'+encodeURIComponent(o.systemNumber)+'/',s:base+'full/!400,400/0/default.jpg',L:base+'full/!880,880/0/default.jpg'})}).filter(Boolean);
+}
+let ldActive=0;const ldQ=[];const ld=u=>new Promise((res,rej)=>{const run=()=>{ldActive++;fetchJSON(u,8000).then(res,rej).finally(()=>{ldActive--;const n=ldQ.shift();n&&n()})};ldActive<4?run():ldQ.push(run)});
+const enName=d=>{const ns=(d.identified_by||[]).filter(x=>x.type==='Name');const en=ns.find(x=>(x.language||[]).some(l=>/english|300388277/i.test(JSON.stringify(l))))||ns[0];return en?String(en.content||''):''};
+async function rijks(q,n){
+  const s=await fetchJSON(`https://data.rijksmuseum.nl/search/collection?title=${encodeURIComponent(q)}&imageAvailable=true`);
+  const ids=(s.orderedItems||[]).map(x=>x.id).filter(u=>/^https:\/\/id\.rijksmuseum\.nl\/\d+$/.test(u)).slice(0,n);
+  const out=await Promise.allSettled(ids.map(async id=>{const o=await ld(id);const t=enName(o).slice(0,140);if(!t)return null;
+    const vi=(o.shows||[])[0]?.id;if(!vi)return null;const v=await ld(vi);const dob=(v.digitally_shown_by||[])[0]?.id;if(!dob)return null;const dg=await ld(dob);
+    const ap=((dg.access_point||[])[0]||{}).id||'';const m=ap.match(/^(https:\/\/iiif\.micr\.io\/[A-Za-z0-9]+)\//);if(!m)return null;
+    const tsp=JSON.stringify(o.produced_by?.timespan||{});const dm=tsp.match(/"content":\s*"([^"]{2,40})"/);const date=dm?dm[1]:'';
+    const mk2=JSON.stringify(o.produced_by||{}).match(/"@language":\s*"en",\s*"@value":\s*"([^"]{2,60})"/);const maker=mk2&&!/anonymous/i.test(mk2[1])&&/[A-Z]/.test(mk2[1])?mk2[1]:'';
+    if(!okImage(t,/photo/i.test(t)))return null;
+    const num=(o.identified_by||[]).find(x=>x.type==='Identifier')?.content||'';
+    return mk({id:'rk'+id.split('/').pop(),k:'object',src:'Rijksmuseum',t,c:[t,date].filter(Boolean).join(', '),a:maker,d:date,l:'Public domain',u:num?'https://www.rijksmuseum.nl/en/collection/'+encodeURIComponent(num):id,s:m[1]+'/full/400,/0/default.jpg',L:m[1]+'/full/880,/0/default.jpg'})}));
+  return out.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value);
+}
 async function live(q,assoc,k){
   const jobs=[];const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>({src,r,weight,tag})).catch(()=>({src,r:[],weight,tag})))};
-  add('commons',commons(q,50,'bitmap','picture'),1,q);add('wikipedia',wikipedia(q),.75,q);add('wiktionary',wiktionary(q),1.2,q);
-  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,10),.85,q);
+  const T=qterms(q),multi=T.length>1;
+  const core=multi?T.slice().sort((a,b)=>((INV.get(a)||[]).length||1e6)-((INV.get(b)||[]).length||1e6)||b.length-a.length)[0]:null;
+  const coreWord=core?(q.toLowerCase().split(/[^a-zà-ÿ0-9-]+/).find(w=>stem(w)===core)||core):null;
+  add('commons',commons(q,50,'bitmap','picture'),1,q);add('wikipedia',wikipedia(q),.75,q);add('wiktionary',wiktionary(T.length<=2?q.trim():coreWord),1.2,q);
+  if(multi){add('commons',commons(coreWord,30,'bitmap','picture'),.8,'q:'+coreWord);add('met',met(coreWord,10),.75,'q:'+coreWord);add('aic',aic(coreWord,12),.75,'q:'+coreWord);add('rijks',rijks(coreWord,5),.75,'q:'+coreWord)}
+  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,10),.85,q);add('rijks',rijks(q,9),.95,q);add('wellcome',wellcome(q,24),.85,q);add('vam',vam(q,18),.9,q);
   if(k>=3)assoc.slice(0,k>=7?3:2).forEach(a=>{add('commons',commons(a.t,14,'bitmap','picture'),.6*a.w,a.t);add('cma',cma(a.t,6),.5*a.w,a.t)});
   const res=await Promise.all(jobs);
-  res.forEach(x=>{const ts=stem(x.tag);x.r=x.r.filter(it=>it.st.has(ts)||x.src==='wiktionary')});
+  res.forEach(x=>{const isQ=x.tag===q||String(x.tag).startsWith('q:');const ts=stem(x.tag);x.r=x.r.filter(it=>x.src==='wiktionary'||(isQ?T.some(t=>it.st.has(t)):it.st.has(ts)))});
   SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});
   return res;
 }
@@ -376,19 +412,19 @@ async function settleImages(items,ms=3500){
 
 /* ---------- ranking ---------- */
 function rank(q,k,assoc,liveRes){
-  const dd=k/(DOTS-1),qw=q.split(/\s+/).filter(Boolean),qst=qw.map(stem),qs=qst[0]||'';
-  const rel=it=>{let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});return s/qst.length};
+  const dd=k/(DOTS-1),qst=qterms(q),qw=qst,qs=qst[0]||'',ql=q.toLowerCase().trim(),multi=qst.length>1;
+  const rel=it=>{if(!qst.length)return 0;let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});const cov=s/qst.length;const ph=multi&&String(it.t+' '+it.c).toLowerCase().includes(ql)?.25:0;return Math.min(1.25,(multi?cov**2.2:cov)+ph)};
   const arel=it=>{let s=0;assoc.forEach(a=>{const t=stem(a.t);if(it.ts.has(t))s=Math.max(s,a.w);else if(it.st.has(t))s=Math.max(s,a.w*.6)});return s};
   const sc=new Map(),put=(it,v)=>{if(it&&!it.bad&&clean(it.t+' '+it.c)&&v>0)sc.set(it.id,Math.max(sc.get(it.id)||0,v))};
   const lit=scoreTerms(qw.map(t=>({t,w:1})));
-  for(let i=0;i<N;i++){const it=ITEMS[i];if(lit[i]>0&&!(isText(it)&&it.k!=='definition'&&!qst.some(t=>it.ts.has(t))))put(it,.55+.35*lit[i]*rel(it))}
+  for(let i=0;i<N;i++){const it=ITEMS[i];if(lit[i]>0&&!(isText(it)&&it.k!=='definition'&&!qst.some(t=>it.ts.has(t))))put(it,(multi?.3:.55)+.45*lit[i]*rel(it)+(multi?.3*rel(it):0))}
   if(assoc.length){const po=scoreTerms(assoc.map(a=>({t:a.t,w:a.w})));for(let i=0;i<N;i++){if(po[i]>.15&&!sc.has(ITEMS[i].id)&&!isText(ITEMS[i]))put(ITEMS[i],dd*.5*po[i]*arel(ITEMS[i]))}}
-  (liveRes||[]).forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(!isQ&&isText(it))return;const pos=1-j/(r.length+8);if(isQ&&it.k==='article'&&!qst.some(t=>it.ts.has(t)))return;const v=isQ?(.5+.4*rel(it))*weight*(.7+.3*pos):dd*.55*weight*(.6+.4*pos)*Math.max(.4,arel(it));put(it,v)})});
+  (liveRes||[]).forEach(({r,weight,tag})=>{const isQ=tag===q||String(tag).startsWith('q:');r.forEach((it,j)=>{if(!isQ&&isText(it))return;const pos=1-j/(r.length+8);if(isQ&&it.k==='article'&&!qst.some(t=>it.ts.has(t)))return;const v=isQ?(multi?.25+.65*rel(it):.5+.4*rel(it))*weight*(.7+.3*pos):dd*.55*weight*(.6+.4*pos)*Math.max(.4,arel(it));put(it,v)})});
   const arr=[...sc].sort((a,b)=>b[1]-a[1]);
   const cap={definition:2,article:8,fact:5},cnt={},srcRun={};let out=[];
   for(const [id,v] of arr){const it=BY.get(id);const c=cap[it.k];if(c!==undefined){cnt[it.k]=(cnt[it.k]||0)+1;if(cnt[it.k]>c)continue}out.push(id);if(out.length>=200)break}
   const head=[];const left=out.slice();
-  while(head.length<8&&left.length){let pick=left.findIndex(id=>{const it=BY.get(id);if(isText(it)&&!(it.k==='definition'&&stem(it.t)===qs))return false;return (srcRun[it.src]||0)<3});if(pick<0)pick=left.findIndex(id=>!isText(BY.get(id)));if(pick<0)break;const id=left.splice(pick,1)[0];const s=BY.get(id).src;srcRun[s]=(srcRun[s]||0)+1;head.push(id)}
+  while(head.length<8&&left.length){let pick=left.findIndex(id=>{const it=BY.get(id);if(multi&&head.length<6&&rel(it)<.99&&left.some(j=>rel(BY.get(j))>=.99&&!isText(BY.get(j))))return false;if(isText(it)&&!(it.k==='definition'&&stem(it.t)===qs))return false;return (srcRun[it.src]||0)<3});if(pick<0)pick=left.findIndex(id=>!isText(BY.get(id)));if(pick<0)break;const id=left.splice(pick,1)[0];const s=BY.get(id).src;srcRun[s]=(srcRun[s]||0)+1;head.push(id)}
   out=[...head,...left];
   pool=arr.slice(out.length,out.length+80).map(a=>a[0]);
   return {out,matches:out.length};
@@ -459,7 +495,7 @@ function render(out,matches){
 /* ---------- search ---------- */
 async function search(q,opts={}){
   q=(q||'').trim().toLowerCase().replace(/\s+/g,' ').slice(0,60);if(!q||!N)return;const seq=++searchSeq;query=q;$('#q').value=q;
-  if(/^[a-z-]+$/.test(q)&&location.hash!=='#'+q)history.replaceState(null,'','#'+q);
+  const hq=q.replace(/ /g,'-');if(/^[a-z-]+$/.test(hq)&&location.hash!=='#'+hq)history.replaceState(null,'','#'+hq);
   if(mode!=='orbit'){mode='orbit';$('#tidy').classList.remove('on');$('#borges').textContent='Shuffle the categories'}
   const k=dialK();
   let r=rank(q,k,[],[]);render(r.out,r.matches);if(!opts.home)home(true);
@@ -622,11 +658,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 /* ---------- controls ---------- */
 $('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();search($('#q').value)});
 $('#surprise').onclick=()=>{const pick=Math.random()<.5?ITEMS.filter(x=>x.k==='definition'):ITEMS.filter(x=>!isText(x));const it=pick[Math.random()*pick.length|0];const w=it.k==='definition'?it.t:[...it.ts].filter(s=>s.length>4).map(s=>RAW.get(s)||s)[0]||'archive';search(w)};
-addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&h!==query)search(h)});
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');if(h&&h!==query)search(h)});
 
 /* ---------- start ---------- */
 $('#srcN').textContent=SOURCES.filter(x=>x.on).length;
-load().then(()=>{restorePins();const h=decodeURIComponent(location.hash.slice(1));if(/^[a-z-]{2,40}$/.test(h))search(h);else intro()}).catch(()=>{$('#status').textContent='The archive could not be opened. Reload to try again.'});
+load().then(()=>{restorePins();const h=decodeURIComponent(location.hash.slice(1));if(/^[a-z-]{2,60}$/.test(h))search(h.replace(/-/g,' '));else intro()}).catch(()=>{$('#status').textContent='The archive could not be opened. Reload to try again.'});
 }
 </script>
 </body>
