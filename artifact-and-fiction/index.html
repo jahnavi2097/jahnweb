@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>artifact-and-fiction</title>
-<meta name="description" content="artifact-and-fiction is a search-driven wall of archive fragments. Type a word and images, museum objects, maps, sounds, films, definitions, quotes and Wikipedia facts gather around it, spiralling outward by relevance.">
+<meta name="description" content="artifact-and-fiction is a search-driven wall of archive fragments. Type a word and images, museum objects, maps, definitions and Wikipedia articles gather around it, spiralling outward by relevance.">
 <meta property="og:title" content="artifact-and-fiction">
 <meta property="og:description" content="Type a word. The archive answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,7 +159,7 @@ a{color:inherit}
 
 <header id="mark"><h1>artifact-and-fiction</h1><p id="count">An archive that answers a word</p></header>
 <div id="top">
-  <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">8</b></button>
+  <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">7</b></button>
   <button class="chip" id="pinsBtn" type="button" aria-label="Show pinned fragments">Pinned <b id="pinN">0</b></button>
   <button class="chip" id="aboutBtn" type="button">About<span>&nbsp;this wall</span></button>
 </div>
@@ -181,7 +181,7 @@ a{color:inherit}
   <button class="x" type="button" data-close aria-label="Close">×</button>
   <div class="panel"><div class="in">
     <h2>Sources</h2>
-    <p>Every search asks these archives live. Switch any off to change what the wall can find. The counts show what each one returned for your last word.</p>
+    <p>Every search asks these archives live. Commons is limited to images its editors have reviewed as featured or quality images. Switch any off to change what the wall can find. The counts show what each one returned for your last word.</p>
     <div id="srcList"></div>
     <p class="sm" style="margin-top:14px">The built-in archive of Wikimedia Commons featured pictures answers instantly, even before the live sources reply.</p>
   </div></div>
@@ -191,19 +191,21 @@ a{color:inherit}
   <div class="panel"><div class="in">
     <h2>artifact-and-fiction</h2>
     <p>Every archive is part artifact, part fiction: the objects are real, and the order we put them in is a story. This wall lets you write that story.</p>
-    <p>Type a word and the archive answers with photographs, museum objects, old maps, sound recordings, films, definitions, quotes and Wikipedia facts. The closest matches gather around the search field in large frames; looser ones spiral outward on the golden angle a sunflower uses to pack its seeds.</p>
+    <p>Type a word and the archive answers with photographs, museum objects, old maps, definitions and Wikipedia articles. The closest matches gather around the search field in large frames; looser ones spiral outward on the golden angle a sunflower uses to pack its seeds.</p>
     <h3>Structural to poetic</h3>
-    <p>At the structural end you get the word itself. Move toward poetic and the wall widens: first to words that mean the same thing, then to words the first one brings to mind, then to its opposites. A few fragments drift in at random.</p>
+    <p>At the structural end you get only fragments that contain the word itself. Move toward poetic and the wall widens: first to related words, then to words it brings to mind, then to its opposites. The words used are listed under the search field.</p>
     <h3>Ideas built into the wall</h3>
     <ul>
-      <li><b>Aby Warburg's picture atlas.</b> Place one fragment right beside another and a line appears naming what they share.</li>
-      <li><b>Saussure's dictionary.</b> A word only ever points to other words. Click any word in a caption, definition or quote to search for it next.</li>
+      <li><b>Aby Warburg's picture atlas.</b> Place one fragment right beside another. If they share a word or a date, a line appears naming it.</li>
+      <li><b>Saussure's dictionary.</b> A word only ever points to other words. Click any word in a caption or definition to search for it next.</li>
       <li><b>Borges' Chinese encyclopedia.</b> Shuffle the categories to regroup the wall into new, slightly absurd classes.</li>
-      <li><b>Benjamin's collector.</b> Anything you don't pin slowly fades and is replaced. Pinned fragments stay through every search, and on this device between visits.</li>
+      <li><b>Benjamin's collector.</b> The small fragments at the edge of the wall slowly fade and are replaced. Pinned fragments stay through every search, and on this device between visits.</li>
     </ul>
     <h3>How to move around</h3>
-    <p>Drag the background to pan; pinch or use + and − to zoom. Drag frames anywhere. Click a frame to see it large; click a sound to hear it.</p>
-    <p class="sm">Images and media: Wikimedia Commons (each under the license shown), The Metropolitan Museum of Art, the Art Institute of Chicago and the Cleveland Museum of Art (public-domain and CC0 works only), and the Library of Congress. Text: Wikipedia, Wiktionary and Wikiquote, CC BY-SA 4.0. Word associations: Datamuse. Photographs of identifiable people and graphic images are filtered out.</p>
+    <p>Drag the background to pan; pinch or use + and − to zoom. Drag frames anywhere. Click a frame to see it large.</p>
+    <h3>Sources and credits</h3>
+    <p class="sm">Images: Wikimedia Commons featured and quality images, each with its creator and license; The Metropolitan Museum of Art, the Art Institute of Chicago and the Cleveland Museum of Art (public-domain and CC0 works only); Library of Congress maps. Text: Wikipedia and Wiktionary, CC BY-SA 4.0. Word associations: Datamuse.</p>
+    <p class="sm">A personal, non-commercial project. Photographs of identifiable people, and images or words about violence, war, politics, sex and other charged subjects, are filtered out. Filters aren't perfect: if you see something that shouldn't be here, or something here is yours and you'd like it removed, <a href="https://github.com/jahnavi2097/jahnweb/issues/new" target="_blank" rel="noopener">say so on GitHub</a> and it will come down.</p>
   </div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -230,9 +232,11 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('aaf_'+k))??d}c
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const PEOPLE=/portrait|self-portrait|actor|actress|singer|politician|president|minister|footballer|player|athlete|musician|rapper|author|writer|governor|senator|mayor|wedding|bride|smiling|headshot|\b(he|she) (is|was)\b|\bborn\b/i;
 const GRAPHIC=/martyr|execution|corpse|dead body|killed|massacre|murder|lynch|casualt|wound|blood|nude|naked|crash|gun|rifle|pistol|weapon|bomb|explosion|slaughter/i;
-const HUMAN=/\b(man|men|woman|women|girl|girls|boy|boys|child|children|people|person|sitting|posing|wearing|family|couple|soldiers?|crowd|tourists?|workers?|dancers?|baby)\b/i;
+const HUMAN=/\b(man|men|woman|women|girl|girls|boy|boys|child|children|people|person|sitting|posing|wearing|family|couple|soldiers?|crowd|tourists?|workers?|dancers?|baby|farmers?|vendors?|monks?|nuns?|priests?|fishermen|fisherman|shepherds?|elders?|villagers?|watchman|sellers?|merchants?|guards?|artisans?|weavers?|potters?|craftsm[ae]n|pilgrims?|students?|portrait|also known as|was an? \w+ of)\b/i;
 const ART=/painting|oil on|drawing|sculpture|statue|engraving|illustration|fresco|mosaic|woodcut|lithograph|relief|manuscript|tapestry|carving|figurine|stained glass|miniature|print/i;
-const okImage=(text,photo)=>!(GRAPHIC.test(text)||(photo&&(PEOPLE.test(text)||(HUMAN.test(text)&&!ART.test(text)))));
+const BLOCK=/\b(black\s+(?:african|americans?|m[ae]n|wom[ae]n|persons?|people|boys?|girls?|child\w*)|colou?red\s+(?:m[ae]n|wom[ae]n|people|persons?)|jihad\w*|crusade\w*|infidel\w*|satan\w*|devil\w*|demon\w*|nazi\w*|swastika\w*|hitler|fascis\w*|terror\w*|isis|kkk|racis\w*|slave\w*|genocid\w*|holocaust|massacre\w*|war|wars|warfare|wartime|battle\w*|army|armies|military|soldier\w*|troops?|bomb\w*|guns?|gunfire|rifles?|weapons?|missiles?|kill\w*|murder\w*|death|dead|deaths|corpse\w*|execut\w*|tortur\w*|prison\w*|police|riot\w*|protest\w*|politic\w*|election\w*|president\w*|propaganda|abortion\w*|sex|sexy|sexual\w*|nude\w*|naked|porn\w*|erotic\w*|drugs?|cocaine|heroin|suicid\w*|blood\w*|gore|negro\w*|blackamoor\w*|african-american|afro-american|ethnic\w*|races?|racial\w*|migrants?|refugees?|blasphem\w*|heretic\w*|islamis\w*|zionis\w*|antisemit\w*|caste|hate|hatred|insult\w*|slur\w*)\b/i;
+const clean=t=>!BLOCK.test(String(t||''));
+const okImage=(text,photo)=>clean(text)&&!(GRAPHIC.test(text)||(photo&&(PEOPLE.test(text)||(HUMAN.test(text)&&!ART.test(text)))));
 const fetchJSON=async(url,ms=7000)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 
 /* ---------- item model ----------
@@ -251,7 +255,7 @@ const cam={x:innerWidth/2,y:innerHeight/2-20,s:innerWidth<640?.5:.74};
 const W=new Map();
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',38),pool=[],zTop=10,searchSeq=0;
 const SOURCES=[
- {id:'commons',name:'Wikimedia Commons',on:true,n:0},{id:'wikipedia',name:'Wikipedia',on:true,n:0},{id:'wiktionary',name:'Wiktionary',on:true,n:0},{id:'wikiquote',name:'Wikiquote',on:true,n:0},
+ {id:'commons',name:'Wikimedia Commons',on:true,n:0},{id:'wikipedia',name:'Wikipedia',on:true,n:0},{id:'wiktionary',name:'Wiktionary',on:true,n:0},
  {id:'met',name:'The Metropolitan Museum of Art',on:true,n:0},{id:'aic',name:'Art Institute of Chicago',on:true,n:0},{id:'cma',name:'Cleveland Museum of Art',on:true,n:0},{id:'loc',name:'Library of Congress maps',on:true,n:0}];
 const savedSrc=store.get('src',{});SOURCES.forEach(s=>{if(s.id in savedSrc)s.on=savedSrc[s.id]});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
@@ -282,7 +286,7 @@ async function load(){
   VOCAB=[...INV.keys()];
   ITEMS.forEach(it=>String(it.t+' '+it.c).toLowerCase().split(/[^a-z]+/).forEach(w=>{const s=stem(w);if(w.length>3&&!RAW.has(s))RAW.set(s,w)}));
   const ni=ITEMS.filter(x=>!isText(x)).length;
-  $('#count').textContent=`${ni.toLocaleString()} images built in, plus live search of 8 archives`;
+  $('#count').textContent=`${ni.toLocaleString()} images built in, plus live search of 7 archives`;
 }
 
 /* ---------- local scoring ---------- */
@@ -290,22 +294,24 @@ const idf=s=>Math.log(1+N/((INV.get(s)||[]).length||N));
 function scoreTerms(terms){
   const sc=new Float32Array(N);
   for(const {t,w} of terms){const s=stem(t);if(s.length<3||STOP.has(s))continue;const f=idf(s);
-    (INV.get(s)||[]).forEach(i=>{sc[i]+=w*f*(ITEMS[i].ts.has(s)?1.7:1)});
-    if(s.length>=4){let n=0;for(const v of VOCAB){if(v!==s&&v.startsWith(s)){const fv=idf(v)*.5;(INV.get(v)||[]).forEach(i=>sc[i]+=w*fv);if(++n>24)break}}}}
+    (INV.get(s)||[]).forEach(i=>{sc[i]+=w*f*(ITEMS[i].ts.has(s)?2:1)})}
   let mx=0;for(const v of sc)if(v>mx)mx=v;if(mx>0)for(let i=0;i<N;i++)sc[i]/=mx;return sc;
 }
 
 /* ---------- associations (Datamuse) ---------- */
 const assocCache=new Map();
+const ABLOCK=/^(illegal|crime|criminal|stolen|fraud|colou?red|clad|clothed|dressed|angry|ugly|dirty|evil|sinful|wicked|naughty|man|men|woman|women|people|person|persons|community|communities|students?|kids?|child|children|girls?|boys?|family|families|folks?|americans?|voters?|leaders?|youth|population|residents?|neighborhoods?|hair|eyes|skin|face|faces|body|bodies|lives|culture|history|churches|families|parents?|athletes?|players?|teams?|business|businesses|owners?|candidates?|officials?)$/;
 async function associations(q,k){
   const key=q+'|'+k;if(assocCache.has(key))return assocCache.get(key);
-  const enc=encodeURIComponent(q),calls=[];
-  if(k>=2)calls.push(['ml',`https://api.datamuse.com/words?ml=${enc}&max=14`,1]);
-  if(k>=4)calls.push(['trg',`https://api.datamuse.com/words?rel_trg=${enc}&max=14`,.85]);
-  if(k>=6)calls.push(['jjb',`https://api.datamuse.com/words?rel_jjb=${enc}&max=8`,.7],['ant',`https://api.datamuse.com/words?rel_ant=${enc}&max=4`,.75]);
-  const out=[];await Promise.all(calls.map(async([n,u,w])=>{try{const r=await fetchJSON(u,4000);r.filter(x=>/^[a-z][a-z-]{2,18}$/.test(x.word)&&!STOP.has(x.word)).forEach((x,j)=>out.push({t:x.word,w:w*(1-j/(r.length+6)),rel:n}))}catch(e){}}));
-  const seen=new Set(),res=out.filter(x=>!seen.has(x.t)&&seen.add(x.t)).sort((a,b)=>b.w-a.w);
-  if(k>=8){const pick=ITEMS.filter(x=>x.k==='definition');if(pick.length)res.push({t:pick[Math.random()*pick.length|0].t,w:.5,rel:'leap'})}
+  if(!clean(q)||k<3){assocCache.set(key,[]);return []}
+  const enc=encodeURIComponent(q),calls=[['ml',`https://api.datamuse.com/words?ml=${enc}&max=60&md=fp`,1],['jja',`https://api.datamuse.com/words?rel_jja=${enc}&max=40&md=fp`,.95]];
+  if(k>=5)calls.push(['trg',`https://api.datamuse.com/words?rel_trg=${enc}&max=40&md=fp`,.85]);
+  if(k>=7)calls.push(['ant',`https://api.datamuse.com/words?rel_ant=${enc}&max=10&md=fp`,.75]);
+  const qs=stem(q).slice(0,4),out=[];
+  await Promise.all(calls.map(async([n,u,w])=>{try{const r=await fetchJSON(u,4000);
+    const ok=r.filter(x=>{const tg=x.tags||[],f=+((tg.find(t=>t.startsWith('f:'))||'f:0').slice(2));return /^[a-z]{3,16}$/.test(x.word)&&!STOP.has(x.word)&&clean(x.word)&&!ABLOCK.test(x.word)&&f>=1&&!x.word.startsWith(qs)&&!tg.includes('prop')&&(n==='ant'||tg.includes('n'))&&INV.has(stem(x.word))});
+    ok.sort((a,b)=>(b.score||0)-(a.score||0));ok.slice(0,n==='ant'?2:n==='ml'?4:6).forEach((x,j)=>out.push({t:x.word,w:w*(1-j/12),rel:n}))}catch(e){}}));
+  const seen=new Set(),res=out.filter(x=>!seen.has(x.t)&&seen.add(x.t)).sort((a,b)=>b.w-a.w).slice(0,k>=7?12:k>=5?10:6);
   assocCache.set(key,res);return res;
 }
 
@@ -313,7 +319,7 @@ async function associations(q,k){
 const mk=(o)=>{o.st=stems([o.t,o.c,o.a].join(' '));o.ts=stems(o.t);BY.set(o.id,o);return o};
 async function commons(q,n,type,kind){
   const ft=type||'bitmap';const prop=ft==='bitmap'?'imageinfo&iiprop=url|extmetadata|size&iiurlwidth=500&iiextmetadatafilter=Artist|LicenseShortName|ImageDescription|ObjectName':'videoinfo&viprop=url|derivatives|extmetadata|size&viurlwidth=500&viextmetadatafilter=Artist|LicenseShortName|ImageDescription|ObjectName';
-  const r=await fetchJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=${n}&gsrsearch=${encodeURIComponent(q+' filetype:'+ft)}&prop=${prop}`);
+  const r=await fetchJSON(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=${n}&gsrsearch=${encodeURIComponent(q+' filetype:'+ft+' incategory:Quality_images|Featured_pictures_on_Wikimedia_Commons')}&prop=${prop}`);
   const pages=Object.values(r.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));const out=[];
   pages.forEach(p=>{const ii=(p.imageinfo||p.videoinfo||[])[0];if(!ii)return;const m=ii.extmetadata||{},v=k=>strip(m[k]?.value);
     const desc=v('ImageDescription'),title=(v('ObjectName')||p.title.replace(/^File:/,'').replace(/\.[a-z0-9]+$/i,'')).slice(0,120),cap=(desc&&desc.length<220&&desc.length>20?desc:title).replace(/\s+([,.;:)])/g,'$1');
@@ -326,11 +332,11 @@ async function commons(q,n,type,kind){
 }
 async function wikipedia(q){
   const r=await fetchJSON(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&prop=extracts|pageimages&exintro=1&explaintext=1&exsentences=2&piprop=thumbnail&pithumbsize=500`);
-  return Object.values(r.query?.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>(p.extract||'').length>60&&!/may refer to/.test(p.extract)).map(p=>{const th=p.thumbnail?.source;const ok=th&&okImage(p.title+' '+p.extract,true);return mk({id:'w'+p.pageid,k:'article',src:'Wikipedia',t:p.title,c:p.extract.slice(0,420),u:'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),th:ok?th:''})});
+  return Object.values(r.query?.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>(p.extract||'').length>60&&!/may refer to/.test(p.extract)&&clean(p.title+' '+p.extract)).map(p=>{const th=p.thumbnail?.source;const ok=th&&okImage(p.title+' '+p.extract,true);return mk({id:'w'+p.pageid,k:'article',src:'Wikipedia',t:p.title,c:p.extract.slice(0,420),u:'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),th:ok?th:''})});
 }
 async function wiktionary(q){
   const r=await fetchJSON(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(q)}`);const e=(r.en||[])[0];if(!e)return[];
-  const defs=(e.definitions||[]).map(d=>strip(d.definition)).filter(Boolean);if(!defs.length)return[];
+  const defs=(e.definitions||[]).map(d=>strip(d.definition)).filter(d=>d&&clean(d));if(!defs.length)return[];
   return [mk({id:'d_'+q,k:'definition',src:'Wiktionary',t:q,pos:(e.partOfSpeech||'').toLowerCase(),c:defs[0],c2:defs[1]||'',u:'https://en.wiktionary.org/wiki/'+encodeURIComponent(q)})];
 }
 async function wikiquote(q){
@@ -359,16 +365,16 @@ async function cma(q,n){
 }
 async function loc(q,n){
   const r=await fetchJSON(`https://www.loc.gov/maps/?q=${encodeURIComponent(q)}&fo=json&c=${n}`);
-  return (r.results||[]).map(o=>{const ims=(o.image_url||[]).filter(u=>/^https:/.test(u));if(!ims.length)return null;const pick=ims.find(u=>/#h=\d+&w=\d+/.test(u)&&/pct:12\.5/.test(u))||ims.find(u=>/#h=/.test(u))||ims[0];const big=ims.find(u=>/pct:25/.test(u))||pick;const m=pick.match(/#h=(\d+)&w=(\d+)/);
+  return (r.results||[]).filter(o=>clean(strip(o.title))).map(o=>{const ims=(o.image_url||[]).filter(u=>/^https:/.test(u));if(!ims.length)return null;const pick=ims.find(u=>/#h=\d+&w=\d+/.test(u)&&/pct:12\.5/.test(u))||ims.find(u=>/#h=/.test(u))||ims[0];const big=ims.find(u=>/pct:25/.test(u))||pick;const m=pick.match(/#h=(\d+)&w=(\d+)/);
     return mk({id:'l'+hash(o.id||o.url),k:'map',src:'Library of Congress',t:strip(o.title).slice(0,120),c:[strip(o.title).replace(/\.$/,''),(o.date||'').slice(0,4)].filter(Boolean).join(', '),d:(o.date||'').slice(0,4),l:'Library of Congress',u:safeUrl(o.url),s:pick.split('#')[0],L:big.split('#')[0],r:m?(+m[2])/(+m[1]):0})}).filter(Boolean);
 }
 async function live(q,assoc,k){
   const jobs=[];const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>({src,r,weight,tag})).catch(()=>({src,r:[],weight,tag})))};
-  add('commons',commons(q,40,'bitmap','picture'),1,'q');add('commons',commons(q+' map',10,'bitmap','map'),.8,'q');add('commons',commons(q,5,'audio','sound'),.85,'q');add('commons',commons(q,4,'video','film'),.8,'q');
-  add('wikipedia',wikipedia(q),.8,'q');add('wiktionary',wiktionary(q),1.2,'q');add('wikiquote',wikiquote(q),.8,'q');
-  add('met',met(q,14),.95,'q');add('aic',aic(q,18),.95,'q');add('cma',cma(q,12),.9,'q');add('loc',loc(q,10),.85,'q');
-  assoc.slice(0,k>=6?3:2).forEach((a,j)=>{add('commons',commons(a.t,16,'bitmap','picture'),.62*a.w,a.t);if(j===0)add('aic',aic(a.t,8),.55*a.w,a.t)});
+  add('commons',commons(q,50,'bitmap','picture'),1,q);add('wikipedia',wikipedia(q),.75,q);add('wiktionary',wiktionary(q),1.2,q);
+  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,10),.85,q);
+  if(k>=3)assoc.slice(0,k>=7?3:2).forEach(a=>{add('commons',commons(a.t,14,'bitmap','picture'),.6*a.w,a.t);add('cma',cma(a.t,6),.5*a.w,a.t)});
   const res=await Promise.all(jobs);
+  res.forEach(x=>{const ts=stem(x.tag);x.r=x.r.filter(it=>it.st.has(ts)||x.src==='wiktionary')});
   SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});
   return res;
 }
@@ -378,21 +384,22 @@ async function settleImages(items,ms=3500){
 
 /* ---------- ranking ---------- */
 function rank(q,k,assoc,liveRes){
-  const dd=k/(DOTS-1),qs=stem(q.split(/\s+/)[0]||'');
-  const lit=scoreTerms(q.split(/\s+/).filter(Boolean).map(t=>({t,w:1})));
-  const po=assoc.length?scoreTerms(assoc.map(a=>({t:a.t,w:a.w}))):new Float32Array(N);
-  const sc=new Map();
-  for(let i=0;i<N;i++){const s=(1-dd)*lit[i]+dd*po[i]*.9;if(s>.04)sc.set(ITEMS[i].id,(s*.8)+dd*.1*Math.random())}
-  (liveRes||[]).forEach(({r,weight,tag})=>{r.forEach((it,j)=>{if(it.bad)return;const base=weight*(1-j/(r.length+5))*(tag==='q'?(1-dd*.35):(.4+dd*.6));const hit=it.st.has(qs)?.15:0;sc.set(it.id,Math.max(sc.get(it.id)||0,base*.95+hit+dd*.08*Math.random()))})});
+  const dd=k/(DOTS-1),qw=q.split(/\s+/).filter(Boolean),qst=qw.map(stem),qs=qst[0]||'';
+  const rel=it=>{let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});return s/qst.length};
+  const arel=it=>{let s=0;assoc.forEach(a=>{const t=stem(a.t);if(it.ts.has(t))s=Math.max(s,a.w);else if(it.st.has(t))s=Math.max(s,a.w*.6)});return s};
+  const sc=new Map(),put=(it,v)=>{if(it&&!it.bad&&clean(it.t+' '+it.c)&&v>0)sc.set(it.id,Math.max(sc.get(it.id)||0,v))};
+  const lit=scoreTerms(qw.map(t=>({t,w:1})));
+  for(let i=0;i<N;i++){const it=ITEMS[i];if(lit[i]>0&&!(isText(it)&&it.k!=='definition'&&!qst.some(t=>it.ts.has(t))))put(it,.55+.35*lit[i]*rel(it))}
+  if(assoc.length){const po=scoreTerms(assoc.map(a=>({t:a.t,w:a.w})));for(let i=0;i<N;i++){if(po[i]>.15&&!sc.has(ITEMS[i].id)&&!isText(ITEMS[i]))put(ITEMS[i],dd*.5*po[i]*arel(ITEMS[i]))}}
+  (liveRes||[]).forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(!isQ&&isText(it))return;const pos=1-j/(r.length+8);if(isQ&&it.k==='article'&&!qst.some(t=>it.ts.has(t)))return;const v=isQ?(.5+.4*rel(it))*weight*(.7+.3*pos):dd*.55*weight*(.6+.4*pos)*Math.max(.4,arel(it));put(it,v)})});
   const arr=[...sc].sort((a,b)=>b[1]-a[1]);
-  const cap={definition:4,article:14,fact:8,quote:4,sound:5,film:4},cnt={};
-  let out=[];for(const [id] of arr){const it=BY.get(id);if(!it||it.bad)continue;const c=cap[it.k];if(c!==undefined){cnt[it.k]=(cnt[it.k]||0)+1;if(cnt[it.k]>c)continue}out.push(id);if(out.length>=200)break}
-  const head=out.filter(id=>{const it=BY.get(id);return !isText(it)&&it.k!=='sound'||(it.k==='definition'&&stem(it.t)===qs)}).slice(0,8),hs=new Set(head);
-  out=[...head,...out.filter(id=>!hs.has(id))];
-  const matches=out.length,used=new Set(out);
-  pool=arr.slice(out.length,out.length+120).map(a=>a[0]);
-  while(out.length<200&&N){const it=ITEMS[Math.random()*N|0];if(used.has(it.id)||it.bad||(isText(it)&&Math.random()<.9))continue;used.add(it.id);out.push(it.id)}
-  return {out,matches};
+  const cap={definition:2,article:8,fact:5},cnt={},srcRun={};let out=[];
+  for(const [id,v] of arr){const it=BY.get(id);const c=cap[it.k];if(c!==undefined){cnt[it.k]=(cnt[it.k]||0)+1;if(cnt[it.k]>c)continue}out.push(id);if(out.length>=200)break}
+  const head=[];const left=out.slice();
+  while(head.length<8&&left.length){let pick=left.findIndex(id=>{const it=BY.get(id);if(isText(it)&&!(it.k==='definition'&&stem(it.t)===qs))return false;return (srcRun[it.src]||0)<3});if(pick<0)pick=left.findIndex(id=>!isText(BY.get(id)));if(pick<0)break;const id=left.splice(pick,1)[0];const s=BY.get(id).src;srcRun[s]=(srcRun[s]||0)+1;head.push(id)}
+  out=[...head,...left];
+  pool=arr.slice(out.length,out.length+80).map(a=>a[0]);
+  return {out,matches:out.length};
 }
 
 /* ---------- frames ---------- */
@@ -465,6 +472,7 @@ async function search(q,opts={}){
   const k=dialK();
   let r=rank(q,k,[],[]);render(r.out,r.matches);if(!opts.home)home(true);
   $('#status').innerHTML=`<span class="live"></span>${r.matches} from the built-in archive. Asking ${SOURCES.filter(s=>s.on).length} live archives…`;
+  if(!r.matches)[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});
   const assoc=k>=2?await associations(q,k):[];if(seq!==searchSeq)return;
   if(assoc.length){r=rank(q,k,assoc,[]);render(r.out,r.matches)}
   const lr=await live(q,assoc,k);if(seq!==searchSeq)return;
@@ -473,15 +481,15 @@ async function search(q,opts={}){
 }
 function status(q,m,assoc,lr){
   const srcs=lr?new Set(lr.filter(x=>x.r.length).map(x=>x.src)).size:0;
-  let s=m>=200?`200 fragments from ${srcs+1} sources`:`${m} matches from ${srcs+1} sources${m<200?`, ${200-m} drifting in at random`:''}`;
-  const ws=assoc.filter(a=>a.rel!=='leap').slice(0,9);const leap=assoc.find(a=>a.rel==='leap');
-  if(ws.length)s+=`<br>${dialK()>=6?'Associations and opposites':dialK()>=4?'Associations':'Words that mean the same'}: `+ws.map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ')+(leap?`, and a leap to <span class="w" data-w="${esc(leap.t)}">${esc(leap.t)}</span>`:'');
+  let s=m?`${m} ${m===1?'match':'matches'} from ${srcs+(m>0?1:0)} ${srcs?'sources':'source'}`:'Nothing in the archives matches that word yet. Try another, or move the dial toward poetic.';
+  const ws=assoc.slice(0,9),leap=null;
+  if(ws.length)s+=`<br>${dialK()>=7?'Also searching associations and opposites':dialK()>=5?'Also searching related things and associations':'Also searching related things'}: `+ws.map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ')+(leap?`, and a leap to <span class="w" data-w="${esc(leap.t)}">${esc(leap.t)}</span>`:'');
   $('#status').innerHTML=s;$('#srcN').textContent=SOURCES.filter(x=>x.on).length;
 }
 
 /* ---------- intro ---------- */
 function intro(){
-  const out=[];const used=new Set();while(out.length<90&&N){const it=ITEMS[Math.random()*N|0];if(used.has(it.id)||(isText(it)&&Math.random()<.6))continue;used.add(it.id);out.push(it.id)}
+  const out=[];const used=new Set();while(out.length<90&&N){const it=ITEMS[Math.random()*N|0];if(used.has(it.id)||isText(it)||!clean(it.t+' '+it.c))continue;used.add(it.id);out.push(it.id)}
   render(out,90);
   const defs=ITEMS.filter(x=>x.k==='definition');const tri=[0,1,2].map(()=>defs[Math.random()*defs.length|0]?.t||'lantern');
   $('#status').innerHTML='Type a word, or try '+tri.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(', ');
@@ -497,27 +505,23 @@ audio.addEventListener('ended',stopAudio);
 const decade=d=>{const m=String(d||'').match(/(1[0-9]{3}|20[0-9]{2})/);return m?+m[1]:null};
 function nearest(f){let best=null,bd=1e9;W.forEach(g=>{if(g===f)return;const dx=Math.abs(g.x-f.x)-(g.w+f.w)/2,dy=Math.abs(g.y-f.y)-(g.h+f.h)/2,d=Math.max(dx,dy);if(d<bd){bd=d;best=g}});return bd<28?best:null}
 async function linkLabel(a,b){
-  const sh=[...a.it.st].filter(s=>b.it.st.has(s)&&s.length>3&&!STOP.has(s));
+  const sh=[...a.it.st].filter(s=>b.it.st.has(s)&&s.length>3&&!STOP.has(s)&&clean(RAW.get(s)||s));
   if(sh.length){const s=sh.sort((x,y)=>(INV.get(x)||[]).length-(INV.get(y)||[]).length)[0];return `both carry “${RAW.get(s)||s}”`}
-  const ya=decade(a.it.d||a.it.c),yb=decade(b.it.d||b.it.c);if(ya&&yb&&Math.abs(ya-yb)<=25)return `made within a generation, around ${Math.round((ya+yb)/20)*10}`;
-  if(a.it.k===b.it.k&&a.it.k!=='picture')return `two ${a.it.k==='object'?'objects kept in museums':a.it.k==='map'?'maps of the same appetite':a.it.k+'s'}`;
-  const ka=[...a.it.ts][0],kb=[...b.it.ts][0];
-  if(ka&&kb){try{const r=await fetchJSON(`https://api.datamuse.com/words?rel_trg=${encodeURIComponent(RAW.get(ka)||ka)}&max=60`,3500);const r2=await fetchJSON(`https://api.datamuse.com/words?rel_trg=${encodeURIComponent(RAW.get(kb)||kb)}&max=60`,3500);const set=new Set(r.map(x=>x.word));const common=r2.find(x=>set.has(x.word));if(common)return `both lead to “${common.word}”`}catch(e){}}
-  return 'a kinship not yet named';
+  const ya=decade(a.it.d||a.it.c),yb=decade(b.it.d||b.it.c);if(ya&&yb&&Math.abs(ya-yb)<=25)return `both made around ${Math.round((ya+yb)/20)*10}`;
+  return null;
 }
-async function makePair(a,b){if(pairs.some(p=>(p.a===a&&p.b===b)||(p.a===b&&p.b===a)))return;const p={a,b,label:'…'};pairs.push(p);drawPairs();p.label=await linkLabel(a,b);drawPairs()}
+async function makePair(a,b){if(pairs.some(p=>(p.a===a&&p.b===b)||(p.a===b&&p.b===a)))return;const label=await linkLabel(a,b);if(!label||!W.has(a.it.id)||!W.has(b.it.id))return;pairs.push({a,b,label});drawPairs()}
 function drawPairs(){$('#pairs').innerHTML=pairs.map(p=>{const {a,b}=p,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><text class="wl" x="${mx}" y="${my-10}" text-anchor="middle">${esc(p.label)}</text>`}).join('')}
 
 /* ---------- Borges ---------- */
 const kw=f=>(f.it.t+' '+f.it.c).toLowerCase();
 const BORGES=[
- ['those that can be heard',f=>f.it.k==='sound'||f.it.k==='film'],
  ['those made only of words',f=>isText(f.it)],
- ['those older than the printing press',f=>{const y=decade(f.it.d||f.it.c);return y&&y<1450||/\b(bc|bce|ancient|roman|medieval|dynasty)\b/.test(kw(f))}],
- ['those drawn by hand',f=>/map|document/.test(f.it.k)||/drawing|engraving|illustration|manuscript|chart|lithograph|woodcut|ink on/.test(kw(f))],
- ['those that belong to the night',f=>(f.it.n!=null&&f.it.n<70)||/\b(night|moon|star|stars|nebula|galaxy|dusk|evening|dark)\b/.test(kw(f))],
+ ['those older than the printing press',f=>{const y=decade(f.it.d);return !!y&&y<1450||/\b(bce|b\.c\.)/.test(String(f.it.d||'').toLowerCase())}],
+ ['those made with ink',f=>/map|document/.test(f.it.k)||/\b(drawing|engraving|etching|manuscript|lithograph|woodcut|ink)\b/.test(kw(f))],
+ ['those that belong to the night',f=>/\b(night|moon|moonlight|nebula|galaxy|stars|starry|nocturne)\b/.test(kw(f))],
  ['those that have been to the sea',f=>/\b(sea|ocean|ship|coast|beach|harbou?r|wave|fish|shell|boat|tide|island)\b/.test(kw(f))],
- ['those kept behind glass',f=>f.it.k==='object'],
+ ['those kept by museums',f=>f.it.k==='object'],
  ['those taller than they are wide',f=>(f.it.r||1)<.85],
  ['et cetera',()=>true]];
 function layoutBorges(fs){
@@ -551,11 +555,10 @@ $('#pinsBtn').onclick=()=>{const ps=[...W.values()].filter(f=>f.pinned);if(!ps.l
 
 /* ---------- fading ---------- */
 setInterval(()=>{if(document.hidden||$('.ov.open')||!query)return;const now=performance.now();
-  W.forEach(f=>{if(f.pinned||f===playingF||f.el.classList.contains('drag'))return;const idle=(now-f.touched)/1000;if(idle<100)return;
-    if(idle<220){f.el.style.opacity=Math.max(.12,1-(idle-100)/120).toFixed(2);return}
+  W.forEach(f=>{if(f.pinned||f.tier!=='C'||f===playingF||f.el.classList.contains('drag'))return;const idle=(now-f.touched)/1000;if(idle<240)return;
+    if(idle<420){f.el.style.opacity=Math.max(.5,1-(idle-240)/360).toFixed(2);return}
     let id=null;while(pool.length){const c=pool.shift();if(!W.has(c)&&BY.has(c)){id=c;break}}
-    if(!id)for(let t=0;t<50;t++){const c=ITEMS[Math.random()*N|0];if(c&&!W.has(c.id)){id=c.id;break}}
-    if(!id)return;const x=f.x,y=f.y,r=f.rank;removeFrame(f);const g=makeFrame(BY.get(id),Math.max(r,40),true);place(g,x,y);setTimeout(()=>g.el.style.opacity='',60)})},3000);
+    if(!id){f.el.style.opacity='';f.touched=now;return}const x=f.x,y=f.y,r=f.rank;removeFrame(f);const g=makeFrame(BY.get(id),Math.max(r,40),true);place(g,x,y);setTimeout(()=>g.el.style.opacity='',60)})},3000);
 
 /* ---------- camera ---------- */
 function home(anim,keepScale){if(!keepScale)cam.s=innerWidth<640?.5:.74;cam.x=innerWidth/2;cam.y=innerHeight/2-20;world.style.transition=anim?'transform .8s cubic-bezier(.2,.8,.2,1)':'';applyCam();setTimeout(()=>world.style.transition='',820)}
