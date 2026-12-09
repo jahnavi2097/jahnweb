@@ -404,7 +404,7 @@ async function rijks(q,n){
   return out.filter(x=>x.status==='fulfilled'&&x.value).map(x=>x.value);
 }
 async function live(q,assoc,k){
-  const jobs=[];const want=new Set(SOURCES.filter(s=>s.on).map(s=>s.id)),done=new Set();const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} archives answered`};const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
+  const jobs=[];const want=new Set(SOURCES.filter(s=>s.on).map(s=>s.id)),done=new Set();const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} archives answered`;const lt=$('#lateNames');if(lt)lt.textContent=pendingNames()};const pendingNames=()=>{const p=[...want].filter(x=>!done.has(x)).map(x=>SOURCES.find(s=>s.id===x).name);return p.length?'Still waiting for '+p.join(', ')+'…':''};const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
   const T=qterms(q),multi=T.length>1;
   const core=multi?T.slice().sort((a,b)=>((INV.get(a)||[]).length||1e6)-((INV.get(b)||[]).length||1e6)||b.length-a.length)[0]:null;
   const coreWord=core?(q.toLowerCase().split(/[^a-zà-ÿ0-9-]+/).find(w=>stem(w)===core)||core):null;
@@ -415,9 +415,9 @@ async function live(q,assoc,k){
   const finish=res=>{res.forEach(x=>{const isQ=x.tag===q||String(x.tag).startsWith('q:');const ts=stem(x.tag);x.r=x.r.filter(it=>x.src==='wiktionary'||(isQ?T.some(t=>it.st.has(t)):it.st.has(ts)))});
   SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});return res};
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
-  const all=Promise.all(jobs).then(()=>finish(got.slice()));
+  const all=Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,10000))]).then(()=>finish(got.slice()));
   const early=Promise.race([all,new Promise(r=>setTimeout(r,3200))]).then(()=>finish(got.slice()));
-  return {early,all,count:()=>got.length,total:jobs.length};
+  return {early,all,count:()=>got.length,total:jobs.length,pending:pendingNames};
 }
 async function settleImages(items,ms=3500){
   await Promise.all(items.filter(it=>it.s&&!it.r).map(it=>new Promise(res=>{const im=new Image();const t=setTimeout(()=>{it.bad=true;res()},ms);im.onload=()=>{clearTimeout(t);it.r=im.naturalWidth/im.naturalHeight||1;res()};im.onerror=()=>{clearTimeout(t);it.bad=true;res()};im.referrerPolicy='no-referrer';im.src=it.s})));
@@ -543,7 +543,7 @@ async function search(q,opts={}){
   let lr=await L.early;if(seq!==searchSeq)return;
   await settleImages(lr.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;
   r=rank(q,k,assoc,lr);render(r.out,r.matches);status(q,r.matches,assoc,lr);
-  const n0=lr.length;if(L.count()<L.total){const p=$('#prog');$('#status').insertAdjacentHTML('beforeend','<br><span id="late"><span class="live"></span>Still hearing from the slower archives…</span>');
+  const n0=lr.length;if(L.count()<L.total){const p=$('#prog');$('#status').insertAdjacentHTML('beforeend',`<br><span id="late"><span class="live"></span><span id="lateNames">${esc(L.pending())}</span></span>`);
     const lr2=await L.all;if(seq!==searchSeq)return;const late=$('#late');late&&late.remove();if(lr2.length>n0){await settleImages(lr2.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;r=rank(q,k,assoc,lr2);render(r.out,r.matches);status(q,r.matches,assoc,lr2)}}
 }
 function status(q,m,assoc,lr){
