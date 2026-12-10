@@ -119,6 +119,58 @@
   [
    "Vogue Business",
    "q:site:voguebusiness.com"
+  ],
+  [
+   "Guardian Media",
+   "https://www.theguardian.com/media/rss"
+  ],
+  [
+   "Guardian Advertising",
+   "https://www.theguardian.com/media/advertising/rss"
+  ],
+  [
+   "NYT Business",
+   "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+  ],
+  [
+   "NYT Style",
+   "https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml"
+  ],
+  [
+   "BBC Business",
+   "https://feeds.bbci.co.uk/news/business/rss.xml"
+  ],
+  [
+   "AdExchanger",
+   "https://www.adexchanger.com/feed/"
+  ],
+  [
+   "Marketing Brew",
+   "https://www.marketingbrew.com/feed"
+  ],
+  [
+   "Retail Brew",
+   "https://www.retailbrew.com/feed"
+  ],
+  [
+   "WWD",
+   "https://wwd.com/feed/"
+  ],
+  [
+   "Fashionista",
+   "https://fashionista.com/.rss/full/"
+  ],
+  [
+   "Inc",
+   "https://www.inc.com/rss/"
+  ],
+  [
+   "Sifted",
+   "https://sifted.eu/feed"
+  ],
+  [
+   "Rest of World",
+   "https://restofworld.org/feed/latest/"
   ]
  ],
  "Design": [
@@ -221,6 +273,62 @@
   [
    "Behance features",
    "q:site:behance.net"
+  ],
+  [
+   "Mindsparkle Mag",
+   "https://mindsparklemag.com/feed/"
+  ],
+  [
+   "Logo Design Love",
+   "https://www.logodesignlove.com/feed"
+  ],
+  [
+   "Identity Designed",
+   "https://identitydesigned.com/feed/"
+  ],
+  [
+   "Typewolf",
+   "https://www.typewolf.com/feed"
+  ],
+  [
+   "Design Milk",
+   "https://design-milk.com/feed/"
+  ],
+  [
+   "Yanko Design",
+   "https://www.yankodesign.com/feed/"
+  ],
+  [
+   "Booooooom",
+   "https://www.booooooom.com/feed/"
+  ],
+  [
+   "Ignant",
+   "https://www.ignant.com/feed/"
+  ],
+  [
+   "PRINT",
+   "https://www.printmag.com/feed/"
+  ],
+  [
+   "Brandingmag",
+   "https://www.brandingmag.com/feed/"
+  ],
+  [
+   "The Dieline",
+   "q:site:thedieline.com"
+  ],
+  [
+   "Packaging of the World",
+   "q:site:packagingoftheworld.com"
+  ],
+  [
+   "Fubiz",
+   "q:site:fubiz.net"
+  ],
+  [
+   "Inspiration Grid",
+   "q:site:theinspirationgrid.com"
   ]
  ],
  "Research": [
@@ -735,6 +843,14 @@
   [
    "Viral campaigns",
    "q:viral brand campaign"
+  ],
+  [
+   "Campaigns of the World",
+   "https://campaignsoftheworld.com/feed/"
+  ],
+  [
+   "Adland",
+   "https://adland.tv/rss.xml"
   ]
  ],
  "UI": [
@@ -849,6 +965,182 @@
   [
    "AI interfaces",
    "q:AI interface design UX"
+  ]
+ ],
+ "Culture": [
+  [
+   "Garbage Day",
+   "https://www.garbageday.email/feed"
+  ],
+  [
+   "Culture Study",
+   "https://annehelen.substack.com/feed"
+  ],
+  [
+   "Embedded",
+   "https://embedded.substack.com/feed"
+  ],
+  [
+   "Blackbird Spyplane",
+   "https://www.blackbirdspyplane.com/feed"
+  ],
+  [
+   "Trends.vc",
+   "https://trends.vc/feed/"
+  ],
+  [
+   "Vox Culture",
+   "https://www.vox.com/rss/culture/index.xml"
+  ],
+  [
+   "Dazed",
+   "https://www.dazeddigital.com/rss"
+  ],
+  [
+   "i-D",
+   "https://i-d.co/feed/"
+  ],
+  [
+   "Eater",
+   "https://www.eater.com/rss/index.xml"
+  ],
+  [
+   "Stratechery",
+   "https://stratechery.com/feed/"
+  ],
+  [
+   "Platformer",
+   "https://www.platformer.news/rss/"
+  ],
+  [
+   "Ben Evans",
+   "https://www.ben-evans.com/benedictevans?format=rss"
+  ]
+ ],
+ "Strategy": [
+  [
+   "MIT Sloan Management Review",
+   "https://sloanreview.mit.edu/feed/"
+  ],
+  [
+   "Not Boring",
+   "https://www.notboring.co/feed"
+  ],
+  [
+   "The Diff",
+   "https://www.thediff.co/feed"
+  ],
+  [
+   "Mark Ritson",
+   "q:\"Mark Ritson\""
+  ],
+  [
+   "Sweathead",
+   "https://sweathead.substack.com/feed"
+  ],
+  [
+   "The Marketing Millennials",
+   "https://themarketingmillennials.substack.com/feed"
+  ],
+  [
+   "Wunderman Thompson Intelligence",
+   "q:\"VML Intelligence\" OR \"Wunderman Thompson Intelligence\" report"
+  ],
+  [
+   "Interbrand",
+   "q:Interbrand \"Best Global Brands\""
+  ],
+  [
+   "IPA effectiveness",
+   "q:IPA effectiveness advertising report"
+  ],
+  [
+   "System1",
+   "q:System1 advertising effectiveness"
+  ],
+  [
+   "Ehrenberg-Bass",
+   "q:\"Ehrenberg-Bass\""
+  ],
+  [
+   "Havas Meaningful Brands",
+   "q:\"Meaningful Brands\" Havas"
+  ],
+  [
+   "Edelman Trust",
+   "q:\"Edelman Trust Barometer\""
+  ],
+  [
+   "Dentsu",
+   "q:dentsu report consumer"
+  ],
+  [
+   "Deloitte Digital",
+   "q:\"Deloitte Digital\" report"
+  ],
+  [
+   "BCG brand",
+   "q:site:bcg.com marketing brand"
+  ],
+  [
+   "Bain consumer",
+   "q:site:bain.com consumer brands"
+  ],
+  [
+   "Think with Google",
+   "q:site:thinkwithgoogle.com"
+  ],
+  [
+   "WARC",
+   "q:site:warc.com"
+  ],
+  [
+   "LinkedIn B2B Institute",
+   "q:\"B2B Institute\" LinkedIn"
+  ],
+  [
+   "Brand strategy",
+   "q:\"brand strategy\" framework"
+  ],
+  [
+   "Strategy frameworks",
+   "q:marketing strategy framework"
+  ],
+  [
+   "BCG",
+   "q:site:bcg.com publications"
+  ],
+  [
+   "Bain",
+   "q:site:bain.com insights"
+  ],
+  [
+   "strategy+business",
+   "q:site:strategy-business.com"
+  ],
+  [
+   "a16z",
+   "q:site:a16z.com"
+  ],
+  [
+   "Accenture Song",
+   "q:\"Accenture Song\""
+  ],
+  [
+   "Marketing Examples",
+   "q:site:marketingexamples.com"
+  ],
+  [
+   "Faris Yakob",
+   "q:\"Faris Yakob\""
+  ],
+  [
+   "Kantar",
+   "q:site:kantar.com"
+  ],
+  [
+   "McKinsey marketing",
+   "q:site:mckinsey.com marketing"
   ]
  ]
 }

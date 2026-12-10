@@ -61,6 +61,8 @@ a{color:inherit}
 #view-sw button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 #mark{cursor:pointer}
 .tx.quote .in{background:#fff}
+.tx.fw .in{background:#fff;border-left:3px solid #202122}
+.tx.def .in{background:#fff}
 #door{display:inline-flex;margin-top:10px;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px}
 #door button{white-space:nowrap;height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
 #door button svg{width:13px;height:13px}
@@ -363,6 +365,8 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <ul>
       <li><b>Images and boards:</b> Are.na, Openverse, Wikimedia Commons, Reddit image posts, App Store screens, Simple Icons logos.</li>
       <li><b>Trade press and design press:</b> Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Little Black Book, Ads of the World, Digiday, Glossy, Modern Retail, Dezeen, It's Nice That, Creative Review, Brand New, Designboom, Colossal and others.</li>
+      <li><b>Frameworks and terms:</b> a built-in library of 60 strategy frameworks (Jobs to Be Done, Kapferer’s prism, category entry points, The Long and the Short of It and more), each summarised with its originator and a source link, plus dictionary definitions.</li>
+      <li><b>Archives:</b> posters, print ads, packaging and design objects from the Met, Art Institute of Chicago, Cleveland Museum of Art, V&amp;A, Library of Congress, Europeana and Internet Archive.</li>
       <li><b>Research:</b> Kantar, Forrester, Brandwatch, YouGov, Ipsos, Mintel, Pew, McKinsey, Nielsen, GWI, WARC, Contagious, Trend Hunter; academic papers from OpenAlex.</li>
       <li><b>Agencies:</b> news coverage of AKQA, Wieden+Kennedy, Droga5, Mother, Pentagram, Collins, JKR, Wolff Olins and about 20 more, plus Cannes Lions, D&amp;AD and Webby winners.</li>
       <li><b>Social:</b> image posts from Bluesky, Mastodon, Flickr and Reddit’s design and advertising communities; curated Are.na boards; first-person quotes from Reddit, Bluesky and Hacker News.</li>
@@ -409,7 +413,7 @@ const fetchJSON=async(url,ms=7000)=>{const ac=new AbortController();const t=setT
 
 /* ---------- model ---------- */
 const view=$('#view'),world=$('#world');
-const LAYERS=[['identity','Identity'],['campaigns','Campaigns'],['product','Product and UI'],['culture','Culture'],['dataviz','Data viz'],['tech','AI and tech'],['research','Research'],['voices','Quotes']];
+const LAYERS=[['identity','Identity'],['campaigns','Campaigns'],['product','Product and UI'],['culture','Culture'],['dataviz','Data viz'],['tech','AI and tech'],['research','Research'],['voices','Quotes'],['frameworks','Frameworks and terms']];
 const LNAME=Object.fromEntries(LAYERS);
 const LRX=[['research',/\b(report|survey|study|studies|research|index|benchmark|forecast|whitepaper|white paper|consumer insights?|per ?cent|percent|data shows)\b/i],['dataviz',/\b(data ?vi[sz]\w*|visuali[sz]ation|charts?|graphs?|infographics?|dashboards?|maps?|mapping|diagrams?|plots?)\b/i],
  ['product',/\b(ui|ux|apps?|interface|website|web ?design|onboarding|screens?|checkout|landing page|product design|mobile|ios|android|saas|figma)\b/i],
@@ -417,17 +421,17 @@ const LRX=[['research',/\b(report|survey|study|studies|research|index|benchmark|
  ['campaigns',/\b(campaigns?|ads?|advert\w*|commercials?|billboards?|ooh|posters?|print ad|tv spot|activation|stunt|launch film|out-of-home|super bowl)\b/i],
  ['tech',/\b(ai|a\.i\.|artificial intelligence|machine learning|llms?|gpt|chatbots?|agents?|robot\w*|generative|neural|startups?)\b/i]];
 const classify=(t,def)=>{for(const [k,rx] of LRX)if(rx.test(t))return k;return def||'culture'};
-const PRIOR={'Bluesky':.85,'Mastodon':.8,'Flickr':.8,'Reddit':.85,'News':.8,'OpenAlex':.75,'Are.na':1,'App Store':.95,'Simple Icons':1,'Wikimedia Commons':.85,'Openverse':.85,'Wikipedia':.8,'Internet Archive':.85,'Hacker News':.8};
+const PRIOR={'Framework':1,'Wiktionary':1,'Free Dictionary':1,'The Met':.8,'Art Institute of Chicago':.8,'Cleveland Museum of Art':.8,'V&A':.8,'Library of Congress':.8,'Europeana':.75,'Bluesky':.85,'Mastodon':.8,'Flickr':.8,'Reddit':.85,'News':.8,'OpenAlex':.75,'Are.na':1,'App Store':.95,'Simple Icons':1,'Wikimedia Commons':.85,'Openverse':.85,'Wikipedia':.8,'Internet Archive':.85,'Hacker News':.8};
 const BY=new Map(),W=new Map();
 const cam={x:innerWidth/2,y:innerHeight/2-20,s:innerWidth<640?.5:.74};
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',25),door=store.get('door',1),zTop=10,searchSeq=0,layerOn=store.get('layer','all');
-const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'sites',name:'Live websites',note:'screenshots of the brand’s own site, desktop and mobile'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts from design and advertising communities, plus first-person quotes'},{id:'bluesky',name:'Bluesky',note:'social posts with images, and quotes'},{id:'mastodon',name:'Mastodon',note:'hashtag posts with images'},{id:'flickr',name:'Flickr',note:'photos, including billboards and campaigns seen in the street'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers',note:'academic studies (OpenAlex)'}];
+const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'sites',name:'Live websites',note:'screenshots of the brand’s own site, desktop and mobile'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts from design and advertising communities, plus first-person quotes'},{id:'bluesky',name:'Bluesky',note:'social posts with images, and quotes'},{id:'mastodon',name:'Mastodon',note:'hashtag posts with images'},{id:'flickr',name:'Flickr',note:'photos, including billboards and campaigns seen in the street'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers and reports',note:'academic studies and published reports (OpenAlex)'},{id:'frameworks',name:'Frameworks and definitions',note:'a built-in library of 60 strategy frameworks, plus dictionary definitions'},{id:'museums',name:'Museums',note:'posters, print ads, packaging and design objects from the Met, Art Institute of Chicago, Cleveland Museum of Art and V&A'},{id:'libraries',name:'Libraries and archives',note:'Library of Congress, Europeana and Internet Archive images'}];
 SOURCES.forEach(s=>{s.on=(store.get('src',{})[s.id])!==false;s.n=0});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
 const RANGES=[[0,'Any time'],[1,'This year'],[2,'Past 2 years'],[5,'Past 5 years'],[10,'Past 10 years']];
 let range=store.get('range',0);
 const NOW=new Date(),fromYear=()=>range?NOW.getFullYear()-range+1:0;
-const TIMELESS=new Set(['App Store','Simple Icons','Wikipedia','Live website']);let siteUrl='';
+const TIMELESS=new Set(['Framework','Wiktionary','Free Dictionary','App Store','Simple Icons','Wikipedia','Live website']);let siteUrl='';
 const inRange=it=>{if(!range)return true;if(!it.d)return TIMELESS.has(it.src);return +String(it.d).slice(0,4)>=fromYear()};
 const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`};applyCam();
 const mk=o=>{o.t=tidy(strip(o.t));o.c=tidy(strip(o.c||o.t));o.a=strip(o.a||'');o.st=stems([o.t,o.c,o.a,o.x||''].join(' '));o.ts=stems(o.t);BY.set(o.id,o);return o};
@@ -535,7 +539,7 @@ async function hn(q,n){
 }
 const viaW=(u,w)=>u?`https://images.weserv.nl/?url=${encodeURIComponent(u.replace(/^https:\/\//,''))}&w=${w}&output=jpg&q=78`:'';
 const FIRST=/\b(I|I'm|I’m|I've|I’ve|I'd|my|me|we|our)\b/;
-const GROUPLAYER={UI:'product',Research:'research',Campaigns:'campaigns',Agencies:'campaigns',Design:'identity',Publications:'culture'};
+const GROUPLAYER={UI:'product',Culture:'culture',Strategy:'research',Research:'research',Campaigns:'campaigns',Agencies:'campaigns',Design:'identity',Publications:'culture'};
 /* nightly index: publications, research, agencies */
 let MAN=null;const SHARD=new Map();
 async function manifest(){if(!MAN)MAN=await fetchJSON('data/manifest.json?v='+new Date().toISOString().slice(0,10),8000);return MAN}
@@ -589,7 +593,7 @@ async function mastodon(q){
   return out;
 }
 function flickr(q){return new Promise((res,rej)=>{const cb='fl'+Math.random().toString(36).slice(2),sc=document.createElement('script');const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},8000);
-  const cleanup=()=>{clearTimeout(t);delete window[cb];sc.remove()};
+  const cleanup=()=>{clearTimeout(t);window[cb]=()=>{};sc.remove();setTimeout(()=>{try{delete window[cb]}catch(e){}},60000)};
   window[cb]=d=>{cleanup();const T=qterms(q);res((d.items||[]).map(p=>{const text=[p.title,p.tags].join(' ');if(!okImage(text,true)||!clean(text))return null;const hay=stems(text);if(!(PLAN&&PLAN.anchor.length?PLAN.anchor.every(x=>hay.has(x)):T.every(x=>hay.has(x))))return null;const who=(p.author||'').replace(/^.*\("?|"?\)$/g,'');
     return mk({id:'fl'+hash(p.link),k:'image',layer:classify(text,'campaigns'),src:'Flickr',orig:who,a:who,t:(p.title||'Photo').slice(0,140),c:(p.title||'Photo').slice(0,140),d:(p.date_taken||p.published||'').slice(0,10),l:'Photo on Flickr by '+who,u:safeUrl(p.link),s:safeUrl(p.media?.m),L:safeUrl((p.media?.m||'').replace('_m.','_b.'))})}).filter(Boolean))};
   sc.src=`https://www.flickr.com/services/feeds/photos_public.gne?tags=${encodeURIComponent((PLAN&&PLAN.anchor.length?PLAN.anchor:qterms(q)).join(','))}&tagmode=all&format=json&jsoncallback=${cb}`;sc.onerror=()=>{cleanup();rej(new Error('flickr'))};document.head.appendChild(sc)})}
@@ -646,12 +650,146 @@ async function sites(q){
     out.push(mk({id:'ws'+hash(u+mob),k:'web',layer:'product',src:'Live website',orig:dom,t:`${dom} homepage, ${mob?'mobile':'desktop'}`,c:`${dom} homepage as it looks today, ${mob?'on a phone':'on a laptop'}`,d:new Date().toISOString().slice(0,10),l:'Screenshot of the live site, taken by WordPress mShots',u,s:src,L:src,r:mob?390/844:1280/800}))})));
   return out;
 }
+/* ---------- strategy frameworks library (written for artifact-finder; each links to a source) ---------- */
+const WS=t=>'https://en.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(t);
+const WP=p=>'https://en.wikipedia.org/wiki/'+p;
+const FRAMEWORKS=[
+['Jobs to Be Done','Clayton Christensen; Tony Ulwick','1990s–2016','People “hire” a product to make progress in a particular situation. Design and position around that job, not around demographics.','needs motivation innovation product customer insight hire switching onboarding',WS('Jobs to be done')],
+['Brand Identity Prism','Jean-Noël Kapferer','1986','Describes a brand through six facets: physique, personality, culture, relationship, reflection (the imagined customer) and self-image.','brand identity personality positioning rebrand branding',WS('Kapferer brand identity prism')],
+['Brand Key','Unilever','1990s','A one-page brand definition: competitive environment, target, insight, benefits, values and personality, reasons to believe, discriminator and brand essence.','brand positioning essence insight branding platform',WS('Brand Key Unilever')],
+['The Golden Circle','Simon Sinek','2009','Start with why (purpose), then how (approach), then what (products). Argues people buy the belief before the product.','purpose brand mission storytelling why',WS('Start With Why')],
+['Positioning','Al Ries and Jack Trout','1972','Win a distinct, simple place in the customer’s mind relative to competitors, usually by owning one idea or word.','positioning brand differentiation competitors category',WP('Positioning_(marketing)')],
+['Brand archetypes','Margaret Mark and Carol Pearson','2001','Twelve character patterns from Jungian psychology (Hero, Outlaw, Caregiver and others) used to give a brand a consistent personality.','brand personality archetype storytelling tone voice',WS('brand archetypes Mark Pearson')],
+['Cultural strategy','Douglas Holt','2004','Iconic brands win by answering a tension in culture with a new myth or ideology, not by repeating a benefit.','culture cultural brand icon myth ideology trend subculture gen z',WS('Douglas Holt How Brands Become Icons')],
+['How Brands Grow','Byron Sharp, Ehrenberg-Bass Institute','2010','Brands grow mainly by reaching more category buyers, including light buyers, and by building mental and physical availability.','growth reach penetration mental availability loyalty media effectiveness',WS('How Brands Grow Byron Sharp')],
+['Category entry points','Jenni Romaniuk, Ehrenberg-Bass Institute','2010s','The situations and needs that lead someone into a category. Brands linked to more entry points come to mind more often.','mental availability category occasion need state brand growth',WS('category entry points Romaniuk')],
+['Distinctive brand assets','Jenni Romaniuk','2018','Colours, logos, characters, sounds and shapes that people link to only one brand. Measured by how famous and how unique each asset is.','brand assets identity logo colour mascot sonic rebrand design system',WS('distinctive brand assets Romaniuk')],
+['The Long and the Short of It','Les Binet and Peter Field, IPA','2013','Long-term brand building and short-term sales activation work differently. Their data suggests roughly a 60:40 brand-to-activation split for many categories.','effectiveness brand activation performance media budget advertising',WS('The Long and the Short of It Binet Field')],
+['Excess share of voice (ESOV)','John Philip Jones; Les Binet and Peter Field','1990','Brands whose share of advertising voice exceeds their market share tend to grow that share over time.','advertising budget media share of voice growth effectiveness',WS('excess share of voice')],
+['The 95:5 rule','John Dawes, Ehrenberg-Bass Institute and LinkedIn B2B Institute','2021','In B2B, only around 5% of buyers are in market at any time, so most advertising should build memory for the other 95%.','b2b buyers brand building advertising demand',WS('95-5 rule B2B Institute')],
+['The Messy Middle','Google / Think with Google','2020','Between trigger and purchase, people loop between exploring and evaluating, shaped by cognitive biases like social proof and scarcity.','customer journey purchase decision behaviour ecommerce search',WS('Messy Middle Think with Google')],
+['See, Think, Do, Care','Avinash Kaushik','2013','Plans content and measurement by audience intent: everyone who could buy (see), those considering (think), ready to buy (do) and existing customers (care).','content strategy funnel measurement digital marketing',WS('See Think Do Care Kaushik')],
+['Hero, Hub, Help','YouTube / Google','2014','A content mix: occasional big tentpole moments (hero), regular episodic content (hub) and always-on content that answers needs (help).','content strategy social video youtube editorial calendar',WS('Hero Hub Help content strategy')],
+['Customer decision journey','McKinsey (David Court and others)','2009','Replaces the funnel with a loop: initial consideration, active evaluation, purchase, and a post-purchase experience that can create a loyalty loop.','customer journey loyalty funnel consideration purchase',WS('consumer decision journey McKinsey')],
+['AIDA','E. St. Elmo Lewis','1898','Attention, Interest, Desire, Action: an early model of how advertising moves people towards buying.','advertising funnel copywriting awareness conversion',WP('AIDA_(marketing)')],
+['Marketing mix (4Ps)','E. Jerome McCarthy','1960','Product, Price, Place and Promotion: the four levers a marketer sets for an offer. Later extended to 7Ps for services.','marketing mix pricing distribution promotion product launch',WP('Marketing_mix')],
+['Segmentation, targeting, positioning (STP)','Philip Kotler and others','1960s–70s','Divide the market into groups, choose which to serve, then define how the brand should be seen by them.','segmentation targeting audience positioning persona',WS('segmentation targeting positioning')],
+['Brand equity model','David Aaker','1991','Brand equity comes from awareness, perceived quality, associations and loyalty, plus other proprietary assets.','brand equity loyalty awareness associations value',WS('Aaker brand equity model')],
+['Customer-based brand equity pyramid','Kevin Lane Keller','1993','Build a brand in steps: identity (salience), meaning (performance and imagery), response (judgements and feelings), then relationship (resonance).','brand equity loyalty resonance pyramid',WS('Keller brand equity model')],
+['Brand architecture spectrum','David Aaker and Erich Joachimsthaler','2000','Ranges from a branded house (one master brand) to a house of brands (independent brands), with endorsed and sub-brands in between.','brand architecture portfolio sub-brand naming multi-brand',WS('brand architecture Aaker Joachimsthaler')],
+['Lovemarks','Kevin Roberts, Saatchi & Saatchi','2004','Brands that earn both high respect and high love inspire loyalty beyond reason.','brand love loyalty emotion fans community',WS('Lovemarks Kevin Roberts')],
+['Net Promoter Score','Fred Reichheld, Bain & Company','2003','One question: how likely are you to recommend us? Promoters minus detractors gives a score used as a loyalty proxy.','loyalty customer experience satisfaction advocacy retention',WP('Net_promoter_score')],
+['Customer lifetime value','Marketing science','1980s','The total value a customer brings over the relationship. Used to decide how much to spend acquiring and keeping customers.','loyalty retention value crm subscription acquisition',WP('Customer_lifetime_value')],
+['RFM segmentation','Direct marketing practice','1990s','Groups customers by how recently, how often and how much they buy, to target retention and loyalty offers.','loyalty crm segmentation retention rewards program',WP('RFM_(market_research)')],
+['Flywheel','Jim Collins; Amazon','2001','Each part of the business feeds the next so momentum builds: better prices bring more customers, which bring more sellers and lower costs.','growth loop platform marketplace loyalty retention',WS('flywheel effect Jim Collins')],
+['AARRR (pirate metrics)','Dave McClure','2007','Tracks a product funnel as Acquisition, Activation, Retention, Referral and Revenue.','growth metrics funnel product saas onboarding retention',WS('AARRR pirate metrics')],
+['North Star Metric','Sean Ellis; growth practitioners','2010s','One metric that best captures the value customers get, used to align teams on growth.','growth metrics product kpi strategy',WS('North Star Metric')],
+['Product–market fit','Marc Andreessen; Sean Ellis test','2007–2009','The point where a product satisfies a strong market demand. Ellis’s test: if 40%+ of users would be very disappointed to lose it.','startup product launch growth validation',WS('product-market fit')],
+['Hook Model','Nir Eyal','2014','Habit-forming products cycle through a trigger, an action, a variable reward and an investment by the user.','habit engagement retention app product behaviour',WS('Hook Model Nir Eyal')],
+['Fogg Behavior Model','BJ Fogg','2009','A behaviour happens when motivation, ability and a prompt come together at the same moment (B=MAP).','behaviour change design nudge onboarding habit',WS('Fogg behavior model')],
+['Nudge theory','Richard Thaler and Cass Sunstein','2008','Small changes in how choices are presented can predictably shift behaviour without removing options.','behavioural economics choice architecture nudge pricing ux',WP('Nudge_theory')],
+['Peak–end rule','Daniel Kahneman and others','1993','People judge an experience mostly by its most intense moment and its end, not the average.','customer experience service design ux memory loyalty',WP('Peak%E2%80%93end_rule')],
+['Kano model','Noriaki Kano','1984','Sorts features into basics customers expect, performance features they want more of, and delighters they didn’t expect.','product features prioritisation ux delight satisfaction',WP('Kano_model')],
+['Double Diamond','UK Design Council','2005','Discover and define the right problem, then develop and deliver the right solution, diverging and converging twice.','design thinking process innovation service design ux research',WS('Double Diamond Design Council')],
+['Empathy map','Dave Gray, XPLANE','2010','Captures what a user says, thinks, does and feels, to build shared understanding before designing.','ux research persona empathy customer insight',WS('empathy map Dave Gray')],
+['Customer journey map','Service design practice','1990s','Lays out each stage and touchpoint of a customer’s experience, with actions, emotions and pain points.','customer journey experience service design touchpoints ux onboarding',WS('customer journey map')],
+['Business Model Canvas','Alexander Osterwalder','2005','Nine blocks on one page: customer segments, value propositions, channels, relationships, revenue, resources, activities, partners and costs.','business model startup strategy revenue innovation',WP('Business_Model_Canvas')],
+['Value Proposition Canvas','Alexander Osterwalder','2014','Matches customer jobs, pains and gains against the products, pain relievers and gain creators you offer.','value proposition product customer insight positioning',WS('Value Proposition Canvas')],
+['Blue Ocean Strategy','W. Chan Kim and Renée Mauborgne','2005','Create uncontested market space by raising, creating, reducing and eliminating factors, instead of fighting in crowded categories.','innovation differentiation category creation competition',WP('Blue_Ocean_Strategy')],
+['Porter’s Five Forces','Michael Porter','1979','Industry attractiveness depends on rivalry, buyer power, supplier power, threat of substitutes and threat of new entrants.','competition industry analysis market strategy',WP('Porter%27s_five_forces_analysis')],
+['Value chain','Michael Porter','1985','Maps the activities a company performs to create value, to find where it can gain cost or differentiation advantage.','operations competitive advantage business strategy',WP('Value_chain')],
+['SWOT analysis','Albert Humphrey and others','1960s','Lists internal strengths and weaknesses against external opportunities and threats.','analysis strategy planning competitors audit',WP('SWOT_analysis')],
+['PESTLE analysis','Francis Aguilar (ETPS)','1967','Scans the political, economic, social, technological, legal and environmental context around a business.','trends macro environment analysis foresight',WP('PEST_analysis')],
+['Ansoff Matrix','Igor Ansoff','1957','Four growth routes: market penetration, market development, product development and diversification.','growth strategy expansion new markets product launch',WP('Ansoff_matrix')],
+['BCG growth–share matrix','Bruce Henderson, Boston Consulting Group','1970','Sorts a portfolio into stars, cash cows, question marks and dogs by market growth and relative share.','portfolio brand architecture investment growth',WP('Growth%E2%80%93share_matrix')],
+['Three Horizons of growth','McKinsey (Baghai, Coley and White)','1999','Manage the core business (H1), emerging businesses (H2) and future options (H3) at the same time.','innovation growth future portfolio foresight ai',WS('Three Horizons model McKinsey')],
+['Diffusion of innovations','Everett Rogers','1962','New ideas spread through innovators, early adopters, early majority, late majority and laggards.','adoption innovation launch technology ai trend',WP('Diffusion_of_innovations')],
+['Crossing the Chasm','Geoffrey Moore','1991','The hardest gap in tech adoption is between early adopters and the pragmatic early majority.','technology adoption launch b2b startup ai',WP('Crossing_the_Chasm')],
+['Gartner Hype Cycle','Gartner','1995','Technologies move through a trigger, a peak of inflated expectations, a trough of disillusionment and a slope to productivity.','technology ai trend adoption innovation',WP('Gartner_hype_cycle')],
+['Cynefin framework','Dave Snowden','1999','Sorts situations into clear, complicated, complex and chaotic, each calling for a different way of deciding.','decision making complexity strategy leadership',WP('Cynefin_framework')],
+['Wardley mapping','Simon Wardley','2005','Maps a value chain against how evolved each component is, to see where to build, buy or innovate.','strategy technology platform ai evolution',WS('Wardley map')],
+['OKRs','Andy Grove at Intel; John Doerr','1970s','Objectives (what you want) paired with measurable key results (how you’ll know), set for a period.','goals metrics planning kpi strategy',WP('OKR')],
+['Pyramid principle (MECE)','Barbara Minto, McKinsey','1970s','Lead with the answer, then group supporting points so they are mutually exclusive and collectively exhaustive.','presentation storytelling structure consulting deck writing',WS('Minto pyramid principle')],
+['Five whys','Sakichi Toyoda, Toyota','1930s','Ask “why” repeatedly to move from a symptom to a root cause.','problem solving research root cause insight',WP('Five_whys')],
+['Maslow’s hierarchy of needs','Abraham Maslow','1943','Human needs ordered from physiological and safety needs up to belonging, esteem and self-actualisation.','needs motivation psychology insight consumer',WP('Maslow%27s_hierarchy_of_needs')],
+['Means–end chain (laddering)','Jonathan Gutman; Reynolds and Gutman','1982','Interviews that ladder from product attributes to consequences to personal values, to find what really drives choice.','research insight values motivation qualitative',WS('means-end chain laddering')],
+['5A customer path','Philip Kotler','2016','In connected markets people move through Aware, Appeal, Ask, Act and Advocate, with advocacy as the goal.','customer journey advocacy social digital loyalty',WS('Kotler 5A customer path Marketing 4.0')]
+].map(([n,by,y,d,kw,u])=>({n,by,y,d,kw,u,_k:stems(n+' '+kw)}));
+const FW_ALL=/\b(framework|frameworks|model|models|strategy|strategic|planning)\b/i;
+function frameworks(q){
+  const T=qterms(q).filter(t=>!/^(framework|model|strategy|strategic)$/.test(t));const all=FW_ALL.test(q);
+  const hits=FRAMEWORKS.map(f=>{let s=0;T.forEach(t=>{if(f._k.has(t))s+=1;if(stems(f.n).has(t))s+=1});return [s,f]}).filter(([s])=>s>0||(all&&!T.length));
+  hits.sort((a,b)=>b[0]-a[0]);
+  return hits.slice(0,all?14:8).map(([s,f])=>mk({id:'fw'+hash(f.n),k:'framework',layer:'frameworks',src:'Framework',orig:f.by,t:f.n,c:f.d,a:f.by,d:'',yr:f.y,l:'Summary written for artifact-finder; see the source for the original',u:f.u,x:f.kw}));
+}
+/* ---------- archives: museums and libraries (posters, print ads, packaging, design objects) ---------- */
+const yearOf=v=>{const m=String(v||'').match(/\b(1[5-9]\d\d|20\d\d)\b/);return m?m[1]:''};
+const archLayer=t=>classify(t,/poster|advert|ad\b|label|package|packaging|trade card|logo|type specimen/i.test(t)?'campaigns':'culture');
+async function met(q,n){
+  const s=await fetchJSON(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&q=${encodeURIComponent(q)}`,7000);
+  const ids=(s.objectIDs||[]).slice(0,n);const objs=await Promise.allSettled(ids.map(id=>fetchJSON(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`,6000)));
+  return objs.filter(x=>x.status==='fulfilled').map(x=>x.value).filter(o=>o&&o.isPublicDomain&&o.primaryImageSmall&&okImage(o.title+' '+(o.objectName||''),o.classification==='Photographs')).map(o=>{const t=(o.title||o.objectName||'Untitled').slice(0,140);
+    return mk({id:'mt'+o.objectID,k:'image',layer:archLayer(t+' '+(o.objectName||'')),src:'The Met',t,c:[t,o.objectDate].filter(Boolean).join(', '),a:o.artistDisplayName||o.culture||'',d:yearOf(o.objectEndDate||o.objectDate),l:'Public domain',u:safeUrl(o.objectURL),s:safeUrl(o.primaryImageSmall),L:safeUrl(o.primaryImageSmall)})});
+}
+async function aic(q,n){
+  const r=await fetchJSON(`https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(q)}&limit=${n}&fields=id,title,image_id,artist_title,date_display,date_end,is_public_domain,thumbnail,classification_title`,7000);
+  const base=r.config?.iiif_url||'https://www.artic.edu/iiif/2';
+  return (r.data||[]).filter(o=>o.is_public_domain&&o.image_id&&okImage(o.title||'',/photograph/i.test(o.classification_title||''))).map(o=>{const tw=o.thumbnail?.width,th=o.thumbnail?.height,t=(o.title||'Untitled').slice(0,140);
+    return mk({id:'ai'+o.id,k:'image',layer:archLayer(t+' '+(o.classification_title||'')),src:'Art Institute of Chicago',t,c:[t,o.date_display].filter(Boolean).join(', '),a:o.artist_title||'',d:yearOf(o.date_end||o.date_display),l:'Public domain',u:'https://www.artic.edu/artworks/'+o.id,s:`${base}/${o.image_id}/full/400,/0/default.jpg`,L:`${base}/${o.image_id}/full/843,/0/default.jpg`,r:tw&&th?tw/th:0})});
+}
+async function cma(q,n){
+  const r=await fetchJSON(`https://openaccess-api.clevelandart.org/api/artworks/?q=${encodeURIComponent(q)}&has_image=1&cc0=1&limit=${n}`,7000);
+  return (r.data||[]).filter(o=>o.images?.web?.url&&okImage((o.title||'')+' '+(o.type||''),o.type==='Photograph')).map(o=>{const w=o.images.web,t=(o.title||'Untitled').slice(0,140);
+    return mk({id:'cl'+o.id,k:'image',layer:archLayer(t+' '+(o.type||'')),src:'Cleveland Museum of Art',t,c:[t,o.creation_date].filter(Boolean).join(', '),a:(o.creators&&o.creators[0]?.description||'').slice(0,70),d:yearOf(o.creation_date),l:'CC0',u:safeUrl(o.url),s:viaW(safeUrl(w.url),420),L:viaW(safeUrl(w.url),1000),s0:safeUrl(w.url),r:+w.width&&+w.height?w.width/w.height:0})});
+}
+async function vam(q,n){
+  const r=await fetchJSON(`https://api.vam.ac.uk/v2/objects/search?q=${encodeURIComponent(q)}&images_exist=1&page_size=${n}`,7000);
+  return (r.records||[]).filter(o=>!(o._warningTypes||[]).length&&o._images?._iiif_image_base_url).map(o=>{const t=(o._primaryTitle||o.objectType||'Object').slice(0,120),cap=[t,o._primaryDate].filter(Boolean).join(', ');
+    if(!okImage(cap+' '+(o.objectType||''),/photograph/i.test(o.objectType||'')))return null;const base=o._images._iiif_image_base_url;if(!/^https:\/\/framemark\.vam\.ac\.uk\//.test(base))return null;
+    const maker=o._primaryMaker?.name&&o._primaryMaker.name!=='Unknown'?o._primaryMaker.name:'';
+    return mk({id:'va'+o.systemNumber,k:'image',layer:archLayer(cap+' '+(o.objectType||'')),src:'V&A',t,c:cap,a:maker.slice(0,60),d:yearOf(o._primaryDate),l:'V&A, non-commercial use',u:'https://collections.vam.ac.uk/item/'+encodeURIComponent(o.systemNumber)+'/',s:base+'full/!400,400/0/default.jpg',L:base+'full/!880,880/0/default.jpg'})}).filter(Boolean);
+}
+async function locPictures(q,n){
+  const r=await fetchJSON(`https://www.loc.gov/pictures/search/?q=${encodeURIComponent(q)}&fo=json&c=${n}`,9000);
+  return (r.results||[]).map(o=>{const t=strip(o.title||'').slice(0,140);if(!t||!clean(t)||!okImage(t,/photo/i.test((o.medium||'')+' '+(o.medium_brief||''))))return null;
+    const s=safeUrl(o.image?.thumb?.replace(/^\/\//,'https://')||o.image?.square),L=safeUrl(o.image?.full?.replace(/^\/\//,'https://'))||s;if(!s)return null;
+    return mk({id:'lc'+hash(o.links?.item||t),k:'image',layer:archLayer(t+' '+(o.medium_brief||'')),src:'Library of Congress',t,c:[t,o.created_published_date].filter(Boolean).join(', ').slice(0,160),a:(o.creator||'').slice(0,60),d:yearOf(o.created_published_date),l:'Library of Congress; check rights on the record',u:safeUrl(o.links?.item?.replace(/^\/\//,'https://'))||'https://www.loc.gov/pictures/',s,L})}).filter(Boolean);
+}
+async function europeana(q){
+  const r=await fetchJSON(`https://api.europeana.eu/record/v2/search.json?wskey=api2demo&query=${encodeURIComponent(q)}&qf=TYPE:IMAGE&reusability=open&rows=24&profile=minimal`,8000);
+  return (r.items||[]).map(o=>{const t=strip((o.title||[])[0]||'').slice(0,140),s=safeUrl((o.edmPreview||[])[0]);if(!t||!s||!clean(t)||!okImage(t,false))return null;
+    return mk({id:'eu'+hash(o.id),k:'image',layer:archLayer(t),src:'Europeana',orig:(o.dataProvider||[])[0]||'',t,c:[t,(o.year||[])[0]].filter(Boolean).join(', '),d:yearOf((o.year||[])[0]),l:'Openly licensed; see the record',u:safeUrl(o.guid)||'https://www.europeana.eu',s,L:s})}).filter(Boolean);
+}
+async function archiveImages(q){
+  const qq=`(${q}) AND mediatype:image AND (subject:(advertising OR advertisement OR advertisements OR poster OR posters OR packaging OR label OR logo OR "graphic design" OR typography) OR collection:(advertisements OR posters))`;
+  const r=await fetchJSON(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(qq)}&fl[]=identifier&fl[]=title&fl[]=year&fl[]=date&rows=24&output=json`,9000);
+  return (r.response?.docs||[]).filter(d=>d.identifier&&clean(d.title||'')&&okImage(d.title||'',false)).map(d=>{const t=String(d.title||d.identifier).slice(0,140);
+    return mk({id:'iai'+d.identifier,k:'image',layer:archLayer(t+' advertisement'),src:'Internet Archive',t,c:t,d:yearOf(d.year||d.date),l:'Rights vary; see the Internet Archive page',u:'https://archive.org/details/'+encodeURIComponent(d.identifier),s:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),L:'https://archive.org/services/img/'+encodeURIComponent(d.identifier)})});
+}
+/* ---------- definitions ---------- */
+async function definitions(q){
+  const key=q.trim().toLowerCase();if(PLAN&&PLAN.rare)return [];
+  const out=[];
+  try{const r=await fetchJSON(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(key.replace(/\s+/g,'_'))}`,5000);const e=(r.en||[])[0];
+    const defs=(e?.definitions||[]).map(d=>strip(d.definition)).filter(d=>d&&clean(d));
+    if(defs.length)out.push(mk({id:'df'+hash(key),k:'def',layer:'frameworks',src:'Wiktionary',t:key,pos:(e.partOfSpeech||'').toLowerCase(),c:defs[0],c2:defs[1]||'',l:'Wiktionary, CC BY-SA',u:'https://en.wiktionary.org/wiki/'+encodeURIComponent(key.replace(/\s+/g,'_'))}))}catch(e){}
+  if(!out.length&&!/\s/.test(key)){try{const r=await fetchJSON(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`,5000);const m=r[0]?.meanings?.[0],d=m?.definitions?.[0]?.definition;
+    if(d&&clean(d))out.push(mk({id:'df'+hash(key),k:'def',layer:'frameworks',src:'Free Dictionary',t:key,pos:m.partOfSpeech||'',c:d,c2:m.definitions?.[1]?.definition||'',l:'Wiktionary via the Free Dictionary API, CC BY-SA',u:(r[0].sourceUrls||[])[0]||'https://dictionaryapi.dev'}))}catch(e){}}
+  return out;
+}
+/* ---------- reports (live) ---------- */
+async function reports(q){
+  const f=range?`,from_publication_date:${fromYear()}-01-01`:'';
+  const r=await fetchJSON(`https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=10&filter=type:report${f}&select=id,display_name,publication_year,authorships,primary_location,doi,cited_by_count`,8000);
+  return (r.results||[]).filter(w=>w.display_name&&clean(w.display_name)).map(w=>{const org=(w.authorships||[]).flatMap(a=>a.institutions||[]).map(i=>i.display_name)[0]||(w.authorships||[])[0]?.author?.display_name||'';const venue=w.primary_location?.source?.display_name||'';
+    return mk({id:'rp'+String(w.id).split('/').pop(),k:'article',layer:'research',src:'OpenAlex',orig:org||venue,t:w.display_name.slice(0,200),c:['Report',org,venue].filter(Boolean).join(' · '),d:w.publication_year?String(w.publication_year):'',a:org,l:'Report',u:safeUrl(w.doi)||safeUrl(w.primary_location?.landing_page_url)||w.id})});
+}
 async function live(q,assoc,k){
   const jobs=[],want=new Set(SOURCES.filter(s=>s.on).map(s=>s.id)),done=new Set();
   const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} sources answered`};
   const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
   add('arena',arena(q,48),1,q);add('appstore',appstore(q,8),.95,q);add('arena',arena(q+' ui',24,'product'),.9,q);add('arena',arena(q+' app',16,'product'),.85,q);add('arena',arena(q+' website',16,'product'),.85,q);add('sites',sites(q),1.05,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
-  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);(PLAN&&PLAN.exp||[]).forEach(x=>{add('arena',arena(x,24),.9,q);add('bluesky',bluesky(x),.8,q);add('index',indexSearch(x,'img'),.9,q)});add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('reddit',redditDesign(q),.95,q);add('bluesky',bluesky(q),.95,q);add('mastodon',mastodon(q),.85,q);add('flickr',flickr(q),.85,q);add('arena',arenaBoards(q),.95,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
+  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);(PLAN&&PLAN.exp||[]).forEach(x=>{add('arena',arena(x,24),.9,q);add('bluesky',bluesky(x),.8,q);add('index',indexSearch(x,'img'),.9,q)});add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('reddit',redditDesign(q),.95,q);add('bluesky',bluesky(q),.95,q);add('mastodon',mastodon(q),.85,q);add('flickr',flickr(q),.85,q);add('arena',arenaBoards(q),.95,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('papers',reports(q),.8,q);add('frameworks',Promise.resolve(frameworks(q)),1,q);add('frameworks',definitions(q),1,q);const aq=q.replace(/\b(old school|vintage|retro|classic|heritage|archive|archival)\b/gi,' ').replace(/\s+/g,' ').trim()||q;add('museums',met(aq,12),.8,q);add('museums',aic(aq,16),.8,q);add('museums',cma(aq,14),.8,q);add('museums',vam(aq,18),.8,q);add('libraries',locPictures(aq,20),.8,q);add('libraries',europeana(aq),.75,q);add('libraries',archiveImages(aq),.8,q);add('hn',hnQuotes(q),.7,q);
   assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
   const fin=res=>{SOURCES.forEach(s=>s.n=0);res.forEach(({src,r,tag})=>{if(tag===q)SOURCES.find(s=>s.id===src).n+=r.length});return res};
@@ -690,7 +828,8 @@ async function queryPlan(q){
 }
 function planScore(it){const P=PLAN;if(!P)return null;const text=[it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||'',it.board||''].join(' ').toLowerCase(),st=it.st;
   if(P.anchor.length&&!P.anchor.every(a=>st.has(a)||text.includes(a)))return -1;
-  const dh=P.desc.filter(d=>st.has(d)).length,sh=P.syn.some(x=>new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(text));
+  const ARCH=/^(The Met|Art Institute of Chicago|Cleveland Museum of Art|V&A|Library of Congress|Europeana|Internet Archive)$/,yr=+String(it.d||'').slice(0,4),old=ARCH.test(it.src)||(yr&&yr<2006)||/\b(19[0-9]\d)\b/.test(text);
+  const dh=P.desc.filter((d,i)=>st.has(d)||(old&&ERA.test(P.descRaw[i]||''))).length,sh=P.syn.some(x=>new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(text));
   const dScore=P.desc.length?Math.max(dh/P.desc.length,sh?.8:0):1;
   if(!P.anchor.length&&dScore<.99)return -1;
   if(P.anchor.length&&!PLAN.rare&&dScore<.3)return -1;
@@ -702,26 +841,28 @@ function rank(q,assoc,res){const PR=phraseRx(q);
   const cov=it=>{if(!qst.length)return 0;let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});const c=s/qst.length;return multi?c*c:c};
   const prom=it=>{const tq=toks(it.t).filter(w=>!STOP.has(w)).map(stem);if(!tq.length)return 0;if(toks(it.t).join(' ').startsWith(ql))return 1;if(QS.has(tq[0]))return .8;return tq.some(x=>QS.has(x))?.5:.15};
   const direct=new Map(),ind=new Map();
-  let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
+  let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(isQ&&(it.k==='framework'||it.k==='def')){direct.set(it.id,it.k==='def'?1:.95-j*.01);return}if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
     if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const ps=!PR&&PLAN?planScore(it):null;if(ps!==null&&ps<0)return;const c0=ps!==null?ps:it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&ps===null&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
     else{if(isText(it))return;it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
-    while(chosen.length<limit&&cand.length){let best=0,bv=-1;for(let i=0;i<Math.min(cand.length,40);i++){const c=cand[i];let v=c.v,dup=0;for(const ch of chosen){if(jac(c.it.ts,ch.it.ts)>=.7)dup++;if(dup>=2)break}v-=.08*dup;const ns=bySrc[c.it.src]||0;if(chosen.length<40&&ns>=12)v-=.04*(ns-11);if(v>bv){bv=v;best=i}}
+    while(chosen.length<limit&&cand.length){let best=0,bv=-1;for(let i=0;i<Math.min(cand.length,160);i++){const c=cand[i];let v=c.v,dup=0;for(const ch of chosen){if(jac(c.it.ts,ch.it.ts)>=.7)dup++;if(dup>=2)break}v-=.08*dup;const ns=bySrc[c.it.src]||0,capS=Math.max(14,Math.round(limit*.3));if(chosen.length<40&&ns>=12)v-=.04*(ns-11);if(ns>=capS)v-=.6+.01*(ns-capS);if(v>bv){bv=v;best=i}}
       const c=cand.splice(best,1)[0];chosen.push(c);bySrc[c.it.src]=(bySrc[c.it.src]||0)+1}return chosen.map(c=>c.id)};
   const d=[...direct].sort((a,b)=>b[1]-a[1]),i2=[...ind].sort((a,b)=>b[1]-a[1]);
   const nI=door&&assoc.length?Math.min(i2.length,40):0,outD=pick(d,200-nI);
   const vis=outD.filter(id=>!isText(BY.get(id))),txt=outD.filter(id=>isText(BY.get(id))).slice(0,Math.max(12,Math.min(36,Math.round(vis.length*.4))));
   return {out:[...vis,...txt,...pick(i2,nI)],matches:vis.length+txt.length,hidden};
 }
-const isText=it=>it.k==='article'||it.k==='post'||it.k==='quote';
+const isText=it=>it.k==='article'||it.k==='post'||it.k==='quote'||it.k==='framework'||it.k==='def';
 
 /* ---------- frames ---------- */
 const tierOf=r=>r<8?'A':r<40?'B':'C';
-const KIND={web:'Website',image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
+const KIND={web:'Website',framework:'Framework',def:'Definition',image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
 function frameHTML(it,tier){
   const pin='<button class="pin" type="button" aria-label="Save to board"><i></i></button>'+(it.s&&!isText(it)?'<button class="cpy" type="button" title="Copy image" aria-label="Copy image"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="4.5" width="8" height="8" rx="1"/><path d="M9.5 2.5v-1h-8v8h1"/></svg></button>':'')+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
   const meta=`<small>${esc([it.orig&&it.src!=='Openverse'?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · '))}</small>`;
+  if(it.k==='def'){const wd=tier==='A'?340:tier==='B'?300:250;return `${pin}<div class="tx def" style="width:${wd}px"><div class="in"><span class="k">Definition${it.pos?' · '+esc(it.pos):''}</span><p class="hw">${esc(it.t)}</p><p>${words(it.c)}</p>${it.c2&&tier!=='C'?`<p class="by">2. ${esc(it.c2)}</p>`:''}</div></div>`}
+  if(it.k==='framework'){const wd=tier==='A'?340:tier==='B'?300:250;return `${pin}<div class="tx fw" style="width:${wd}px"><div class="in"><span class="k">Framework · ${esc(it.a)}, ${esc(it.yr)}</span><p class="tt">${esc(it.t)}</p><p>${words(it.c)}</p></div></div>`}
   if(it.k==='quote'){const wd=tier==='A'?300:tier==='B'?230:170;return `${pin}<div class="tx quote" style="width:${wd}px"><div class="in"><span class="k">Quote · ${esc(it.orig||it.src)}</span><p class="qt">“${esc(it.c)}”</p><p class="by">${esc([it.a,it.orig&&it.orig!==it.src?it.orig:it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</p></div></div>`}
   if(isText(it)){const wd=tier==='A'?260:tier==='B'?210:160;return `${pin}<div class="tx" style="width:${wd}px"><div class="in"><span class="k">${esc(LNAME[it.layer])} · ${esc([it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</span>${it.th?`<img class="thumb" src="${esc(it.th)}" alt="" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p>${it.c&&it.c!==it.t?`<p>${words(it.c)}</p>`:''}</div></div>`}
   const Lx=tier==='A'?260:tier==='B'?150:84,r=it.r||1,w=Math.round(r>=1?Lx:Lx*r),h=Math.round(r>=1?Lx/r:Lx),cw=tier==='A'?Math.max(w,210):Math.max(w,tier==='B'?130:0);
@@ -816,7 +957,7 @@ function chartLine(title,sub,pts,src){const W2=520,H=180,p=34,mx=Math.max(...pts
 function chartBars(title,sub,pts,src){const mx=Math.max(...pts.map(x=>x.v))||1;return `<figure class="ch"><figcaption><b>${esc(title)}</b><span>${esc(sub)}</span></figcaption><div class="bars">${pts.map(x=>`<div class="br"><span class="bl">${esc(x.l)}</span><span class="bt"><i style="width:${(x.v/mx*100).toFixed(1)}%"></i></span><span class="bv">${x.v.toLocaleString()}</span></div>`).join('')}</div><p class="src">${esc(src)}</p></figure>`}
 
 /* ---------- board (pins) ---------- */
-const slim=it=>{const o={};['id','k','layer','src','orig','t','c','a','l','u','u2','s','L','s0','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
+const slim=it=>{const o={};['id','k','layer','src','orig','t','c','c2','pos','yr','a','l','u','u2','s','L','s0','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it),q:query};else delete pins[f.it.id];store.set('pins',pins);paintBoard()}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{if(W.has(id))return;const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it)return;const f=makeFrame(it,20,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''})}
 function paintBoard(){const gOf=p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?g.title:''};const ps=Object.values(pins).sort((a,b)=>gOf(a).localeCompare(gOf(b)));$('#pinN').textContent=ps.length;let lastG=null;

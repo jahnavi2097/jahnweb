@@ -1,227 +1,142 @@
 {
- "Publications: Ad Age": {
-  "items": 1230,
-  "new": 807
+ "Research: Kantar": {
+  "items": 1240,
+  "new": 806
  },
- "Publications: The Drum": {
-  "items": 1231,
-  "new": 788
+ "Research: Think with Google": {
+  "items": 114,
+  "new": 19
  },
- "Publications: Ads of the World": {
-  "items": 1150,
-  "new": 773
+ "Research: WARC": {
+  "items": 445,
+  "new": 162
  },
- "Publications: Shots": {
-  "items": 873,
-  "new": 363
+ "Research: Accenture Song": {
+  "items": 157,
+  "new": 26
  },
- "Research: Contagious": {
-  "items": 357,
-  "new": 160
- },
- "Agencies: AKQA": {
-  "items": 0,
-  "new": 0
- },
- "Agencies: Wieden+Kennedy": {
-  "items": 15,
-  "new": 15
- },
- "Agencies: Mother": {
-  "items": 0,
-  "new": 0
- },
- "Agencies: R/GA": {
-  "items": 15,
-  "new": 15
- },
- "Agencies: Pentagram": {
-  "items": 1,
-  "new": 1
- },
- "Agencies: Collins": {
-  "items": 0,
-  "new": 0
- },
- "Agencies: Ogilvy": {
-  "items": 15,
-  "new": 15
- },
- "Agencies: BBDO": {
-  "items": 15,
-  "new": 15
- },
- "Agencies: Mischief": {
-  "items": 0,
-  "new": 0
- },
- "Agencies: VML": {
-  "items": 1,
-  "new": 1
- },
- "Agencies: Publicis": {
-  "items": 15,
-  "new": 15
- },
- "Agencies: Anomaly": {
-  "items": 15,
-  "new": 15
- },
- "Agencies: Uncommon": {
-  "items": 0,
-  "new": 0
- },
- "Agencies: Webby Awards": {
-  "items": 635,
-  "new": 282
- },
- "Agencies: adam&eveDDB": {
-  "items": 5,
-  "new": 5
- },
- "Campaigns: Cannes Lions": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: The One Club": {
-  "items": 1165,
-  "new": 1165
- },
- "Campaigns: Webby Awards": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Ad Age": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: The Drum": {
-  "items": 0,
-  "new": 0
- },
- "Campaigns: Contagious": {
-  "items": 1,
-  "new": 1
- },
- "Campaigns: Shots": {
-  "items": 2,
-  "new": 2
- },
- "Campaigns: Effie": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Apple": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Nike": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Spotify": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Duolingo": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Heinz": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Burger King": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: McDonald's": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Airbnb": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: IKEA": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Patagonia": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Glossier": {
-  "items": 14,
-  "new": 14
- },
- "Campaigns: Verizon": {
-  "items": 15,
-  "new": 15
- },
- "Campaigns: Campaign Brief": {
-  "items": 180,
-  "new": 180
- },
- "Campaigns: Mumbrella": {
+ "Strategy: MIT Sloan Management Review": {
   "items": 120,
   "new": 120
  },
- "Campaigns: Branding in Asia": {
-  "items": 16,
-  "new": 16
+ "Strategy: Not Boring": {
+  "items": 20,
+  "new": 20
  },
- "Campaigns: Vimeo Staff Picks": {
-  "items": 10,
-  "new": 10
+ "Strategy: The Diff": {
+  "items": 5,
+  "new": 5
  },
- "Campaigns: The Inspiration Room": {
-  "items": 0,
-  "new": 0,
-  "error": "ParseError: syntax error: line 1, column 0"
+ "Strategy: Mark Ritson": {
+  "items": 267,
+  "new": 225
  },
- "Campaigns: Campaign Asia": {
-  "items": 1231,
-  "new": 1220
+ "Strategy: Sweathead": {
+  "items": 20,
+  "new": 20
  },
- "Campaigns: AdForum": {
-  "items": 228,
-  "new": 228
+ "Strategy: The Marketing Millennials": {
+  "items": 1,
+  "new": 1
  },
- "Campaigns: Clio Awards": {
-  "items": 703,
-  "new": 703
+ "Strategy: Wunderman Thompson Intelligence": {
+  "items": 94,
+  "new": 90
  },
- "Campaigns: D&AD work": {
-  "items": 921,
-  "new": 921
+ "Strategy: Interbrand": {
+  "items": 215,
+  "new": 213
  },
- "Campaigns: Creative Salon": {
-  "items": 1196,
-  "new": 1054
+ "Strategy: IPA effectiveness": {
+  "items": 184,
+  "new": 163
  },
- "Campaigns: afaqs": {
-  "items": 1200,
-  "new": 1193
+ "Strategy: System1": {
+  "items": 389,
+  "new": 329
  },
- "Campaigns: Inspiration Room": {
-  "items": 0,
+ "Strategy: Ehrenberg-Bass": {
+  "items": 127,
+  "new": 103
+ },
+ "Strategy: Havas Meaningful Brands": {
+  "items": 77,
+  "new": 74
+ },
+ "Strategy: Edelman Trust": {
+  "items": 280,
+  "new": 249
+ },
+ "Strategy: Dentsu": {
+  "items": 308,
+  "new": 298
+ },
+ "Strategy: Deloitte Digital": {
+  "items": 288,
+  "new": 259
+ },
+ "Strategy: BCG brand": {
+  "items": 1244,
+  "new": 1244
+ },
+ "Strategy: Bain consumer": {
+  "items": 1244,
+  "new": 1242
+ },
+ "Strategy: Think with Google": {
+  "items": 114,
   "new": 0
  },
- "Campaigns: Ads of the World": {
-  "items": 1148,
+ "Strategy: WARC": {
+  "items": 442,
+  "new": 2
+ },
+ "Strategy: LinkedIn B2B Institute": {
+  "items": 69,
+  "new": 51
+ },
+ "Strategy: Brand strategy": {
+  "items": 292,
+  "new": 271
+ },
+ "Strategy: Strategy frameworks": {
+  "items": 562,
+  "new": 511
+ },
+ "Strategy: BCG": {
+  "items": 1221,
+  "new": 773
+ },
+ "Strategy: Bain": {
+  "items": 1234,
+  "new": 677
+ },
+ "Strategy: strategy+business": {
+  "items": 283,
+  "new": 282
+ },
+ "Strategy: a16z": {
+  "items": 1201,
+  "new": 1198
+ },
+ "Strategy: Accenture Song": {
+  "items": 714,
+  "new": 505
+ },
+ "Strategy: Marketing Examples": {
+  "items": 136,
+  "new": 136
+ },
+ "Strategy: Faris Yakob": {
+  "items": 14,
   "new": 12
  },
- "Campaigns: Social campaigns 2": {
-  "items": 462,
-  "new": 383
+ "Strategy: Kantar": {
+  "items": 1240,
+  "new": 1
  },
- "Campaigns: Influencer campaigns": {
-  "items": 611,
-  "new": 512
- },
- "Campaigns: Viral campaigns": {
-  "items": 700,
-  "new": 613
+ "Strategy: McKinsey marketing": {
+  "items": 1253,
+  "new": 1234
  }
 }
