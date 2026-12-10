@@ -180,7 +180,7 @@ def main():
     jobs = [(g, n, u) for g, lst in feeds.items() for n, u in lst]
     if '--only' in sys.argv:
         keep = set(sys.argv[sys.argv.index('--only') + 1].split(','))
-        jobs = [j for j in jobs if j[1] in keep and not j[2].startswith('q:')]
+        jobs = [j for j in jobs if j[1] in keep and ('--q' in sys.argv or not j[2].startswith('q:'))]
     with cf.ThreadPoolExecutor(8) as ex:
         for name, group, got, err in ex.map(lambda j: collect_one(*j, backfill), jobs):
             new = 0
