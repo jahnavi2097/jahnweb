@@ -579,14 +579,17 @@ async function officialSite(q){
     const c=e.entities?.[hit.id]?.claims?.P856;return c?String(c[0].mainsnak?.datavalue?.value||''):''}catch(e){return ''}
 }
 const shotUrl=(u,mob,r)=>`https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?${mob?'vpw=390&vph=844&w=390&h=844':'w=1280&h=800'}${r?'&r='+r:''}`;
-const shotReady=(u,mob)=>new Promise(res=>{let n=0;const want=mob?390:1280;const tryi=()=>{const im=new Image();im.onload=()=>{if(im.naturalWidth===want)res(im.src);else if(++n<4)setTimeout(tryi,3500);else res('')};im.onerror=()=>res('');im.src=shotUrl(u,mob,n)};tryi()});
+const shotOk=im=>{try{const c=document.createElement('canvas');c.width=48;c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data;let yellow=0,light=0,sum=0,sum2=0;const n=d.length/4;
+  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],l=(r+g+b)/3;sum+=l;sum2+=l*l;if(r>215&&g>160&&g<215&&b<110)yellow++;if(r>235&&g>235&&b>235)light++}
+  const sd=Math.sqrt(sum2/n-(sum/n)**2);if(sd<6)return false;if(yellow/n>.04&&light/n>.45)return false;return true}catch(e){return false}};
+const shotReady=(u,mob)=>new Promise(res=>{let n=0;const want=mob?390:1280;const tryi=()=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(im.naturalWidth!==want){if(++n<4)setTimeout(tryi,3500);else res('');return}res(shotOk(im)?im.src:'')};im.onerror=()=>res('');im.src=shotUrl(u,mob,n)};tryi()});
 async function sites(q){
   let urls=[];if(siteUrl)urls.push(siteUrl);
   else{const w=await officialSite(q);if(w)urls.push(w)}
   urls=[...new Set(urls.map(u=>/^https?:/.test(u)?u:'https://'+u))].slice(0,1);
   const out=[];
   await Promise.all(urls.flatMap(u=>[false,true].map(async mob=>{const src=await shotReady(u,mob);if(!src)return;const dom=host(u);
-    out.push(mk({id:'ws'+hash(u+mob),k:'screen',layer:'product',src:'Live website',orig:dom,t:`${dom} homepage, ${mob?'mobile':'desktop'}`,c:`${dom} homepage as it looks today, ${mob?'on a phone':'on a laptop'}`,d:new Date().toISOString().slice(0,10),l:'Screenshot of the live site, taken by WordPress mShots',u,s:src,L:src,r:mob?390/844:1280/800}))})));
+    out.push(mk({id:'ws'+hash(u+mob),k:'web',layer:'product',src:'Live website',orig:dom,t:`${dom} homepage, ${mob?'mobile':'desktop'}`,c:`${dom} homepage as it looks today, ${mob?'on a phone':'on a laptop'}`,d:new Date().toISOString().slice(0,10),l:'Screenshot of the live site, taken by WordPress mShots',u,s:src,L:src,r:mob?390/844:1280/800}))})));
   return out;
 }
 async function live(q,assoc,k){
@@ -630,7 +633,7 @@ const isText=it=>it.k==='article'||it.k==='post'||it.k==='quote';
 
 /* ---------- frames ---------- */
 const tierOf=r=>r<8?'A':r<40?'B':'C';
-const KIND={image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
+const KIND={web:'Website',image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
 function frameHTML(it,tier){
   const pin='<button class="pin" type="button" aria-label="Save to board"><i></i></button>'+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
   const meta=`<small>${esc([it.orig&&it.src!=='Openverse'?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · '))}</small>`;
