@@ -174,6 +174,9 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #toast.on{opacity:1}
 
 /* artifact-finder additions */
+.cpy{position:absolute;right:20px;top:-6px;width:22px;height:22px;z-index:3;opacity:0;transition:opacity .15s;display:grid;place-items:center;background:#fff;border:1px solid #202122;box-shadow:1px 1px 0 #202122;color:var(--ink)}
+.cpy:hover{background:var(--ink);color:#fff}
+.fr:hover .cpy,.fr:focus-within .cpy{opacity:1}
 .grp{position:absolute;left:0;top:0;background:rgba(241,242,243,.7);border:1px solid #c8ccd1;border-radius:10px}
 .grp .gh{display:flex;align-items:center;gap:8px;padding:10px 12px 0 8px;cursor:grab}
 .grp .grip,.note .grip{color:#a2a9b1;font-size:16px;line-height:1;padding:4px;border-radius:4px}
@@ -335,6 +338,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <p>Each frame names where it came from. Hover a frame and click ↗ to open the original page, or click the frame to see it large with its credit and license.</p>
     <h3>Saving</h3>
     <ul>
+      <li>Hover an image and click the copy icon to copy it, ready to paste into Figma, slides or a doc. In the large view, use Copy image or press C.</li>
       <li>Hover a frame and click the square in its corner to save it to your board. It stays through every search, on this device.</li>
       <li>From the board: copy a link to share it, download the images with a source list, copy the list, paste it into Figma or Miro, or copy a ready prompt to paste into Claude.</li>
     </ul>
@@ -635,7 +639,7 @@ const isText=it=>it.k==='article'||it.k==='post'||it.k==='quote';
 const tierOf=r=>r<8?'A':r<40?'B':'C';
 const KIND={web:'Website',image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
 function frameHTML(it,tier){
-  const pin='<button class="pin" type="button" aria-label="Save to board"><i></i></button>'+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
+  const pin='<button class="pin" type="button" aria-label="Save to board"><i></i></button>'+(it.s&&!isText(it)?'<button class="cpy" type="button" title="Copy image" aria-label="Copy image"><svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4.5" y="4.5" width="8" height="8" rx="1"/><path d="M9.5 2.5v-1h-8v8h1"/></svg></button>':'')+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
   const meta=`<small>${esc([it.orig&&it.src!=='Openverse'?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · '))}</small>`;
   if(it.k==='quote'){const wd=tier==='A'?300:tier==='B'?230:170;return `${pin}<div class="tx quote" style="width:${wd}px"><div class="in"><span class="k">Quote · ${esc(it.orig||it.src)}</span><p class="qt">“${esc(it.c)}”</p><p class="by">${esc([it.a,it.orig&&it.orig!==it.src?it.orig:it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</p></div></div>`}
   if(isText(it)){const wd=tier==='A'?260:tier==='B'?210:160;return `${pin}<div class="tx" style="width:${wd}px"><div class="in"><span class="k">${esc(LNAME[it.layer])} · ${esc([it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</span>${it.th?`<img class="thumb" src="${esc(it.th)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p>${it.c&&it.c!==it.t?`<p>${words(it.c)}</p>`:''}</div></div>`}
@@ -876,7 +880,7 @@ $('#bPng').onclick=async()=>{if(!needBoard())return;toast('Building the image…
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 view.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#search form,#opts,select,#dots,#door,#when,input,.pin,.go,.play,[contenteditable],.gx,.nx'))return;
+  if(e.target.closest('#search form,#opts,select,#dots,#door,#when,input,.pin,.go,.cpy,.play,[contenteditable],.gx,.nx'))return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){act={type:'pinch',d:dist2(),s:cam.s};return}
   const ge=e.target.closest('.grp'),ne=e.target.closest('.note');
@@ -907,28 +911,39 @@ const end=e=>{ptrs.delete(e.pointerId);if(!act)return;const a=act;act=null;
 view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
 view.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){e.stopPropagation();search(w.dataset.w);return}
   const pl=e.target.closest('.play');if(pl){const f=W.get(pl.closest('.fr').dataset.id);f&&toggleSound(f);return}
+  const cp=e.target.closest('.cpy');if(cp){const f=W.get(cp.closest('.fr').dataset.id);if(f)copyImage(f.it);return}
   const p=e.target.closest('.pin');if(p){const f=W.get(p.closest('.fr').dataset.id);if(f){setPin(f,!f.pinned);toast(f.pinned?`Saved to your board (${Object.keys(pins).length}).`:'Removed from your board.')}}});
 view.addEventListener('keydown',e=>{const fe=e.target.closest&&e.target.closest('.fr');if(fe&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const f=W.get(fe.dataset.id);f&&openHero(f)}});
 
 
 const toggleSound=()=>{};
+/* ---------- copy image ---------- */
+const origImg=it=>it.s0||(/weserv/.test(it.L||it.s||'')?'https://'+decodeURIComponent(((it.L||it.s).match(/url=([^&]+)/)||[])[1]||''):(it.L||it.s));
+async function copyImage(it){
+  const src=origImg(it);if(!src)return;const line=[it.t,[it.a,it.l].filter(Boolean).join(', '),it.u].filter(Boolean).join(' | ');
+  const toPng=async b=>{if(b.type==='image/png')return b;const bm=await createImageBitmap(b);const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);return await new Promise(r=>c.toBlob(r,'image/png'))};
+  const get=async u=>{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw new Error(r.status);const b=await r.blob();if(!/^image\//.test(b.type))throw new Error('type');return toPng(b)};
+  const png=get(src).catch(()=>get(`https://images.weserv.nl/?url=${encodeURIComponent(src.replace(/^https?:\/\//,''))}&w=1600&we&output=png`));
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':png,'text/plain':new Blob([line],{type:'text/plain'})})]);toast('Image copied. Paste it into Figma, slides or a doc.',3500)}
+  catch(e){try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);toast('Image copied.')}catch(e2){try{await navigator.clipboard.writeText(src);toast('This image can’t be copied directly, so its link was copied instead.',4000)}catch(e3){toast('Copying was blocked by the browser.')}}}
+}
 /* ---------- hero ---------- */
 let heroF=null;
 function openHero(f){heroF=f;const it=f.it,L=$('#heroL'),M=$('#heroMeta');
   const links=[it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Open the source${it.orig?` (${esc(it.orig)})`:''}</a>`:'',it.u2&&it.u2!==it.u?`<a href="${esc(it.u2)}" target="_blank" rel="noopener">Found on ${esc(it.src)}</a>`:''].join('');
-  const pinB=`<button class="pri" type="button" data-act="pin">${f.pinned?'Remove from board':'Save to board'}</button>`;
+  const cpyB=it.s&&!isText(it)?`<button type="button" data-act="copy">Copy image</button>`:'';const pinB=`<button class="pri" type="button" data-act="pin">${f.pinned?'Remove from board':'Save to board'}</button>`;
   if(it.k==='quote')L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">Quote · ${esc(it.orig||it.src)}</p><p class="qt">“${esc(it.c)}”</p><p style="font-size:14px;color:var(--mute)">${esc([it.a,it.d].filter(Boolean).join(', '))} · on “${esc(it.t)}”</p></div></div>`;
   else if(isText(it))L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">${esc(LNAME[it.layer])} · ${esc(it.src)}</p>${it.th?`<img src="${esc(it.th)}" alt="" style="width:100%;max-height:260px;object-fit:cover;border:1px solid var(--line);margin-bottom:14px" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p><p>${words(it.c)}</p></div></div>`;
   else L.innerHTML=`<div id="heroFig">${it.hex?`<div style="width:min(60vw,520px);aspect-ratio:1.4;background:#${esc(it.hex)};display:grid;place-items:center"><img src="${esc(it.s)}" alt="" style="width:40%;filter:${lum(it.hex)>.6?'none':'invert(1)'}"></div>`:`<img src="${esc(it.L||it.s)}" alt="${esc(it.c)}" referrerpolicy="no-referrer" style="background:#eaecf0 url('${esc(it.s)}') center/cover">`}</div>`;
   const hi=L.querySelector('#heroFig > img');if(hi)hi.addEventListener('error',()=>{if(hi.src!==it.s)hi.src=it.s;else if(it.s0&&hi.src!==it.s0)hi.src=it.s0});
-  M.innerHTML=`<p style="font-size:13px;margin:0 0 8px">${esc(LNAME[it.layer])} · ${esc(KIND[it.k]||'Reference')}${it.via?` · <i>found via “${esc(it.via)}”</i>`:''}</p>${isText(it)?'':`<h2>${words(it.c)}</h2>`}${it.a?`<p>${esc(it.a)}</p>`:''}<p>${esc(it.l||'')}</p><div class="acts">${pinB}${links}</div>`;
+  M.innerHTML=`<p style="font-size:13px;margin:0 0 8px">${esc(LNAME[it.layer])} · ${esc(KIND[it.k]||'Reference')}${it.via?` · <i>found via “${esc(it.via)}”</i>`:''}</p>${isText(it)?'':`<h2>${words(it.c)}</h2>`}${it.a?`<p>${esc(it.a)}</p>`:''}<p>${esc(it.l||'')}</p><div class="acts">${pinB}${cpyB}${links}</div>`;
   const order=[...W.values()].filter(g=>!g.el.hidden).sort((a,b)=>a.rank-b.rank),ix=order.indexOf(f);heroF.order=order;
-  M.insertAdjacentHTML('beforeend',`<div id="heroNav"><button type="button" data-act="prev" aria-label="Previous reference">←</button><button type="button" data-act="next" aria-label="Next reference">→</button><span>${ix+1} of ${order.length} · <kbd>←</kbd> <kbd>→</kbd> to browse · <kbd>S</kbd> to save</span></div>`);
+  M.insertAdjacentHTML('beforeend',`<div id="heroNav"><button type="button" data-act="prev" aria-label="Previous reference">←</button><button type="button" data-act="next" aria-label="Next reference">→</button><span>${ix+1} of ${order.length} · <kbd>←</kbd> <kbd>→</kbd> to browse · <kbd>S</kbd> to save · <kbd>C</kbd> to copy</span></div>`);
   if(!$('#hero').classList.contains('open')){$('#hero').classList.add('open');$('#hero .x').focus()}
 }
 function heroStep(d){const o=heroF&&heroF.order;if(!o||!o.length)return;const i=o.indexOf(heroF);const n=o[(i+d+o.length)%o.length];if(n)openHero(n)}
 const close=()=>{document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));$('#heroL').innerHTML=''};
-$('#hero').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){close();search(w.dataset.w);return}const a=e.target.closest('[data-act]');if(a&&heroF){if(a.dataset.act==='prev'||a.dataset.act==='next'){heroStep(a.dataset.act==='next'?1:-1);return}if(a.dataset.act==='pin'){setPin(heroF,!heroF.pinned);a.textContent=heroF.pinned?'Remove from board':'Save to board'}return}if(e.target.id==='hero'||e.target.closest('[data-close]'))close()});
+$('#hero').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){close();search(w.dataset.w);return}const a=e.target.closest('[data-act]');if(a&&heroF){if(a.dataset.act==='prev'||a.dataset.act==='next'){heroStep(a.dataset.act==='next'?1:-1);return}if(a.dataset.act==='copy'){copyImage(heroF.it);return}if(a.dataset.act==='pin'){setPin(heroF,!heroF.pinned);a.textContent=heroF.pinned?'Remove from board':'Save to board'}return}if(e.target.id==='hero'||e.target.closest('[data-close]'))close()});
 ['about','sources'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target.id===id||e.target.closest('[data-close]'))close()}));
 $('#aboutBtn').onclick=()=>{$('#about').classList.add('open');$('#about .x').focus()};
 function paintSources(){$('#srcList').innerHTML=SOURCES.map(s=>`<label><input type="checkbox" data-s="${s.id}" ${s.on?'checked':''}><b>${esc(s.name)}<small>${esc(s.note)}</small></b><span>${query?s.n+' for “'+esc(query)+'”':''}</span></label>`).join('')}
@@ -938,7 +953,7 @@ const drawer=id=>{const d=$('#'+id),open=!d.classList.contains('open');document.
 $('#boardBtn').onclick=()=>{paintBoard();drawer('board')};$('#sigBtn').onclick=()=>{drawer('signals');if(query&&sigFor!==query)loadSignals(query)};
 document.querySelectorAll('.drawer [data-close]').forEach(b=>b.onclick=()=>b.closest('.drawer').classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('open'))}
-  if($('#hero').classList.contains('open')){if((e.key==='s'||e.key==='S')&&heroF){const b=$('#heroMeta [data-act=pin]');setPin(heroF,!heroF.pinned);if(b)b.textContent=heroF.pinned?'Remove from board':'Save to board';toast(heroF.pinned?`Saved to your board (${Object.keys(pins).length}).`:'Removed from your board.')}if(e.key==='ArrowRight'){e.preventDefault();heroStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();heroStep(-1)}}
+  if($('#hero').classList.contains('open')){if((e.key==='c'||e.key==='C')&&heroF&&!e.metaKey&&!e.ctrlKey&&heroF.it.s&&!isText(heroF.it)){copyImage(heroF.it)}if((e.key==='s'||e.key==='S')&&heroF){const b=$('#heroMeta [data-act=pin]');setPin(heroF,!heroF.pinned);if(b)b.textContent=heroF.pinned?'Remove from board':'Save to board';toast(heroF.pinned?`Saved to your board (${Object.keys(pins).length}).`:'Removed from your board.')}if(e.key==='ArrowRight'){e.preventDefault();heroStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();heroStep(-1)}}
   if(e.key==='/'&&document.activeElement!==$('#q')&&!$('.ov.open')){e.preventDefault();home(true);$('#q').focus();$('#q').select()}});
 
 /* ---------- controls ---------- */
