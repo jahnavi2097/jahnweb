@@ -1,0 +1,536 @@
+{
+ "Publications": [
+  [
+   "Adweek",
+   "https://www.adweek.com/feed/"
+  ],
+  [
+   "Ad Age",
+   "https://adage.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  [
+   "The Drum",
+   "q:site:thedrum.com"
+  ],
+  [
+   "Campaign",
+   "https://www.campaignlive.com/rss/news"
+  ],
+  [
+   "Marketing Dive",
+   "https://www.marketingdive.com/feeds/news/"
+  ],
+  [
+   "Marketing Week",
+   "q:site:marketingweek.com"
+  ],
+  [
+   "Digiday",
+   "https://digiday.com/feed/"
+  ],
+  [
+   "Modern Retail",
+   "https://www.modernretail.co/feed/"
+  ],
+  [
+   "Glossy",
+   "https://www.glossy.co/feed/"
+  ],
+  [
+   "Muse by Clio",
+   "https://musebyclios.com/feed/"
+  ],
+  [
+   "Little Black Book",
+   "q:site:lbbonline.com"
+  ],
+  [
+   "Ads of the World",
+   "q:site:adsoftheworld.com"
+  ],
+  [
+   "PR Week",
+   "q:site:prweek.com"
+  ],
+  [
+   "Fast Company",
+   "https://www.fastcompany.com/latest/rss"
+  ],
+  [
+   "The Verge",
+   "https://www.theverge.com/rss/index.xml"
+  ],
+  [
+   "TechCrunch",
+   "https://techcrunch.com/feed/"
+  ],
+  [
+   "Wired",
+   "https://www.wired.com/feed/rss"
+  ],
+  [
+   "Nieman Lab",
+   "https://www.niemanlab.org/feed/"
+  ],
+  [
+   "Highsnobiety",
+   "https://www.highsnobiety.com/feed/"
+  ],
+  [
+   "Hypebeast",
+   "q:site:hypebeast.com"
+  ],
+  [
+   "Retail Dive",
+   "https://www.retaildive.com/feeds/news/"
+  ],
+  [
+   "Social Media Today",
+   "https://www.socialmediatoday.com/feeds/news/"
+  ],
+  [
+   "Ad Age",
+   "q:site:adage.com"
+  ],
+  [
+   "Adweek",
+   "q:site:adweek.com"
+  ],
+  [
+   "Campaign",
+   "q:site:campaignlive.com"
+  ],
+  [
+   "Shots",
+   "q:site:shots.net"
+  ],
+  [
+   "Creative Boom",
+   "q:site:creativeboom.com"
+  ],
+  [
+   "Dieline",
+   "q:site:thedieline.com"
+  ],
+  [
+   "Business of Fashion",
+   "q:site:businessoffashion.com"
+  ],
+  [
+   "Vogue Business",
+   "q:site:voguebusiness.com"
+  ]
+ ],
+ "Design": [
+  [
+   "Dezeen",
+   "https://www.dezeen.com/feed/"
+  ],
+  [
+   "It's Nice That",
+   "q:site:itsnicethat.com"
+  ],
+  [
+   "Creative Review",
+   "q:site:creativereview.co.uk"
+  ],
+  [
+   "Creative Bloq",
+   "https://www.creativebloq.com/feeds/all"
+  ],
+  [
+   "Design Week",
+   "q:site:designweek.co.uk"
+  ],
+  [
+   "Brand New",
+   "q:site:underconsideration.com/brandnew"
+  ],
+  [
+   "BP&O",
+   "q:site:bpando.org"
+  ],
+  [
+   "AIGA Eye on Design",
+   "q:site:eyeondesign.aiga.org"
+  ],
+  [
+   "Fonts In Use",
+   "q:site:fontsinuse.com"
+  ],
+  [
+   "Designboom",
+   "https://www.designboom.com/feed/"
+  ],
+  [
+   "Colossal",
+   "https://www.thisiscolossal.com/feed/"
+  ],
+  [
+   "The Brand Identity",
+   "q:site:the-brandidentity.com"
+  ],
+  [
+   "Abduzeedo",
+   "https://abduzeedo.com/rss.xml"
+  ],
+  [
+   "Sidebar",
+   "https://sidebar.io/feed.xml"
+  ],
+  [
+   "Smashing Magazine",
+   "https://www.smashingmagazine.com/feed/"
+  ],
+  [
+   "UX Collective",
+   "https://uxdesign.cc/feed"
+  ],
+  [
+   "Nielsen Norman Group",
+   "https://www.nngroup.com/feed/rss/"
+  ],
+  [
+   "Information is Beautiful",
+   "https://informationisbeautiful.net/feed/"
+  ],
+  [
+   "FlowingData",
+   "https://flowingdata.com/feed/"
+  ],
+  [
+   "The Pudding",
+   "https://pudding.cool/rss.xml"
+  ],
+  [
+   "Datawrapper blog",
+   "q:site:datawrapper.de/blog"
+  ],
+  [
+   "Dezeen",
+   "q:site:dezeen.com"
+  ],
+  [
+   "Wallpaper*",
+   "q:site:wallpaper.com"
+  ],
+  [
+   "Communication Arts",
+   "q:site:commarts.com"
+  ],
+  [
+   "Behance features",
+   "q:site:behance.net"
+  ]
+ ],
+ "Research": [
+  [
+   "Brandwatch",
+   "https://www.brandwatch.com/blog/feed/"
+  ],
+  [
+   "Forrester",
+   "https://www.forrester.com/blogs/feed/"
+  ],
+  [
+   "Kantar",
+   "q:site:kantar.com"
+  ],
+  [
+   "Nielsen",
+   "q:site:nielsen.com"
+  ],
+  [
+   "Pew Research Center",
+   "https://www.pewresearch.org/feed/"
+  ],
+  [
+   "GWI",
+   "q:site:gwi.com"
+  ],
+  [
+   "eMarketer",
+   "q:site:emarketer.com"
+  ],
+  [
+   "McKinsey",
+   "https://www.mckinsey.com/insights/rss"
+  ],
+  [
+   "Harvard Business Review",
+   "q:site:hbr.org"
+  ],
+  [
+   "Think with Google",
+   "q:site:thinkwithgoogle.com"
+  ],
+  [
+   "Sprout Social",
+   "https://sproutsocial.com/insights/feed/"
+  ],
+  [
+   "Hootsuite",
+   "https://blog.hootsuite.com/feed/"
+  ],
+  [
+   "Later",
+   "q:site:later.com"
+  ],
+  [
+   "YouGov",
+   "https://today.yougov.com/rss"
+  ],
+  [
+   "Ipsos",
+   "https://www.ipsos.com/en-us/rss.xml"
+  ],
+  [
+   "Mintel",
+   "https://www.mintel.com/feed/"
+  ],
+  [
+   "Morning Consult",
+   "q:site:morningconsult.com"
+  ],
+  [
+   "Deloitte Insights",
+   "q:site:deloitte.com/us/en/insights"
+  ],
+  [
+   "Edelman",
+   "q:site:edelman.com"
+  ],
+  [
+   "Trend Hunter",
+   "https://www.trendhunter.com/rss"
+  ],
+  [
+   "Contagious",
+   "q:site:contagious.com"
+  ],
+  [
+   "WARC",
+   "q:site:warc.com"
+  ],
+  [
+   "Gartner",
+   "q:site:gartner.com"
+  ],
+  [
+   "Spotify Advertising",
+   "q:site:ads.spotify.com"
+  ],
+  [
+   "Meta for Business",
+   "https://www.facebook.com/business/news/rss"
+  ],
+  [
+   "Brandwatch",
+   "q:site:brandwatch.com"
+  ],
+  [
+   "Forrester",
+   "q:site:forrester.com"
+  ],
+  [
+   "Ipsos",
+   "q:site:ipsos.com"
+  ],
+  [
+   "Mintel",
+   "q:site:mintel.com"
+  ],
+  [
+   "WGSN",
+   "q:site:wgsn.com"
+  ],
+  [
+   "Accenture Song",
+   "q:\"Accenture Song\" research"
+  ],
+  [
+   "Meltwater",
+   "q:site:meltwater.com"
+  ],
+  [
+   "Sprout Social",
+   "q:site:sproutsocial.com"
+  ],
+  [
+   "Statista",
+   "q:site:statista.com"
+  ]
+ ],
+ "Agencies": [
+  [
+   "AKQA",
+   "q:AKQA"
+  ],
+  [
+   "Wieden+Kennedy",
+   "q:\"Wieden+Kennedy\""
+  ],
+  [
+   "Droga5",
+   "q:Droga5"
+  ],
+  [
+   "Mother",
+   "q:\"Mother London\" OR \"Mother agency\""
+  ],
+  [
+   "R/GA",
+   "q:\"R/GA\" agency"
+  ],
+  [
+   "Pentagram",
+   "q:Pentagram design"
+  ],
+  [
+   "Collins",
+   "q:\"Collins\" design studio brand"
+  ],
+  [
+   "Jones Knowles Ritchie",
+   "q:\"Jones Knowles Ritchie\""
+  ],
+  [
+   "Wolff Olins",
+   "q:\"Wolff Olins\""
+  ],
+  [
+   "Koto",
+   "q:\"Koto\" studio branding"
+  ],
+  [
+   "DesignStudio",
+   "q:DesignStudio branding"
+  ],
+  [
+   "Landor",
+   "q:Landor brand"
+  ],
+  [
+   "Ogilvy",
+   "q:Ogilvy campaign"
+  ],
+  [
+   "BBDO",
+   "q:BBDO campaign"
+  ],
+  [
+   "Mischief",
+   "q:\"Mischief\" agency campaign"
+  ],
+  [
+   "Gut",
+   "q:\"GUT\" agency campaign"
+  ],
+  [
+   "VML",
+   "q:VML campaign"
+  ],
+  [
+   "Publicis",
+   "q:\"Publicis\" campaign"
+  ],
+  [
+   "Anomaly",
+   "q:Anomaly agency campaign"
+  ],
+  [
+   "Uncommon",
+   "q:\"Uncommon Creative Studio\""
+  ],
+  [
+   "Huge",
+   "q:\"Huge\" agency"
+  ],
+  [
+   "Instrument",
+   "q:\"Instrument\" agency"
+  ],
+  [
+   "Work & Co",
+   "q:\"Work & Co\""
+  ],
+  [
+   "Superunion",
+   "q:Superunion"
+  ],
+  [
+   "Kantar BrandZ",
+   "q:\"Kantar BrandZ\""
+  ],
+  [
+   "Forrester report",
+   "q:Forrester report marketing"
+  ],
+  [
+   "Brandwatch report",
+   "q:Brandwatch report"
+  ],
+  [
+   "Cannes Lions winners",
+   "q:\"Cannes Lions\" Grand Prix"
+  ],
+  [
+   "D&AD",
+   "q:\"D&AD\" pencil"
+  ],
+  [
+   "Webby Awards",
+   "q:\"Webby Awards\""
+  ]
+ ],
+ "Campaigns": [
+  [
+   "Brand campaigns",
+   "q:\"brand campaign\""
+  ],
+  [
+   "Social campaigns",
+   "q:\"social campaign\" brand"
+  ],
+  [
+   "TikTok campaigns",
+   "q:TikTok brand campaign"
+  ],
+  [
+   "Rebrands",
+   "q:rebrand \"new identity\""
+  ],
+  [
+   "Out-of-home",
+   "q:\"out-of-home\" campaign"
+  ],
+  [
+   "Experiential",
+   "q:experiential activation brand"
+  ],
+  [
+   "Loyalty programs",
+   "q:\"loyalty program\" brand"
+  ],
+  [
+   "Creator partnerships",
+   "q:creator partnership brand campaign"
+  ],
+  [
+   "Super Bowl ads",
+   "q:\"Super Bowl\" ad"
+  ],
+  [
+   "AI campaigns",
+   "q:\"AI\" ad campaign brand"
+  ],
+  [
+   "Packaging",
+   "q:packaging design brand"
+  ],
+  [
+   "Product launches",
+   "q:brand product launch campaign"
+  ]
+ ]
+}

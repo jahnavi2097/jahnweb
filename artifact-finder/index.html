@@ -42,6 +42,11 @@ a{color:inherit}
 #dots button i{width:4px;height:4px;border-radius:50%;background:#a2a9b1;transition:all .2s}
 #dots button:hover i{background:var(--ink)}
 #dots button.on i{width:10px;height:10px;background:var(--ink)}
+#when{display:flex;justify-content:center;gap:4px;margin:10px auto 0;flex-wrap:wrap}
+#when button{height:26px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--mute);border:1px solid transparent}
+#when button:hover{color:var(--ink)}
+#when button[aria-pressed=true]{border-color:#202122;color:var(--ink)}
+.tx.quote .in{background:#fff}
 #door{display:inline-flex;margin-top:10px;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px}
 #door button{height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
 #door button svg{width:13px;height:13px}
@@ -101,7 +106,7 @@ a{color:inherit}
 
 #mark{position:fixed;left:16px;top:16px;z-index:20;padding:10px 16px 11px;border-radius:14px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 #mark h1{margin:0;font:400 30px/1 var(--serif)}
-#mark p{margin:4px 0 0;font-size:13px;color:var(--mute);max-width:30ch}
+#mark p{margin:4px 0 0;font-size:13px;color:var(--mute)}
 #top{position:fixed;right:16px;top:16px;z-index:20;display:flex;gap:8px}
 .chip{height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #dcdee1;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chip:hover{border-color:#a2a9b1}
@@ -153,7 +158,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #srcList input{width:18px;height:18px;accent-color:var(--ink)}
 #srcList b{font-weight:500;flex:1}
 #srcList span{font-size:13px;color:var(--mute);text-align:right}
-#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:128px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
 
 /* artifact-finder additions */
@@ -165,7 +170,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .im.logo{display:grid;place-items:center;border:1px solid var(--line)}
 .im.logo img{width:38%;height:auto}
 .cp small{font-size:12px}
-#layers{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:20;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(241,242,243,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:calc(100vw - 560px);overflow-x:auto;scrollbar-width:none}
+#layers{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.06);z-index:20;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(241,242,243,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 #layers::-webkit-scrollbar{display:none}
 #layers button{height:30px;padding:0 12px;border-radius:999px;font-size:13px;color:var(--mute);white-space:nowrap;flex:none}
 #layers button span{color:#a2a9b1;margin-left:3px;font-variant-numeric:tabular-nums}
@@ -210,7 +215,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .br{display:grid;grid-template-columns:96px 1fr 56px;gap:8px;align-items:center;font-size:12px}
 .bl{color:var(--mute)}.bv{text-align:right;font-variant-numeric:tabular-nums}
 .bt{height:10px;background:#f1f2f3}.bt i{display:block;height:100%;background:#202122}
-@media(max-width:900px){#layers{top:auto;bottom:74px;max-width:calc(100vw - 24px)}}
+@media(max-width:640px){#layers{bottom:70px}}
 
 </style>
 <style id="cur"></style>
@@ -223,6 +228,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="A brand, a strategy or a category" aria-label="Search for references" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
       <div id="dots" role="slider" tabindex="0" aria-label="How far related ideas travel, from close to lateral" aria-valuemin="0" aria-valuemax="8"><span class="end">close</span><span id="dotrow"></span><span class="end">lateral</span></div>
       <div id="door" role="group" aria-label="Which references come to the wall"><button type="button" data-door="0" aria-pressed="false">Only direct matches</button><button type="button" data-door="1" aria-pressed="true">Add related ideas</button></div>
+      <div id="when" role="group" aria-label="Time range"></div>
       <div id="status">Loading…</div>
       <div id="tip" hidden></div>
     </div>
@@ -290,10 +296,20 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     </ul>
     <h3>Layers</h3>
     <p>Each reference is sorted into Identity, Campaigns, Product and UI, Culture, Data viz, or AI and tech, from its title and source. Use the chips at the top to filter, or Group by layer to see them clustered.</p>
+    <h3>Time</h3>
+    <p>The row under the search field limits results to a period: any time, this year, or the past 2, 5 or 10 years. Logos, app screens and Wikipedia articles are treated as current. Anything else without a date is hidden while a period is set, and the status line says how many.</p>
     <h3>Related ideas</h3>
     <p>With “Add related ideas” on, references found through neighbouring words join the outer ring in dashed frames, each labelled with the word that brought it. The dial sets how far those words travel.</p>
-    <h3>Sources</h3>
-    <p class="sm">Are.na, the App Store, Openverse, Wikimedia Commons, Simple Icons, Wikipedia, the Internet Archive and Hacker News; word associations from Datamuse; signals from the Wikimedia pageviews API and Hacker News. Images belong to their owners and are shown as linked previews for research. Graphic, violent and political material is filtered out.</p>
+    <h3>Where references come from</h3>
+    <ul>
+      <li><b>Images and boards:</b> Are.na, Openverse, Wikimedia Commons, Reddit image posts, App Store screens, Simple Icons logos.</li>
+      <li><b>Trade press and design press:</b> Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Little Black Book, Ads of the World, Digiday, Glossy, Modern Retail, Dezeen, It's Nice That, Creative Review, Brand New, Designboom, Colossal and others.</li>
+      <li><b>Research:</b> Kantar, Forrester, Brandwatch, YouGov, Ipsos, Mintel, Pew, McKinsey, Nielsen, GWI, WARC, Contagious, Trend Hunter; academic papers from OpenAlex.</li>
+      <li><b>Agencies:</b> news coverage of AKQA, Wieden+Kennedy, Droga5, Mother, Pentagram, Collins, JKR, Wolff Olins and about 20 more, plus Cannes Lions, D&amp;AD and Webby winners.</li>
+      <li><b>Quotes:</b> first-person posts from Reddit and comments from Hacker News.</li>
+      <li><b>News photos:</b> worldwide coverage from the last 3 months, through GDELT.</li>
+    </ul>
+    <p class="sm">Publications, research and agency coverage is collected every night into this site's own index; most of it reaches back to 2019. Paywalled reports show their public headline and link to the original. Instagram, TikTok and X have no free public access, so their posts appear only when someone has saved them to Are.na or Reddit. Images belong to their owners and are shown as linked previews for research. Graphic, violent and political material is filtered out.</p>
   </div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -332,21 +348,26 @@ const fetchJSON=async(url,ms=7000)=>{const ac=new AbortController();const t=setT
 
 /* ---------- model ---------- */
 const view=$('#view'),world=$('#world');
-const LAYERS=[['identity','Identity'],['campaigns','Campaigns'],['product','Product and UI'],['culture','Culture'],['dataviz','Data viz'],['tech','AI and tech']];
+const LAYERS=[['identity','Identity'],['campaigns','Campaigns'],['product','Product and UI'],['culture','Culture'],['dataviz','Data viz'],['tech','AI and tech'],['research','Research'],['voices','Quotes']];
 const LNAME=Object.fromEntries(LAYERS);
-const LRX=[['dataviz',/\b(data ?vi[sz]\w*|visuali[sz]ation|charts?|graphs?|infographics?|dashboards?|maps?|mapping|diagrams?|plots?)\b/i],
+const LRX=[['research',/\b(report|survey|study|studies|research|index|benchmark|forecast|whitepaper|white paper|consumer insights?|per ?cent|percent|data shows)\b/i],['dataviz',/\b(data ?vi[sz]\w*|visuali[sz]ation|charts?|graphs?|infographics?|dashboards?|maps?|mapping|diagrams?|plots?)\b/i],
  ['product',/\b(ui|ux|apps?|interface|website|web ?design|onboarding|screens?|checkout|landing page|product design|mobile|ios|android|saas|figma)\b/i],
  ['identity',/\b(logos?|identity|branding|products?|bottles?|stores?|shops?|shopfronts?|flagship|pop-?ups?|retail|merch|brand ?book|typefaces?|typography|fonts?|packaging|labels?|palette|wordmark|guidelines?|rebrand\w*|mascot)\b/i],
  ['campaigns',/\b(campaigns?|ads?|advert\w*|commercials?|billboards?|ooh|posters?|print ad|tv spot|activation|stunt|launch film|out-of-home|super bowl)\b/i],
  ['tech',/\b(ai|a\.i\.|artificial intelligence|machine learning|llms?|gpt|chatbots?|agents?|robot\w*|generative|neural|startups?)\b/i]];
 const classify=(t,def)=>{for(const [k,rx] of LRX)if(rx.test(t))return k;return def||'culture'};
-const PRIOR={'Are.na':1,'App Store':.95,'Simple Icons':1,'Wikimedia Commons':.85,'Openverse':.85,'Wikipedia':.8,'Internet Archive':.85,'Hacker News':.8};
+const PRIOR={'Reddit':.85,'News':.8,'OpenAlex':.75,'Are.na':1,'App Store':.95,'Simple Icons':1,'Wikimedia Commons':.85,'Openverse':.85,'Wikipedia':.8,'Internet Archive':.85,'Hacker News':.8};
 const BY=new Map(),W=new Map();
 const cam={x:innerWidth/2,y:innerHeight/2-20,s:innerWidth<640?.5:.74};
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',25),door=store.get('door',1),zTop=10,searchSeq=0,layerOn=store.get('layer','all');
-const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'hn',name:'Hacker News',note:'tech and AI launches'}];
+const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts and first-person quotes'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers',note:'academic studies (OpenAlex)'}];
 SOURCES.forEach(s=>{s.on=(store.get('src',{})[s.id])!==false;s.n=0});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
+const RANGES=[[0,'Any time'],[1,'This year'],[2,'Past 2 years'],[5,'Past 5 years'],[10,'Past 10 years']];
+let range=store.get('range',0);
+const NOW=new Date(),fromYear=()=>range?NOW.getFullYear()-range+1:0;
+const TIMELESS=new Set(['App Store','Simple Icons','Wikipedia']);
+const inRange=it=>{if(!range)return true;if(!it.d)return TIMELESS.has(it.src);return +String(it.d).slice(0,4)>=fromYear()};
 const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`};applyCam();
 const mk=o=>{o.t=tidy(strip(o.t));o.c=tidy(strip(o.c||o.t));o.a=strip(o.a||'');o.st=stems([o.t,o.c,o.a,o.x||''].join(' '));o.ts=stems(o.t);BY.set(o.id,o);return o};
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
@@ -365,6 +386,9 @@ dotRow.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setD
 $('#dots').addEventListener('keydown',e=>{const k=dialK();if(e.key==='ArrowRight'){e.preventDefault();setDial(k+1)}if(e.key==='ArrowLeft'){e.preventDefault();setDial(k-1)}});
 $('#door').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.door;if(v===door)return;door=v;store.set('door',v);paintDoor();if(query)search(query,{home:true})});
 
+/* ---------- time range ---------- */
+const paintWhen=()=>{$('#when').innerHTML=RANGES.map(([v,n])=>`<button type="button" data-r="${v}" aria-pressed="${v===range}">${n}</button>`).join('')};paintWhen();
+$('#when').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.r;if(v===range)return;range=v;store.set('range',v);paintWhen();if(query)search(query,{home:true})});
 /* ---------- layer chips ---------- */
 function paintLayers(){$('#layers').innerHTML=[['all','All layers'],...LAYERS].map(([k,n])=>{const c=k==='all'?[...W.values()].length:[...W.values()].filter(f=>f.it.layer===k).length;return `<button type="button" data-l="${k}" aria-pressed="${layerOn===k}">${esc(n)}${query?` <span>${c}</span>`:''}</button>`}).join('')}
 $('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layerOn=b.dataset.l;store.set('layer',layerOn);applyLayer()});
@@ -375,6 +399,7 @@ const assocCache=new Map();
 const ABLOCK=/^(\w+ing|parties|party|things?|stuff|ways?|times?|life|world|issues?|problems?|systems?|areas?|sides?|parts?|kinds?|types?|lots?|numbers?|levels?|roles?|man|men|woman|women|people|person|community|kids?|children|family|hair|eyes|body|illegal|crime)$/;
 async function associations(q,k){
   const key=q+'|'+k;if(assocCache.has(key))return assocCache.get(key);if(!clean(q)){assocCache.set(key,[]);return []}
+  if(!/\s/.test(q)){try{const fq=await fetchJSON(`https://api.datamuse.com/words?sp=${encodeURIComponent(q)}&md=f&max=1`,3000);const f=fq[0]&&fq[0].word===q.toLowerCase()?+((fq[0].tags||[]).find(t=>t.startsWith('f:'))||'f:0').slice(2):0;if(f<1){assocCache.set(key,[]);return []}}catch(e){}}
   const enc=encodeURIComponent(q),calls=[['ml',`https://api.datamuse.com/words?ml=${enc}&max=40&md=fp`,1]];
   if(k>=3)calls.push(['jja',`https://api.datamuse.com/words?rel_jja=${enc}&max=30&md=fp`,.9]);
   if(k>=5)calls.push(['trg',`https://api.datamuse.com/words?rel_trg=${enc}&max=30&md=fp`,.85]);
@@ -394,7 +419,7 @@ async function arena(q,n){
     const img=b.image||{},s=safeUrl(img.display?.url||img.thumb?.url||img.square?.url),L=safeUrl(img.large?.url||img.display?.url||s);if(!s)return null;
     const src=b.source||{},prov=nice(src.provider?.name||src.url||'');const t=(b.title||b.generated_title||src.title||'Untitled').slice(0,140);
     const text=[t,b.description,src.title,prov].join(' ');if(!clean(text)||GRAPHIC.test(text))return null;
-    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({id:'ar'+b.id,k:vid?'film':'image',layer:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:safeUrl(src.url)||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
+    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:safeUrl(src.url)||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
 }
 async function appstore(q,n){
   const r=await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software&limit=${n}&country=us`);
@@ -434,19 +459,67 @@ async function archive(q,n){
   return (r.response?.docs||[]).filter(d=>d.identifier&&clean(d.title||'')).map(d=>mk({id:'ia'+d.identifier,k:'film',layer:'campaigns',src:'Internet Archive',t:String(d.title||d.identifier).slice(0,120),c:[String(d.title||d.identifier).slice(0,120),d.year].filter(Boolean).join(', '),d:d.year||'',l:'Rights vary; see the Internet Archive page',u:'https://archive.org/details/'+encodeURIComponent(d.identifier),s:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),L:'https://archive.org/services/img/'+encodeURIComponent(d.identifier),r:4/3}));
 }
 async function hn(q,n){
-  const r=await fetchJSON(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=${n}`);
-  return (r.hits||[]).filter(h=>h.title&&clean(h.title)&&(h.points||0)>=20).map(h=>mk({id:'hn'+h.objectID,k:'post',layer:classify(h.title,'tech')==='culture'?'tech':classify(h.title,'tech'),src:'Hacker News',t:h.title,c:`${h.points} points, ${h.num_comments||0} comments, ${new Date(h.created_at).getFullYear()}`,orig:nice(h.url||''),l:'Link to original',u:safeUrl(h.url)||`https://news.ycombinator.com/item?id=${h.objectID}`,u2:`https://news.ycombinator.com/item?id=${h.objectID}`}));
+  const r=await fetchJSON(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=${n}${range?`&numericFilters=created_at_i>=${Math.floor(new Date(fromYear(),0,1)/1000)}`:''}`);
+  return (r.hits||[]).filter(h=>h.title&&clean(h.title)&&(h.points||0)>=20).map(h=>mk({id:'hn'+h.objectID,k:'post',layer:classify(h.title,'tech')==='culture'?'tech':classify(h.title,'tech'),src:'Hacker News',t:h.title,c:`${h.points} points, ${h.num_comments||0} comments`,d:(h.created_at||'').slice(0,10),orig:nice(h.url||''),l:'Link to original',u:safeUrl(h.url)||`https://news.ycombinator.com/item?id=${h.objectID}`,u2:`https://news.ycombinator.com/item?id=${h.objectID}`}));
+}
+const viaW=(u,w)=>u?`https://images.weserv.nl/?url=${encodeURIComponent(u.replace(/^https:\/\//,''))}&w=${w}&output=jpg&q=78`:'';
+const FIRST=/\b(I|I'm|I’m|I've|I’ve|I'd|my|me|we|our)\b/;
+const GROUPLAYER={Research:'research',Campaigns:'campaigns',Agencies:'campaigns',Design:'identity',Publications:'culture'};
+/* nightly index: publications, research, agencies */
+let MAN=null;const SHARD=new Map();
+async function manifest(){if(!MAN)MAN=await fetchJSON('data/manifest.json?v='+new Date().toISOString().slice(0,10),8000);return MAN}
+function shardOk(name){if(!range)return true;const y=+name.slice(0,4);return y>=fromYear()}
+async function loadShards(kind){const m=await manifest();const names=Object.keys(m.shards).filter(n=>m.shards[n][kind]&&shardOk(n));
+  await Promise.all(names.map(async n=>{const key=kind+'-'+n;if(SHARD.has(key))return;const arr=await fetchJSON(`data/${key}.json?v=${m.updated}`,20000);arr.forEach(o=>{o._s=stems([o.t,o.x||'',o.p,o.a||''].join(' '));o._t=stems(o.t)});SHARD.set(key,arr)}));
+  return names.flatMap(n=>SHARD.get(kind+'-'+n)||[])}
+async function indexSearch(q,kind){
+  const T=qterms(q);if(!T.length)return [];const arr=await loadShards(kind),hits=[];
+  for(const o of arr){let s=0;for(const t of T){if(o._t.has(t))s+=1;else if(o._s.has(t))s+=.55}if(s<T.length*.75)continue;if(!clean(o.t+' '+(o.x||'')))continue;hits.push([s+(o.i?.3:0)+(+(o.d||'0').slice(0,4)-2000)/200,o])}
+  hits.sort((a,b)=>b[0]-a[0]);
+  return hits.slice(0,kind==='img'?120:60).map(([,o])=>{const txt=o.t+' '+(o.x||'');return mk({id:'ix'+hash(o.u),k:o.i?'image':'article',layer:classify(txt,GROUPLAYER[o.g]),src:o.p,orig:o.a&&o.a!==o.p?o.a:'',t:o.t,c:o.i?o.t:(o.x||''),d:o.d||'',l:'Rights: '+o.p,u:o.u,s:o.i?viaW(o.i,420):'',L:o.i?viaW(o.i,1100):'',s0:o.i||''})});
+}
+async function reddit(q,n){
+  const t=!range?'all':range===1?'year':'all';
+  const r=await fetchJSON(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&limit=${n}&sort=relevance&t=${t}&raw_json=1`,8000);
+  const T=qterms(q),out=[];
+  (r.data?.children||[]).forEach(({data:p})=>{if(!p||p.over_18||p.spoiler)return;const text=p.title+' '+(p.selftext||'').slice(0,500);if(!clean(text)||GRAPHIC.test(text))return;const hay=stems(text+' '+p.subreddit);if(!T.some(x=>hay.has(x)))return;
+    const base={src:'Reddit',orig:'r/'+p.subreddit,a:'u/'+p.author,d:new Date(p.created_utc*1000).toISOString().slice(0,10),l:'Posted on Reddit by u/'+p.author,u:'https://www.reddit.com'+p.permalink};
+    const img=p.preview?.images?.[0];
+    if(img&&!/self|default|nsfw/.test(p.thumbnail||'')){const res=img.resolutions||[],sm=(res.find(x=>x.width>=320)||res[res.length-1]||img.source),big=img.source;
+      out.push(mk({...base,id:'rd'+p.id,k:p.is_video?'film':'image',layer:classify(text),t:p.title.slice(0,160),c:p.title.slice(0,160),s:safeUrl(sm.url),L:safeUrl(big.url),r:big.width&&big.height?big.width/big.height:0}))}
+    else{const body=(p.selftext||'').replace(/\s+/g,' ').trim();if(body.length>=80&&FIRST.test(body)){const qt=body.length>320?body.slice(0,body.lastIndexOf(' ',310))+'…':body;out.push(mk({...base,id:'rq'+p.id,k:'quote',layer:'voices',t:p.title.slice(0,140),c:qt}))}}});
+  return out;
+}
+async function hnQuotes(q){
+  const nf=range?`&numericFilters=created_at_i>=${Math.floor(new Date(fromYear(),0,1)/1000)}`:'';
+  const r=await fetchJSON(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=comment&hitsPerPage=30${nf}`);
+  const T=qterms(q);
+  return (r.hits||[]).map(h=>{const body=strip(h.comment_text||'');if(body.length<80||body.length>700||!FIRST.test(body)||!clean(body))return null;const hay=stems(body);if(!T.every(x=>hay.has(x)))return null;
+    const qt=body.length>320?body.slice(0,body.lastIndexOf(' ',310))+'…':body;
+    return mk({id:'hq'+h.objectID,k:'quote',layer:'voices',src:'Hacker News',a:h.author,t:h.story_title||'Comment',c:qt,d:(h.created_at||'').slice(0,10),l:'Comment by '+h.author,u:`https://news.ycombinator.com/item?id=${h.objectID}`})}).filter(Boolean).slice(0,10);
+}
+async function news(q){
+  const r=await fetchJSON(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(/\s/.test(q)?`"${q}"`:q)}%20sourcelang:english&mode=artlist&format=json&maxrecords=60&sort=hybridrel&timespan=3months`,9000);
+  const T=qterms(q);
+  return (r.articles||[]).filter(a=>a.socialimage&&/^https:/.test(a.socialimage)&&clean(a.title)&&!GRAPHIC.test(a.title)&&T.some(x=>stems(a.title).has(x))).slice(0,30).map(a=>{const d=a.seendate?`${a.seendate.slice(0,4)}-${a.seendate.slice(4,6)}-${a.seendate.slice(6,8)}`:'';
+    return mk({id:'gd'+hash(a.url),k:'image',layer:classify(a.title,'culture'),src:nice(a.domain)||a.domain,orig:'',t:a.title,c:a.title,d,l:'Rights: '+(a.domain||'the publisher'),u:safeUrl(a.url)||a.url,s:viaW(a.socialimage,420),L:viaW(a.socialimage,1100),s0:a.socialimage})});
+}
+async function papers(q){
+  const f=range?`&filter=from_publication_date:${fromYear()}-01-01`:'';
+  const r=await fetchJSON(`https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=12&sort=relevance_score:desc${f}&select=id,display_name,publication_year,authorships,primary_location,doi,cited_by_count`,8000);
+  return (r.results||[]).filter(w=>w.display_name&&clean(w.display_name)).map(w=>{const au=(w.authorships||[]).slice(0,2).map(a=>a.author?.display_name).filter(Boolean).join(', ');const venue=w.primary_location?.source?.display_name||'';
+    return mk({id:'oa'+String(w.id).split('/').pop(),k:'article',layer:'research',src:'OpenAlex',orig:venue,t:w.display_name.slice(0,200),c:[au,venue,w.cited_by_count?w.cited_by_count+' citations':''].filter(Boolean).join(' · '),d:w.publication_year?String(w.publication_year):'',a:au,l:'Research paper',u:safeUrl(w.doi)||w.id})});
 }
 async function live(q,assoc,k){
   const jobs=[],want=new Set(SOURCES.filter(s=>s.on).map(s=>s.id)),done=new Set();
   const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} sources answered`};
   const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
   add('arena',arena(q,48),1,q);add('appstore',appstore(q,4),.95,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
-  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);
+  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
   assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
   const fin=res=>{SOURCES.forEach(s=>s.n=0);res.forEach(({src,r,tag})=>{if(tag===q)SOURCES.find(s=>s.id===src).n+=r.length});return res};
-  const all=Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,10000))]).then(()=>fin(got.slice()));
+  const all=Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,14000))]).then(()=>fin(got.slice()));
   const early=Promise.race([all,new Promise(r=>setTimeout(r,3500))]).then(()=>fin(got.slice()));
   return {early,all,count:()=>got.length,total:jobs.length};
 }
@@ -462,8 +535,8 @@ function rank(q,assoc,res){
   const cov=it=>{if(!qst.length)return 0;let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});const c=s/qst.length;return multi?c*c:c};
   const prom=it=>{const tq=toks(it.t).filter(w=>!STOP.has(w)).map(stem);if(!tq.length)return 0;if(toks(it.t).join(' ').startsWith(ql))return 1;if(QS.has(tq[0]))return .8;return tq.some(x=>QS.has(x))?.5:.15};
   const direct=new Map(),ind=new Map();
-  res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;const pos=1-j/(r.length+6);
-    if(isQ){const c=it.src==='Are.na'||it.src==='Simple Icons'?Math.max(.55,cov(it)):cov(it);if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos)*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
+  let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
+    if(isQ){const c=it.src==='Are.na'||it.src==='Simple Icons'?Math.max(.55,cov(it)):cov(it);if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
     else{if(isText(it))return;it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
@@ -471,18 +544,19 @@ function rank(q,assoc,res){
       const c=cand.splice(best,1)[0];chosen.push(c);bySrc[c.it.src]=(bySrc[c.it.src]||0)+1}return chosen.map(c=>c.id)};
   const d=[...direct].sort((a,b)=>b[1]-a[1]),i2=[...ind].sort((a,b)=>b[1]-a[1]);
   const nI=door&&assoc.length?Math.min(i2.length,40):0,outD=pick(d,200-nI);
-  const head=outD.filter(id=>!isText(BY.get(id))).slice(0,8),hs=new Set(head);
-  return {out:[...head,...outD.filter(id=>!hs.has(id)),...pick(i2,nI)],matches:outD.length};
+  const vis=outD.filter(id=>!isText(BY.get(id))),txt=outD.filter(id=>isText(BY.get(id))).slice(0,Math.max(12,Math.min(36,Math.round(vis.length*.4))));
+  return {out:[...vis,...txt,...pick(i2,nI)],matches:vis.length+txt.length,hidden};
 }
-const isText=it=>it.k==='article'||it.k==='post';
+const isText=it=>it.k==='article'||it.k==='post'||it.k==='quote';
 
 /* ---------- frames ---------- */
 const tierOf=r=>r<8?'A':r<40?'B':'C';
 const KIND={image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
 function frameHTML(it,tier){
   const pin='<button class="pin" type="button" aria-label="Pin to board"><i></i></button>'+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
-  const meta=`<small>${esc([it.orig&&it.src!=='Openverse'?it.orig:'',it.src].filter(Boolean).join(' · '))}</small>`;
-  if(isText(it)){const wd=tier==='A'?260:tier==='B'?210:160;return `${pin}<div class="tx" style="width:${wd}px"><div class="in"><span class="k">${esc(LNAME[it.layer])} · ${esc(it.src)}</span>${it.th?`<img class="thumb" src="${esc(it.th)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p><p>${words(it.c)}</p></div></div>`}
+  const meta=`<small>${esc([it.orig&&it.src!=='Openverse'?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · '))}</small>`;
+  if(it.k==='quote'){const wd=tier==='A'?300:tier==='B'?230:170;return `${pin}<div class="tx quote" style="width:${wd}px"><div class="in"><span class="k">Quote · ${esc(it.orig||it.src)}</span><p class="qt">“${esc(it.c)}”</p><p class="by">${esc([it.a,it.orig&&it.orig!==it.src?it.orig:it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</p></div></div>`}
+  if(isText(it)){const wd=tier==='A'?260:tier==='B'?210:160;return `${pin}<div class="tx" style="width:${wd}px"><div class="in"><span class="k">${esc(LNAME[it.layer])} · ${esc([it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</span>${it.th?`<img class="thumb" src="${esc(it.th)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p>${it.c&&it.c!==it.t?`<p>${words(it.c)}</p>`:''}</div></div>`}
   const Lx=tier==='A'?260:tier==='B'?150:84,r=it.r||1,w=Math.round(r>=1?Lx:Lx*r),h=Math.round(r>=1?Lx/r:Lx),cw=tier==='A'?Math.max(w,210):Math.max(w,tier==='B'?130:0);
   const inner=it.hex?`<div class="im logo" style="width:${w}px;height:${h}px;background:#${esc(it.hex)}"><img src="${esc(it.s)}" alt="" style="filter:${lum(it.hex)>.6?'none':'invert(1)'}"></div>`:`<img class="im" src="${esc(it.s)}" width="${w}" height="${h}" alt="" loading="${tier==='C'?'lazy':'eager'}" decoding="async" referrerpolicy="no-referrer" style="width:${w}px;height:${h}px">`;
   return `${pin}<div class="th" style="width:${cw+8}px"><div class="${it.k==='film'?'film':''}">${inner}</div><p class="cp">${esc(it.c)}${meta}</p></div>`;
@@ -491,7 +565,7 @@ const lum=hex=>{const n=parseInt(hex,16);return (.2126*(n>>16&255)+.7152*(n>>8&2
 function makeFrame(it,rank,drift){
   const tier=tierOf(rank),el=document.createElement('div');el.className='fr t'+tier+(drift?' drift':'');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',(it.c||it.t||'reference').slice(0,120));
   el.innerHTML=frameHTML(it,tier);el.style.opacity=0;world.appendChild(el);
-  el.querySelectorAll('img.im').forEach(im=>{const bad=()=>{it.bad=true;const f=W.get(it.id);if(f&&!f.pinned)removeFrame(f)};im.addEventListener('error',bad,{once:true});if(im.complete&&im.naturalWidth===0&&im.src)setTimeout(bad,0)});
+  el.querySelectorAll('img.im').forEach(im=>{const bad=()=>{if(it.s0&&im.src!==it.s0){im.src=it.s0;return}it.bad=true;const f=W.get(it.id);if(f&&!f.pinned)removeFrame(f)};im.addEventListener('error',bad);if(im.complete&&im.naturalWidth===0&&im.src)setTimeout(bad,0)});
   el.querySelectorAll('img.thumb').forEach(im=>im.addEventListener('error',()=>im.remove(),{once:true}));
   const f={el,it,tier,rank,drift,x:0,y:0,w:el.offsetWidth,h:el.offsetHeight,pinned:false,touched:performance.now()};el.dataset.id=it.id;W.set(it.id,f);return f;
 }
@@ -542,11 +616,11 @@ async function search(q,opts={}){
   if(L.count()<L.total){const lr2=await L.all;if(seq!==searchSeq)return;if(lr2.length>lr.length){await settleImages(lr2.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;r=rank(q,assoc,lr2);render(r.out,r.matches);status(r,assoc,lr2)}}
   loadSignals(q);
 }
-function status(r,assoc,lr){
+function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} outside ${RANGES.find(x=>x[0]===range)[1].toLowerCase()} or undated, hidden`:'';
   const srcs=new Set(lr.filter(x=>x.r.length&&x.tag===query).map(x=>x.src)).size,ni=r.out.length-r.matches;
   let s=r.matches?`${r.matches} references from ${srcs} ${srcs===1?'source':'sources'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct references, but ${ni} distant relatives came`:'Nothing found yet. Try a brand name, a strategy like “loyalty program”, or open the door to strangers.');
   if(door&&assoc.length)s+=`<br>Relatives found through: `+assoc.slice(0,8).map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ');
-  $('#status').innerHTML=s;
+  s=s.replace(/^([^<]*)/,m=>m+rangeNote);$('#status').innerHTML=s;
 }
 
 /* ---------- signals (charts) ---------- */
@@ -571,7 +645,7 @@ function chartLine(title,sub,pts,src){const W2=520,H=180,p=34,mx=Math.max(...pts
 function chartBars(title,sub,pts,src){const mx=Math.max(...pts.map(x=>x.v))||1;return `<figure class="ch"><figcaption><b>${esc(title)}</b><span>${esc(sub)}</span></figcaption><div class="bars">${pts.map(x=>`<div class="br"><span class="bl">${esc(x.l)}</span><span class="bt"><i style="width:${(x.v/mx*100).toFixed(1)}%"></i></span><span class="bv">${x.v.toLocaleString()}</span></div>`).join('')}</div><p class="src">${esc(src)}</p></figure>`}
 
 /* ---------- board (pins) ---------- */
-const slim=it=>{const o={};['id','k','layer','src','orig','t','c','a','l','u','u2','s','L','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
+const slim=it=>{const o={};['id','k','layer','src','orig','t','c','a','l','u','u2','s','L','s0','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it),q:query};else delete pins[f.it.id];store.set('pins',pins);paintBoard()}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{if(W.has(id))return;const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it)return;const f=makeFrame(it,20,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''})}
 function paintBoard(){const ps=Object.values(pins);$('#pinN').textContent=ps.length;
@@ -635,7 +709,7 @@ function drawRings(list){
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 view.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#search form,#dots,#door,input,.pin,.go,.play'))return;
+  if(e.target.closest('#search form,#dots,#door,#when,input,.pin,.go,.play'))return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){act={type:'pinch',d:dist2(),s:cam.s};return}
   const fe=e.target.closest('.fr');
@@ -666,9 +740,10 @@ let heroF=null;
 function openHero(f){heroF=f;const it=f.it,L=$('#heroL'),M=$('#heroMeta');
   const links=[it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Open the source${it.orig?` (${esc(it.orig)})`:''}</a>`:'',it.u2&&it.u2!==it.u?`<a href="${esc(it.u2)}" target="_blank" rel="noopener">Found on ${esc(it.src)}</a>`:''].join('');
   const pinB=`<button class="pri" type="button" data-act="pin">${f.pinned?'Remove from board':'Pin to board'}</button>`;
-  if(isText(it))L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">${esc(LNAME[it.layer])} · ${esc(it.src)}</p>${it.th?`<img src="${esc(it.th)}" alt="" style="width:100%;max-height:260px;object-fit:cover;border:1px solid var(--line);margin-bottom:14px" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p><p>${words(it.c)}</p></div></div>`;
+  if(it.k==='quote')L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">Quote · ${esc(it.orig||it.src)}</p><p class="qt">“${esc(it.c)}”</p><p style="font-size:14px;color:var(--mute)">${esc([it.a,it.d].filter(Boolean).join(', '))} · on “${esc(it.t)}”</p></div></div>`;
+  else if(isText(it))L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">${esc(LNAME[it.layer])} · ${esc(it.src)}</p>${it.th?`<img src="${esc(it.th)}" alt="" style="width:100%;max-height:260px;object-fit:cover;border:1px solid var(--line);margin-bottom:14px" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p><p>${words(it.c)}</p></div></div>`;
   else L.innerHTML=`<div id="heroFig">${it.hex?`<div style="width:min(60vw,520px);aspect-ratio:1.4;background:#${esc(it.hex)};display:grid;place-items:center"><img src="${esc(it.s)}" alt="" style="width:40%;filter:${lum(it.hex)>.6?'none':'invert(1)'}"></div>`:`<img src="${esc(it.L||it.s)}" alt="${esc(it.c)}" referrerpolicy="no-referrer" style="background:#eaecf0 url('${esc(it.s)}') center/cover">`}</div>`;
-  const hi=L.querySelector('#heroFig > img');if(hi)hi.addEventListener('error',()=>{if(hi.src!==it.s)hi.src=it.s},{once:true});
+  const hi=L.querySelector('#heroFig > img');if(hi)hi.addEventListener('error',()=>{if(hi.src!==it.s)hi.src=it.s;else if(it.s0&&hi.src!==it.s0)hi.src=it.s0});
   M.innerHTML=`<p style="font-size:13px;margin:0 0 8px">${esc(LNAME[it.layer])} · ${esc(KIND[it.k]||'Reference')}${it.via?` · <i>found via “${esc(it.via)}”</i>`:''}</p>${isText(it)?'':`<h2>${words(it.c)}</h2>`}${it.a?`<p>${esc(it.a)}</p>`:''}<p>${esc(it.l||'')}</p><div class="acts">${pinB}${links}</div>`;
   const order=[...W.values()].filter(g=>!g.el.hidden).sort((a,b)=>a.rank-b.rank),ix=order.indexOf(f);heroF.order=order;
   M.insertAdjacentHTML('beforeend',`<div id="heroNav"><button type="button" data-act="prev" aria-label="Previous reference">←</button><button type="button" data-act="next" aria-label="Next reference">→</button><span>${ix+1} of ${order.length} · <kbd>←</kbd> <kbd>→</kbd> to browse · <kbd>P</kbd> to pin</span></div>`);
