@@ -87,10 +87,10 @@ def parse_feed(data, source, group, gnews=False):
         if not title or not link:
             continue
         date = parse_date(text(it.find('pubDate')) or text(it.find('atom:published', NS)) or text(it.find('atom:updated', NS)) or text(it.find('dc:date', NS)))
-        body = text(it.find('content:encoded', NS)) or text(it.find('description')) or text(it.find('atom:content', NS)) or text(it.find('atom:summary', NS))
+        body = text(it.find('content:encoded', NS)) or text(it.find('.//media:description', NS)) or text(it.find('description')) or text(it.find('atom:content', NS)) or text(it.find('atom:summary', NS))
         img = ''
         for tag in ('media:content', 'media:thumbnail'):
-            for m in it.findall(tag, NS):
+            for m in it.findall('.//' + tag, NS):
                 u = m.get('url', '')
                 if u and (m.get('medium') in (None, 'image') or re.search(r'\.(jpe?g|png|webp|gif)', u, re.I)):
                     img = u
@@ -125,6 +125,8 @@ def parse_feed(data, source, group, gnews=False):
 
 
 def feed_url(group, url):
+    if url.startswith('yt:'):
+        return 'https://www.youtube.com/feeds/videos.xml?channel_id=' + url[3:]
     if url.startswith('q:'):
         q = urllib.parse.quote(url[2:])
         return f'https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en'

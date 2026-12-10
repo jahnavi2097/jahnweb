@@ -1,50 +1,227 @@
 {
- "UI: Awwwards": {
-  "items": 1224,
-  "new": 1224
+ "Publications: Ad Age": {
+  "items": 1230,
+  "new": 807
  },
- "UI: Mobbin": {
-  "items": 714,
-  "new": 714
+ "Publications: The Drum": {
+  "items": 1231,
+  "new": 788
  },
- "UI: Page Flows": {
-  "items": 482,
-  "new": 482
+ "Publications: Ads of the World": {
+  "items": 1150,
+  "new": 773
  },
- "UI: Lapa Ninja": {
-  "items": 499,
-  "new": 499
+ "Publications: Shots": {
+  "items": 873,
+  "new": 363
  },
- "UI: CSS Design Awards": {
-  "items": 659,
-  "new": 659
+ "Research: Contagious": {
+  "items": 357,
+  "new": 160
  },
- "UI: Built for Mars": {
-  "items": 89,
-  "new": 89
+ "Agencies: AKQA": {
+  "items": 0,
+  "new": 0
  },
- "UI: Growth.Design": {
-  "items": 79,
-  "new": 79
+ "Agencies: Wieden+Kennedy": {
+  "items": 15,
+  "new": 15
  },
- "UI: Dribbble": {
-  "items": 1276,
-  "new": 1276
+ "Agencies: Mother": {
+  "items": 0,
+  "new": 0
  },
- "UI: App redesigns": {
-  "items": 461,
-  "new": 454
+ "Agencies: R/GA": {
+  "items": 15,
+  "new": 15
  },
- "UI: Onboarding UX": {
-  "items": 103,
-  "new": 91
+ "Agencies: Pentagram": {
+  "items": 1,
+  "new": 1
  },
- "UI: Design systems": {
-  "items": 426,
-  "new": 395
+ "Agencies: Collins": {
+  "items": 0,
+  "new": 0
  },
- "UI: AI interfaces": {
-  "items": 486,
-  "new": 428
+ "Agencies: Ogilvy": {
+  "items": 15,
+  "new": 15
+ },
+ "Agencies: BBDO": {
+  "items": 15,
+  "new": 15
+ },
+ "Agencies: Mischief": {
+  "items": 0,
+  "new": 0
+ },
+ "Agencies: VML": {
+  "items": 1,
+  "new": 1
+ },
+ "Agencies: Publicis": {
+  "items": 15,
+  "new": 15
+ },
+ "Agencies: Anomaly": {
+  "items": 15,
+  "new": 15
+ },
+ "Agencies: Uncommon": {
+  "items": 0,
+  "new": 0
+ },
+ "Agencies: Webby Awards": {
+  "items": 635,
+  "new": 282
+ },
+ "Agencies: adam&eveDDB": {
+  "items": 5,
+  "new": 5
+ },
+ "Campaigns: Cannes Lions": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: The One Club": {
+  "items": 1165,
+  "new": 1165
+ },
+ "Campaigns: Webby Awards": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Ad Age": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: The Drum": {
+  "items": 0,
+  "new": 0
+ },
+ "Campaigns: Contagious": {
+  "items": 1,
+  "new": 1
+ },
+ "Campaigns: Shots": {
+  "items": 2,
+  "new": 2
+ },
+ "Campaigns: Effie": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Apple": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Nike": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Spotify": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Duolingo": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Heinz": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Burger King": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: McDonald's": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Airbnb": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: IKEA": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Patagonia": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Glossier": {
+  "items": 14,
+  "new": 14
+ },
+ "Campaigns: Verizon": {
+  "items": 15,
+  "new": 15
+ },
+ "Campaigns: Campaign Brief": {
+  "items": 180,
+  "new": 180
+ },
+ "Campaigns: Mumbrella": {
+  "items": 120,
+  "new": 120
+ },
+ "Campaigns: Branding in Asia": {
+  "items": 16,
+  "new": 16
+ },
+ "Campaigns: Vimeo Staff Picks": {
+  "items": 10,
+  "new": 10
+ },
+ "Campaigns: The Inspiration Room": {
+  "items": 0,
+  "new": 0,
+  "error": "ParseError: syntax error: line 1, column 0"
+ },
+ "Campaigns: Campaign Asia": {
+  "items": 1231,
+  "new": 1220
+ },
+ "Campaigns: AdForum": {
+  "items": 228,
+  "new": 228
+ },
+ "Campaigns: Clio Awards": {
+  "items": 703,
+  "new": 703
+ },
+ "Campaigns: D&AD work": {
+  "items": 921,
+  "new": 921
+ },
+ "Campaigns: Creative Salon": {
+  "items": 1196,
+  "new": 1054
+ },
+ "Campaigns: afaqs": {
+  "items": 1200,
+  "new": 1193
+ },
+ "Campaigns: Inspiration Room": {
+  "items": 0,
+  "new": 0
+ },
+ "Campaigns: Ads of the World": {
+  "items": 1148,
+  "new": 12
+ },
+ "Campaigns: Social campaigns 2": {
+  "items": 462,
+  "new": 383
+ },
+ "Campaigns: Influencer campaigns": {
+  "items": 611,
+  "new": 512
+ },
+ "Campaigns: Viral campaigns": {
+  "items": 700,
+  "new": 613
  }
 }

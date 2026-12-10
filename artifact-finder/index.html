@@ -363,10 +363,11 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <li><b>Trade press and design press:</b> Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Little Black Book, Ads of the World, Digiday, Glossy, Modern Retail, Dezeen, It's Nice That, Creative Review, Brand New, Designboom, Colossal and others.</li>
       <li><b>Research:</b> Kantar, Forrester, Brandwatch, YouGov, Ipsos, Mintel, Pew, McKinsey, Nielsen, GWI, WARC, Contagious, Trend Hunter; academic papers from OpenAlex.</li>
       <li><b>Agencies:</b> news coverage of AKQA, Wieden+Kennedy, Droga5, Mother, Pentagram, Collins, JKR, Wolff Olins and about 20 more, plus Cannes Lions, D&amp;AD and Webby winners.</li>
-      <li><b>Quotes:</b> first-person posts from Reddit and comments from Hacker News.</li>
+      <li><b>Social:</b> image posts from Bluesky, Mastodon, Flickr and Reddit’s design and advertising communities; curated Are.na boards; first-person quotes from Reddit, Bluesky and Hacker News.</li>
+      <li><b>Campaign films:</b> the YouTube channels of Cannes Lions, The One Club, the Webby Awards, Ad Age, The Drum, Contagious, Effie, agencies such as W+K, AKQA, Mother and Ogilvy, and brands such as Apple, Nike, Spotify, Heinz and IKEA; Vimeo Staff Picks; Campaign Brief, Mumbrella, Branding in Asia and The Inspiration Room.</li>
       <li><b>News photos:</b> worldwide coverage from the last 3 months, through GDELT.</li>
     </ul>
-    <p class="sm">Publications, research and agency coverage is collected every night into this site's own index; most of it reaches back to 2019. Paywalled reports show their public headline and link to the original. Instagram, TikTok and X have no free public access, so their posts appear only when someone has saved them to Are.na or Reddit. Images belong to their owners and are shown as linked previews for research. Graphic, violent and political material is filtered out.</p>
+    <p class="sm">Publications, research and agency coverage is collected every night into this site's own index; most of it reaches back to 2019. Paywalled reports show their public headline and link to the original. Instagram, TikTok and X have no free public access, so their posts appear only when someone has shared them on Are.na, Reddit or Bluesky. Images belong to their owners and are shown as linked previews for research. Graphic, violent and political material is filtered out.</p>
   </div></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -414,11 +415,11 @@ const LRX=[['research',/\b(report|survey|study|studies|research|index|benchmark|
  ['campaigns',/\b(campaigns?|ads?|advert\w*|commercials?|billboards?|ooh|posters?|print ad|tv spot|activation|stunt|launch film|out-of-home|super bowl)\b/i],
  ['tech',/\b(ai|a\.i\.|artificial intelligence|machine learning|llms?|gpt|chatbots?|agents?|robot\w*|generative|neural|startups?)\b/i]];
 const classify=(t,def)=>{for(const [k,rx] of LRX)if(rx.test(t))return k;return def||'culture'};
-const PRIOR={'Reddit':.85,'News':.8,'OpenAlex':.75,'Are.na':1,'App Store':.95,'Simple Icons':1,'Wikimedia Commons':.85,'Openverse':.85,'Wikipedia':.8,'Internet Archive':.85,'Hacker News':.8};
+const PRIOR={'Bluesky':.85,'Mastodon':.8,'Flickr':.8,'Reddit':.85,'News':.8,'OpenAlex':.75,'Are.na':1,'App Store':.95,'Simple Icons':1,'Wikimedia Commons':.85,'Openverse':.85,'Wikipedia':.8,'Internet Archive':.85,'Hacker News':.8};
 const BY=new Map(),W=new Map();
 const cam={x:innerWidth/2,y:innerHeight/2-20,s:innerWidth<640?.5:.74};
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',25),door=store.get('door',1),zTop=10,searchSeq=0,layerOn=store.get('layer','all');
-const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'sites',name:'Live websites',note:'screenshots of the brand’s own site, desktop and mobile'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts and first-person quotes'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers',note:'academic studies (OpenAlex)'}];
+const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'sites',name:'Live websites',note:'screenshots of the brand’s own site, desktop and mobile'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts from design and advertising communities, plus first-person quotes'},{id:'bluesky',name:'Bluesky',note:'social posts with images, and quotes'},{id:'mastodon',name:'Mastodon',note:'hashtag posts with images'},{id:'flickr',name:'Flickr',note:'photos, including billboards and campaigns seen in the street'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers',note:'academic studies (OpenAlex)'}];
 SOURCES.forEach(s=>{s.on=(store.get('src',{})[s.id])!==false;s.n=0});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
 const RANGES=[[0,'Any time'],[1,'This year'],[2,'Past 2 years'],[5,'Past 5 years'],[10,'Past 10 years']];
@@ -463,6 +464,7 @@ const assocCache=new Map();
 const ABLOCK=/^(\w+ing|parties|party|things?|stuff|ways?|times?|life|world|issues?|problems?|systems?|areas?|sides?|parts?|kinds?|types?|lots?|numbers?|levels?|roles?|man|men|woman|women|people|person|community|kids?|children|family|hair|eyes|body|illegal|crime)$/;
 async function associations(q,k){
   const key=q+'|'+k;if(assocCache.has(key))return assocCache.get(key);if(!clean(q)){assocCache.set(key,[]);return []}
+  if(/\s/.test(q)&&qterms(q).length<q.trim().split(/\s+/).length){assocCache.set(key,[]);return []}
   if(!/\s/.test(q)){try{const fq=await fetchJSON(`https://api.datamuse.com/words?sp=${encodeURIComponent(q)}&md=f&max=1`,3000);const f=fq[0]&&fq[0].word===q.toLowerCase()?+((fq[0].tags||[]).find(t=>t.startsWith('f:'))||'f:0').slice(2):0;if(f<1){assocCache.set(key,[]);return []}}catch(e){}}
   const enc=encodeURIComponent(q),calls=[['ml',`https://api.datamuse.com/words?ml=${enc}&max=40&md=fp`,1]];
   if(k>=3)calls.push(['jja',`https://api.datamuse.com/words?rel_jja=${enc}&max=30&md=fp`,.9]);
@@ -479,11 +481,14 @@ async function associations(q,k){
 /* ---------- sources ---------- */
 async function arena(q,n,lay){
   const r=await fetchJSON(`https://api.are.na/v2/search?q=${encodeURIComponent(q)}&per=${n}`,8000);
-  return (r.blocks||[]).filter(b=>b&&b.image&&/Image|Link|Media|Attachment/.test(b.class||'')).map(b=>{
+  return (r.blocks||[]).map(b=>arenaBlock(b,lay)).filter(Boolean);
+}
+function arenaBlock(b,lay,board){
+    if(!(b&&b.image&&/Image|Link|Media|Attachment/.test(b.class||'')))return null;
     const img=b.image||{},s=safeUrl(img.display?.url||img.thumb?.url||img.square?.url),L=safeUrl(img.large?.url||img.display?.url||s);if(!s)return null;
     const src=b.source||{},prov=nice(src.provider?.name||src.url||'');const t=(b.title||b.generated_title||src.title||'Untitled').slice(0,140);
     const text=[t,b.description,src.title,prov].join(' ');if(!clean(text)||GRAPHIC.test(text))return null;
-    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:lay&&classify(text)==='culture'?lay:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:(nice(src.url||'')&&safeUrl(src.url))||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
+    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:lay&&classify(text)==='culture'?lay:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:(nice(src.url||'')&&safeUrl(src.url))||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L,...(board?{board,a:'On the Are.na board “'+board+'”'}:{})})
 }
 async function appstore(q,n){
   const r=await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software,iPadSoftware&limit=${n}&country=us`);
@@ -540,11 +545,14 @@ async function indexSearch(q,kind){
   const T=qterms(q);if(!T.length)return [];const arr=await loadShards(kind),hits=[];
   for(const o of arr){let s=0;for(const t of T){if(o._t.has(t))s+=1;else if(o._s.has(t))s+=.55}if(s<T.length*.75)continue;if(!clean(o.t+' '+(o.x||'')))continue;hits.push([s+(o.i?.3:0)+(+(o.d||'0').slice(0,4)-2000)/200,o])}
   hits.sort((a,b)=>b[0]-a[0]);
-  return hits.slice(0,kind==='img'?120:60).map(([,o])=>{const txt=o.t+' '+(o.x||'');return mk({id:'ix'+hash(o.u),k:o.i?'image':'article',layer:classify(txt,GROUPLAYER[o.g]),src:o.p,orig:o.a&&o.a!==o.p?o.a:'',t:o.t,c:o.i?o.t:(o.x||''),d:o.d||'',l:'Rights: '+o.p,u:o.u,s:o.i?viaW(o.i,420):'',L:o.i?viaW(o.i,1100):'',s0:o.i||''})});
+  return hits.slice(0,kind==='img'?120:60).map(([,o])=>{const txt=o.t+' '+(o.x||'');return mk({id:'ix'+hash(o.u),k:o.i?(/youtube\.com|vimeo\.com/.test(o.u)?'film':'image'):'article',layer:classify(txt,GROUPLAYER[o.g]),src:o.p,orig:o.a&&o.a!==o.p?o.a:'',t:o.t,c:o.i?o.t:(o.x||''),d:o.d||'',l:'Rights: '+o.p,u:o.u,s:o.i?viaW(o.i,420):'',L:o.i?viaW(o.i,1100):'',s0:o.i||''})});
 }
 async function reddit(q,n){
   const t=!range?'all':range===1?'year':'all';
   const r=await fetchJSON(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&limit=${n}&sort=relevance&t=${t}&raw_json=1`,8000);
+  return redditMap(r,q);
+}
+function redditMap(r,q){
   const T=qterms(q),out=[];
   (r.data?.children||[]).forEach(({data:p})=>{if(!p||p.over_18||p.spoiler)return;const text=p.title+' '+(p.selftext||'').slice(0,500);if(!clean(text)||GRAPHIC.test(text))return;const hay=stems(text+' '+p.subreddit);if(!T.some(x=>hay.has(x)))return;
     const base={src:'Reddit',orig:'r/'+p.subreddit,a:'u/'+p.author,d:new Date(p.created_utc*1000).toISOString().slice(0,10),l:'Posted on Reddit by u/'+p.author,u:'https://www.reddit.com'+p.permalink};
@@ -553,6 +561,46 @@ async function reddit(q,n){
       out.push(mk({...base,id:'rd'+p.id,k:p.is_video?'film':'image',layer:classify(text),t:p.title.slice(0,160),c:p.title.slice(0,160),s:safeUrl(sm.url),L:safeUrl(big.url),r:big.width&&big.height?big.width/big.height:0}))}
     else{const body=(p.selftext||'').replace(/\s+/g,' ').trim();if(body.length>=80&&FIRST.test(body)){const qt=body.length>320?body.slice(0,body.lastIndexOf(' ',310))+'…':body;out.push(mk({...base,id:'rq'+p.id,k:'quote',layer:'voices',t:p.title.slice(0,140),c:qt}))}}});
   return out;
+}
+/* ---------- social sources ---------- */
+const BADLABEL=/porn|sexual|nudity|nsfw|graphic-media|gore|corpse|self-harm|!hide|!warn/;
+const sinceISO=()=>range?`${fromYear()}-01-01T00:00:00Z`:'';
+async function bluesky(q){
+  const r=await fetchJSON(`https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(q)}&limit=60&sort=top&lang=en${range?'&since='+sinceISO():''}`,8000);
+  const T=qterms(q),out=[];
+  (r.posts||[]).forEach(p=>{if((p.labels||[]).some(l=>BADLABEL.test(l.val))||(p.author?.labels||[]).some(l=>BADLABEL.test(l.val)))return;
+    const text=(p.record?.text||'').replace(/\s+/g,' ').trim();if(!clean(text)||GRAPHIC.test(text))return;const hay=stems(text);if(!T.every(x=>hay.has(x)))return;
+    const h=p.author?.handle||'',base={src:'Bluesky',orig:'@'+h,a:p.author?.displayName||('@'+h),d:(p.record?.createdAt||p.indexedAt||'').slice(0,10),l:'Posted on Bluesky by @'+h,u:`https://bsky.app/profile/${h}/post/${String(p.uri).split('/').pop()}`};
+    const e=p.embed||{},imgs=e.images||e.media?.images||[],ext=e.external||e.media?.external,vthumb=e.thumbnail||e.media?.thumbnail;
+    if(imgs.length)imgs.slice(0,2).forEach((im,i)=>out.push(mk({...base,id:'bs'+hash(p.uri)+i,k:'image',layer:classify(text),t:text.slice(0,140)||'Post',c:text.slice(0,140)||'Post',s:safeUrl(im.thumb),L:safeUrl(im.fullsize||im.thumb),r:im.aspectRatio?im.aspectRatio.width/im.aspectRatio.height:0})));
+    else if(vthumb)out.push(mk({...base,id:'bs'+hash(p.uri),k:'film',layer:classify(text,'campaigns'),t:text.slice(0,140),c:text.slice(0,140),s:safeUrl(vthumb),L:safeUrl(vthumb)}));
+    else if(ext&&ext.thumb&&clean(ext.title||''))out.push(mk({...base,id:'bs'+hash(p.uri),k:'image',layer:classify(text+' '+ext.title),t:ext.title.slice(0,140),c:ext.title.slice(0,140),x:text,s:safeUrl(ext.thumb),L:safeUrl(ext.thumb),u:safeUrl(ext.uri)||base.u,u2:base.u}));
+    else if(text.length>=80&&FIRST.test(text))out.push(mk({...base,id:'bq'+hash(p.uri),k:'quote',layer:'voices',t:'Bluesky post',c:text.length>320?text.slice(0,text.lastIndexOf(' ',310))+'…':text}))});
+  return out.slice(0,40);
+}
+async function mastodon(q){
+  const tag=q.toLowerCase().replace(/[^a-z0-9]/g,'');if(tag.length<3)return [];
+  const r=await fetchJSON(`https://mastodon.social/api/v1/timelines/tag/${tag}?only_media=true&limit=40`,7000),out=[];
+  (r||[]).forEach(st=>{if(st.sensitive||st.spoiler_text||(st.language&&st.language!=='en'))return;const text=strip(st.content).slice(0,300);if(!clean(text)||GRAPHIC.test(text))return;const d=(st.created_at||'').slice(0,10);
+    (st.media_attachments||[]).filter(m=>m.type==='image'&&m.preview_url).slice(0,2).forEach((m,i)=>{const a=m.meta?.original?.aspect;
+      out.push(mk({id:'md'+st.id+i,k:'image',layer:classify(text),src:'Mastodon',orig:'@'+st.account?.acct,a:st.account?.display_name||st.account?.acct,t:(m.description||text).slice(0,140)||'#'+tag,c:(m.description||text).slice(0,140)||'#'+tag,d,l:'Posted on Mastodon by @'+st.account?.acct,u:st.url,s:safeUrl(m.preview_url),L:safeUrl(m.url),r:a||0}))})});
+  return out;
+}
+function flickr(q){return new Promise((res,rej)=>{const cb='fl'+Math.random().toString(36).slice(2),sc=document.createElement('script');const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},8000);
+  const cleanup=()=>{clearTimeout(t);delete window[cb];sc.remove()};
+  window[cb]=d=>{cleanup();const T=qterms(q);res((d.items||[]).map(p=>{const text=[p.title,p.tags].join(' ');if(!okImage(text,true)||!clean(text))return null;const hay=stems(text);if(!T.every(x=>hay.has(x)))return null;const who=(p.author||'').replace(/^.*\("?|"?\)$/g,'');
+    return mk({id:'fl'+hash(p.link),k:'image',layer:classify(text,'campaigns'),src:'Flickr',orig:who,a:who,t:(p.title||'Photo').slice(0,140),c:(p.title||'Photo').slice(0,140),d:(p.date_taken||p.published||'').slice(0,10),l:'Photo on Flickr by '+who,u:safeUrl(p.link),s:safeUrl(p.media?.m),L:safeUrl((p.media?.m||'').replace('_m.','_b.'))})}).filter(Boolean))};
+  sc.src=`https://www.flickr.com/services/feeds/photos_public.gne?tags=${encodeURIComponent(qterms(q).join(','))}&tagmode=all&format=json&jsoncallback=${cb}`;sc.onerror=()=>{cleanup();rej(new Error('flickr'))};document.head.appendChild(sc)})}
+async function arenaBoards(q){
+  const r=await fetchJSON(`https://api.are.na/v2/search/channels?q=${encodeURIComponent(q)}&per=8`,7000);
+  const T=qterms(q),chs=(r.channels||[]).filter(c=>c.length>=6&&c.status!=='private'&&clean(c.title)&&T.every(x=>stems(c.title).has(x))).slice(0,3);
+  const lists=await Promise.all(chs.map(async c=>{try{const d=await fetchJSON(`https://api.are.na/v2/channels/${c.slug}/contents?per=30&direction=desc`,8000);return (d.contents||[]).map(b=>arenaBlock(b,null,c.title)).filter(Boolean)}catch(e){return []}}));
+  return lists.flat();
+}
+async function redditDesign(q){
+  const subs='advertising+graphic_design+branding+Design+logodesign+packagingdesign+UI_Design+web_design+marketing+socialmedia+DesignPorn+CreativeAdvertising';
+  const r=await fetchJSON(`https://www.reddit.com/r/${subs}/search.json?q=${encodeURIComponent(q)}&restrict_sr=1&limit=40&sort=relevance&t=${range===1?'year':'all'}&raw_json=1`,8000);
+  return redditMap(r,q);
 }
 async function hnQuotes(q){
   const nf=range?`&numericFilters=created_at_i>=${Math.floor(new Date(fromYear(),0,1)/1000)}`:'';
@@ -601,7 +649,7 @@ async function live(q,assoc,k){
   const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} sources answered`};
   const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
   add('arena',arena(q,48),1,q);add('appstore',appstore(q,8),.95,q);add('arena',arena(q+' ui',24,'product'),.9,q);add('arena',arena(q+' app',16,'product'),.85,q);add('arena',arena(q+' website',16,'product'),.85,q);add('sites',sites(q),1.05,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
-  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
+  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('reddit',redditDesign(q),.95,q);add('bluesky',bluesky(q),.95,q);add('mastodon',mastodon(q),.85,q);add('flickr',flickr(q),.85,q);add('arena',arenaBoards(q),.95,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
   assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
   const fin=res=>{SOURCES.forEach(s=>s.n=0);res.forEach(({src,r,tag})=>{if(tag===q)SOURCES.find(s=>s.id===src).n+=r.length});return res};
@@ -616,13 +664,16 @@ async function settleImages(items,ms=3000){
 /* ---------- ranking ---------- */
 const toks=t=>String(t||'').toLowerCase().split(/[^a-zà-ÿ0-9-]+/).filter(Boolean);
 const jac=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;a.forEach(x=>{if(b.has(x))n++});return n/(a.size+b.size-n)};
-function rank(q,assoc,res){
+const SYN={'out of home':['ooh','billboards?','out-of-home','outdoor advertising'],'user experience':['ux'],'user interface':['ui'],'direct to consumer':['dtc','d2c','direct-to-consumer'],'business to business':['b2b'],'search engine optimization':['seo']};
+function phraseRx(q){const ws=q.toLowerCase().trim().split(/\s+/);if(ws.length<2||qterms(q).length===ws.length)return null;
+  const core=ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s-]+');const alts=[core,...(SYN[ws.join(' ')]||[])];return new RegExp('\\b('+alts.join('|')+')\\b','i')}
+function rank(q,assoc,res){const PR=phraseRx(q);
   const qst=qterms(q),QS=new Set(qst),multi=qst.length>1,ql=q.toLowerCase().trim();
   const cov=it=>{if(!qst.length)return 0;let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});const c=s/qst.length;return multi?c*c:c};
   const prom=it=>{const tq=toks(it.t).filter(w=>!STOP.has(w)).map(stem);if(!tq.length)return 0;if(toks(it.t).join(' ').startsWith(ql))return 1;if(QS.has(tq[0]))return .8;return tq.some(x=>QS.has(x))?.5:.15};
   const direct=new Map(),ind=new Map();
   let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
-    if(isQ){const c0=cov(it);if(multi&&c0<.99&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
+    if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const c0=it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
     else{if(isText(it))return;it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
