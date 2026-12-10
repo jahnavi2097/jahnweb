@@ -1,15 +1,15 @@
 {
 "updated": "2026-12-10",
-"total": 47911,
-"images": 11342,
+"total": 47992,
+"images": 11346,
 "shards": {
 "2026-12": {
-"img": 997,
-"txt": 1173
+"img": 1001,
+"txt": 1181
 },
 "2026-11": {
 "img": 1058,
-"txt": 1524
+"txt": 1526
 },
 "2026-10": {
 "img": 937,
@@ -17,86 +17,86 @@
 },
 "2026-09": {
 "img": 809,
-"txt": 1261
+"txt": 1264
 },
 "2026-08": {
 "img": 720,
-"txt": 890
+"txt": 891
 },
 "2026-07": {
 "img": 745,
-"txt": 1042
+"txt": 1045
 },
 "2026-06": {
 "img": 680,
-"txt": 1222
+"txt": 1227
 },
 "2026-05": {
 "img": 612,
-"txt": 1061
+"txt": 1064
 },
 "2026-04": {
 "img": 591,
-"txt": 1006
+"txt": 1011
 },
 "2026-03": {
 "img": 392,
-"txt": 1072
+"txt": 1075
 },
 "2026-02": {
 "img": 326,
-"txt": 976
+"txt": 978
 },
 "2026-01": {
 "img": 270,
-"txt": 866
+"txt": 869
 },
 "2025": {
 "img": 2097,
-"txt": 3632
+"txt": 3634
 },
 "2024": {
 "img": 537,
-"txt": 3381
+"txt": 3384
 },
 "2023": {
-"txt": 3274,
+"txt": 3278,
 "img": 171
 },
 "2022": {
-"txt": 3214,
+"txt": 3216,
 "img": 185
 },
 "2021": {
-"txt": 2998,
+"txt": 3003,
 "img": 21
 },
 "2020": {
-"txt": 2830,
+"txt": 2834,
 "img": 13
 },
 "2019": {
-"txt": 2711,
+"txt": 2714,
 "img": 20
 },
 "2018": {
-"txt": 313,
+"txt": 316,
 "img": 17
 },
 "2017": {
 "img": 19,
-"txt": 349
+"txt": 353
 },
 "2016": {
-"txt": 216,
+"txt": 220,
 "img": 10
 },
 "2015": {
-"txt": 113,
+"txt": 115,
 "img": 22
 },
 "2014": {
-"txt": 99,
+"txt": 100,
 "img": 25
 },
 "2013": {
@@ -105,7 +105,7 @@
 },
 "2012": {
 "img": 25,
-"txt": 24
+"txt": 26
 },
 "2011": {
 "img": 30,
@@ -1875,7 +1875,6 @@
 "marketech apac",
 "marketingreport.one",
 "media-marketing.com",
-"mnews.sbs.co.kr",
 "nationalenquirer.com",
 "nationaljeweler.com",
 "news - Mongabay",
@@ -2729,6 +2728,7 @@
 "Rolling Stone",
 "RouteNote",
 "Royal Caribbean Blog",
+"Royal Caribbean Group Press Center",
 "Rubber News",
 "Runway",
 "SA Music News Magazine",
