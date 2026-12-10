@@ -53,6 +53,8 @@ a{color:inherit}
 .sel:hover{border-color:#a2a9b1}.sel:focus-within{border-color:var(--link);box-shadow:0 0 0 3px rgba(51,102,204,.14)}
 .sel select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23202122' stroke-width='1.4'/%3E%3C/svg%3E") right 8px center no-repeat;padding:0 26px 0 0;font:500 13px var(--sans);color:var(--ink);outline:0;height:32px}
 #status .hint{display:block;margin-top:6px;color:#72777d}
+#status .more{display:block;margin-top:4px}
+#status .more a{color:var(--link);text-decoration:none}#status .more a:hover{text-decoration:underline}
 #layers[hidden]{display:none}
 #view-sw{display:inline-flex;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px;flex:none}
 #view-sw button{height:32px;padding:0 12px}
@@ -543,7 +545,7 @@ async function loadShards(kind){const m=await manifest();const names=Object.keys
   return names.flatMap(n=>SHARD.get(kind+'-'+n)||[])}
 async function indexSearch(q,kind){
   const T=qterms(q);if(!T.length)return [];const arr=await loadShards(kind),hits=[];
-  for(const o of arr){let s=0;for(const t of T){if(o._t.has(t))s+=1;else if(o._s.has(t))s+=.55}if(s<T.length*.75)continue;if(!clean(o.t+' '+(o.x||'')))continue;hits.push([s+(o.i?.3:0)+(+(o.d||'0').slice(0,4)-2000)/200,o])}
+  const AN=PLAN&&PLAN.anchor.length&&qterms(q).length>1?PLAN.anchor:null;for(const o of arr){let s=0;for(const t of T){if(o._t.has(t))s+=1;else if(o._s.has(t))s+=.55}if(AN?!AN.every(a=>o._s.has(a)):s<T.length*.75)continue;if(!clean(o.t+' '+(o.x||'')))continue;hits.push([s+(o.i?.3:0)+(+(o.d||'0').slice(0,4)-2000)/200,o])}
   hits.sort((a,b)=>b[0]-a[0]);
   return hits.slice(0,kind==='img'?120:60).map(([,o])=>{const txt=o.t+' '+(o.x||'');return mk({id:'ix'+hash(o.u),k:o.i?(/youtube\.com|vimeo\.com/.test(o.u)?'film':'image'):'article',layer:classify(txt,GROUPLAYER[o.g]),src:o.p,orig:o.a&&o.a!==o.p?o.a:'',t:o.t,c:o.i?o.t:(o.x||''),d:o.d||'',l:'Rights: '+o.p,u:o.u,s:o.i?viaW(o.i,420):'',L:o.i?viaW(o.i,1100):'',s0:o.i||''})});
 }
@@ -569,7 +571,7 @@ async function bluesky(q){
   const r=await fetchJSON(`https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(q)}&limit=60&sort=top&lang=en${range?'&since='+sinceISO():''}`,8000);
   const T=qterms(q),out=[];
   (r.posts||[]).forEach(p=>{if((p.labels||[]).some(l=>BADLABEL.test(l.val))||(p.author?.labels||[]).some(l=>BADLABEL.test(l.val)))return;
-    const text=(p.record?.text||'').replace(/\s+/g,' ').trim();if(!clean(text)||GRAPHIC.test(text))return;const hay=stems(text);if(!T.every(x=>hay.has(x)))return;
+    const text=(p.record?.text||'').replace(/\s+/g,' ').trim();if(!clean(text)||GRAPHIC.test(text))return;const hay=stems(text);if(!(PLAN&&PLAN.anchor.length?PLAN.anchor.every(x=>hay.has(x)):T.every(x=>hay.has(x))))return;
     const h=p.author?.handle||'',base={src:'Bluesky',orig:'@'+h,a:p.author?.displayName||('@'+h),d:(p.record?.createdAt||p.indexedAt||'').slice(0,10),l:'Posted on Bluesky by @'+h,u:`https://bsky.app/profile/${h}/post/${String(p.uri).split('/').pop()}`};
     const e=p.embed||{},imgs=e.images||e.media?.images||[],ext=e.external||e.media?.external,vthumb=e.thumbnail||e.media?.thumbnail;
     if(imgs.length)imgs.slice(0,2).forEach((im,i)=>out.push(mk({...base,id:'bs'+hash(p.uri)+i,k:'image',layer:classify(text),t:text.slice(0,140)||'Post',c:text.slice(0,140)||'Post',s:safeUrl(im.thumb),L:safeUrl(im.fullsize||im.thumb),r:im.aspectRatio?im.aspectRatio.width/im.aspectRatio.height:0})));
@@ -588,9 +590,9 @@ async function mastodon(q){
 }
 function flickr(q){return new Promise((res,rej)=>{const cb='fl'+Math.random().toString(36).slice(2),sc=document.createElement('script');const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},8000);
   const cleanup=()=>{clearTimeout(t);delete window[cb];sc.remove()};
-  window[cb]=d=>{cleanup();const T=qterms(q);res((d.items||[]).map(p=>{const text=[p.title,p.tags].join(' ');if(!okImage(text,true)||!clean(text))return null;const hay=stems(text);if(!T.every(x=>hay.has(x)))return null;const who=(p.author||'').replace(/^.*\("?|"?\)$/g,'');
+  window[cb]=d=>{cleanup();const T=qterms(q);res((d.items||[]).map(p=>{const text=[p.title,p.tags].join(' ');if(!okImage(text,true)||!clean(text))return null;const hay=stems(text);if(!(PLAN&&PLAN.anchor.length?PLAN.anchor.every(x=>hay.has(x)):T.every(x=>hay.has(x))))return null;const who=(p.author||'').replace(/^.*\("?|"?\)$/g,'');
     return mk({id:'fl'+hash(p.link),k:'image',layer:classify(text,'campaigns'),src:'Flickr',orig:who,a:who,t:(p.title||'Photo').slice(0,140),c:(p.title||'Photo').slice(0,140),d:(p.date_taken||p.published||'').slice(0,10),l:'Photo on Flickr by '+who,u:safeUrl(p.link),s:safeUrl(p.media?.m),L:safeUrl((p.media?.m||'').replace('_m.','_b.'))})}).filter(Boolean))};
-  sc.src=`https://www.flickr.com/services/feeds/photos_public.gne?tags=${encodeURIComponent(qterms(q).join(','))}&tagmode=all&format=json&jsoncallback=${cb}`;sc.onerror=()=>{cleanup();rej(new Error('flickr'))};document.head.appendChild(sc)})}
+  sc.src=`https://www.flickr.com/services/feeds/photos_public.gne?tags=${encodeURIComponent((PLAN&&PLAN.anchor.length?PLAN.anchor:qterms(q)).join(','))}&tagmode=all&format=json&jsoncallback=${cb}`;sc.onerror=()=>{cleanup();rej(new Error('flickr'))};document.head.appendChild(sc)})}
 async function arenaBoards(q){
   const r=await fetchJSON(`https://api.are.na/v2/search/channels?q=${encodeURIComponent(q)}&per=8`,7000);
   const T=qterms(q),chs=(r.channels||[]).filter(c=>c.length>=6&&c.status!=='private'&&clean(c.title)&&T.every(x=>stems(c.title).has(x))).slice(0,3);
@@ -649,7 +651,7 @@ async function live(q,assoc,k){
   const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} sources answered`};
   const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
   add('arena',arena(q,48),1,q);add('appstore',appstore(q,8),.95,q);add('arena',arena(q+' ui',24,'product'),.9,q);add('arena',arena(q+' app',16,'product'),.85,q);add('arena',arena(q+' website',16,'product'),.85,q);add('sites',sites(q),1.05,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
-  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('reddit',redditDesign(q),.95,q);add('bluesky',bluesky(q),.95,q);add('mastodon',mastodon(q),.85,q);add('flickr',flickr(q),.85,q);add('arena',arenaBoards(q),.95,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
+  add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);(PLAN&&PLAN.exp||[]).forEach(x=>{add('arena',arena(x,24),.9,q);add('bluesky',bluesky(x),.8,q);add('index',indexSearch(x,'img'),.9,q)});add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('reddit',redditDesign(q),.95,q);add('bluesky',bluesky(q),.95,q);add('mastodon',mastodon(q),.85,q);add('flickr',flickr(q),.85,q);add('arena',arenaBoards(q),.95,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
   assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
   const fin=res=>{SOURCES.forEach(s=>s.n=0);res.forEach(({src,r,tag})=>{if(tag===q)SOURCES.find(s=>s.id===src).n+=r.length});return res};
@@ -665,15 +667,43 @@ async function settleImages(items,ms=3000){
 const toks=t=>String(t||'').toLowerCase().split(/[^a-zà-ÿ0-9-]+/).filter(Boolean);
 const jac=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;a.forEach(x=>{if(b.has(x))n++});return n/(a.size+b.size-n)};
 const SYN={'out of home':['ooh','billboards?','out-of-home','outdoor advertising'],'user experience':['ux'],'user interface':['ui'],'direct to consumer':['dtc','d2c','direct-to-consumer'],'business to business':['b2b'],'search engine optimization':['seo']};
-function phraseRx(q){const ws=q.toLowerCase().trim().split(/\s+/);if(ws.length<2||qterms(q).length===ws.length)return null;
+const FUNC=new Set('of the in on for to and a an with at by from or as into over under'.split(' '));
+function phraseRx(q){const ws=q.toLowerCase().trim().split(/\s+/);if(ws.length<2||!ws.some(w=>FUNC.has(w)))return null;
   const core=ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s-]+');const alts=[core,...(SYN[ws.join(' ')]||[])];return new RegExp('\\b('+alts.join('|')+')\\b','i')}
+
+/* ---------- phrase plan: anchor (brand / rare word) + descriptors + equivalents ---------- */
+const DSYN={'old school':['vintage','retro','classic','90s','80s'],'vintage':['retro','classic','old school'],'retro':['vintage','old school','classic'],'classic':['vintage','iconic'],'90s':['1990s','nineties','retro'],'80s':['1980s','eighties','retro'],'y2k':['2000s','early 2000s'],
+ 'minimal':['minimalist','clean','simple'],'minimalist':['minimal','clean'],'luxury':['premium','luxe'],'premium':['luxury'],'bold':['loud','colourful','colorful'],'playful':['fun','whimsical'],'sustainable':['sustainability','eco','eco-friendly'],
+ 'gen z':['genz','gen-z','youth','young'],'millennial':['millennials'],'ads':['ad','campaign','advertising','commercial'],'ad':['ads','campaign','advertising'],'campaign':['ad','advertising','campaigns'],'logo':['logos','identity','branding'],'branding':['identity','brand identity','logo'],
+ 'packaging':['package design','pack'],'app':['ui','mobile app'],'website':['web design','site','homepage'],'billboard':['ooh','out of home','poster'],'poster':['posters','print'],'typography':['type','lettering','font'],'social':['instagram','tiktok','social media'],'tiktok':['tik tok','social'],'ai':['artificial intelligence','generative']};
+const ERA=/\b(old school|vintage|retro|classic|80s|90s|1980s|1990s|nineties|eighties|heritage|archive)\b/i;
+const plans=new Map();let PLAN=null;
+async function queryPlan(q){
+  const key=q.toLowerCase().trim();if(plans.has(key))return plans.get(key);
+  const toks=key.split(/\s+/).filter(w=>!FUNC.has(w)),ws=toks.filter(w=>w.length>2);if(toks.length<2){plans.set(key,null);return null}
+  const info=await Promise.all(ws.map(async w=>{try{const r=await fetchJSON(`https://api.datamuse.com/words?sp=${encodeURIComponent(w)}&md=pf&max=1`,2500);const x=r[0];if(!x||x.word!==w)return {w,rare:true};const tg=x.tags||[],f=+((tg.find(t=>t.startsWith('f:'))||'f:0').slice(2));return {w,rare:tg.includes('prop')||f<1}}catch(e){return {w,rare:false}}}));
+  let anchor=info.filter(i=>i.rare).map(i=>i.w);if(!anchor.length&&ws.length>=3)anchor=[ws[ws.length-1]];
+  const desc=ws.filter(w=>!anchor.includes(w)),syn=new Set(),dtoks=toks.filter(w=>!anchor.includes(w));
+  for(let n=1;n<=3;n++)for(let i=0;i+n<=dtoks.length;i++)(DSYN[dtoks.slice(i,i+n).join(' ')]||[]).forEach(x=>syn.add(x));
+  const p={anchor:anchor.map(stem),desc:desc.map(stem).filter(x=>x.length>2),descRaw:desc,syn:[...syn],era:ERA.test(key),exp:anchor.length?[...syn].slice(0,3).map(x=>anchor.join(' ')+' '+x):[]};
+  p.rare=info.some(i=>i.rare);plans.set(key,p);return p;
+}
+function planScore(it){const P=PLAN;if(!P)return null;const text=[it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||'',it.board||''].join(' ').toLowerCase(),st=it.st;
+  if(P.anchor.length&&!P.anchor.every(a=>st.has(a)||text.includes(a)))return -1;
+  const dh=P.desc.filter(d=>st.has(d)).length,sh=P.syn.some(x=>new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(text));
+  const dScore=P.desc.length?Math.max(dh/P.desc.length,sh?.8:0):1;
+  if(!P.anchor.length&&dScore<.99)return -1;
+  if(P.anchor.length&&!PLAN.rare&&dScore<.3)return -1;
+  let v=P.anchor.length?.55+.45*dScore:dScore;
+  if(P.era){const y=+String(it.d||'').slice(0,4);if(/\b(19[5-9]\d|198\d|199\d)\b/.test(text)||(y&&y<2006))v=Math.min(1,v+.2)}
+  return v}
 function rank(q,assoc,res){const PR=phraseRx(q);
   const qst=qterms(q),QS=new Set(qst),multi=qst.length>1,ql=q.toLowerCase().trim();
   const cov=it=>{if(!qst.length)return 0;let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});const c=s/qst.length;return multi?c*c:c};
   const prom=it=>{const tq=toks(it.t).filter(w=>!STOP.has(w)).map(stem);if(!tq.length)return 0;if(toks(it.t).join(' ').startsWith(ql))return 1;if(QS.has(tq[0]))return .8;return tq.some(x=>QS.has(x))?.5:.15};
   const direct=new Map(),ind=new Map();
   let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
-    if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const c0=it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
+    if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const ps=!PR&&PLAN?planScore(it):null;if(ps!==null&&ps<0)return;const c0=ps!==null?ps:it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&ps===null&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
     else{if(isText(it))return;it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
@@ -750,6 +780,7 @@ async function search(q,opts={}){
   [...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});if(!opts.home)home(true);
   const k=dialK();$('#status').innerHTML=`<span class="live"></span><span id="prog">Asking ${SOURCES.filter(s=>s.on).length} sources…</span>`;
   const assoc=door?await associations(q.toLowerCase(),k):[];if(seq!==searchSeq)return;
+  PLAN=await queryPlan(q);if(seq!==searchSeq)return;
   const L=await live(q,assoc,k);
   const lr=await L.early;if(seq!==searchSeq)return;await settleImages(lr.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;
   let r=rank(q,assoc,lr);render(r.out,r.matches);status(r,assoc,lr);
@@ -758,9 +789,9 @@ async function search(q,opts={}){
 }
 function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} hidden by the time filter`:'';
   const srcs=new Set(lr.filter(x=>x.r.length&&x.tag===query).map(x=>x.src)).size,ni=r.out.length-r.matches;
-  let s=r.matches?`${r.matches} references from ${srcs} ${srcs===1?'source':'sources'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct references, but ${ni} distant relatives came`:'Nothing found yet. Try a brand name, a strategy like “loyalty program”, or open the door to strangers.');
+  let s=r.matches?`${r.matches} ${r.matches===1?'reference':'references'} from ${srcs} ${srcs===1?'source':'sources'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct references, but ${ni} distant relatives came`:'Nothing found yet. Try a brand name, a strategy like “loyalty program”, or set Matches to Related.');
   if(door&&assoc.length)s+=`<br>Relatives found through: `+assoc.slice(0,8).map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ');
-  s=s.replace(/^([^<]*)/,m=>m+rangeNote);if(!Object.keys(pins).length)s+='<span class="hint">Drag a reference to keep it · click to open it · ↗ opens the source</span>';$('#status').innerHTML=s;
+  s=s.replace(/^([^<]*)/,m=>m+rangeNote);const eq=encodeURIComponent(query);s+=`<span class="more">Look further: <a href="https://www.google.com/search?tbm=isch&q=${eq}" target="_blank" rel="noopener">Google Images</a> · <a href="https://www.pinterest.com/search/pins/?q=${eq}" target="_blank" rel="noopener">Pinterest</a> · <a href="https://www.behance.net/search/projects?search=${eq}" target="_blank" rel="noopener">Behance</a> · <a href="https://dribbble.com/search/${eq}" target="_blank" rel="noopener">Dribbble</a> · <a href="https://www.adsoftheworld.com/search?q=${eq}" target="_blank" rel="noopener">Ads of the World</a></span>`;if(!Object.keys(pins).length)s+='<span class="hint">Drag a reference to keep it · click to open it · ↗ opens the source</span>';$('#status').innerHTML=s;
 }
 
 /* ---------- signals (charts) ---------- */
@@ -931,7 +962,7 @@ $('#bPng').onclick=async()=>{if(!needBoard())return;toast('Building the image…
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 view.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#search form,#opts,select,#dots,#door,#when,input,.pin,.go,.cpy,.play,[contenteditable],.gx,.nx'))return;
+  if(e.target.closest('#search form,#opts,select,#status a,#dots,#door,#when,input,.pin,.go,.cpy,.play,[contenteditable],.gx,.nx'))return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){act={type:'pinch',d:dist2(),s:cam.s};return}
   const ge=e.target.closest('.grp'),ne=e.target.closest('.note');
