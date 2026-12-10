@@ -791,7 +791,8 @@ async function live(q,assoc,k){
   add('arena',arena(q,48),1,q);add('appstore',appstore(q,8),.95,q);add('arena',arena(q+' ui',24,'product'),.9,q);add('arena',arena(q+' app',16,'product'),.85,q);add('arena',arena(q+' website',16,'product'),.85,q);add('sites',sites(q),1.05,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
   add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);if(BRAND){['campaign','advertising','billboard','poster','commercial','print ad'].forEach((x,i)=>add('arena',arena(q+' '+x,i<2?32:20,'campaigns'),.95,q));['campaign','ad'].forEach(x=>add('bluesky',bluesky(q+' '+x),.9,q));['advertising','billboard'].forEach(x=>add('flickr',flickr(q+' '+x),.9,q));add('index',indexSearch(q+' campaign','img'),1,q);add('index',indexSearch(q+' ad','img'),.95,q)}
   (PLAN&&PLAN.exp||[]).forEach(x=>{add('arena',arena(x,24),.9,q);add('bluesky',bluesky(x),.8,q);add('index',indexSearch(x,'img'),.9,q)});add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('reddit',redditDesign(q),.95,q);add('bluesky',bluesky(q),.95,q);add('mastodon',mastodon(q),.85,q);add('flickr',flickr(q),.85,q);add('arena',arenaBoards(q),.95,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('papers',reports(q),.8,q);add('frameworks',Promise.resolve(frameworks(q)),1,q);add('frameworks',definitions(q),1,q);const aq=q.replace(/\b(old school|vintage|retro|classic|heritage|archive|archival)\b/gi,' ').replace(/\s+/g,' ').trim()||q;add('museums',met(aq,12),.8,q);add('museums',aic(aq,16),.8,q);add('museums',cma(aq,14),.8,q);add('museums',vam(aq,18),.8,q);add('libraries',locPictures(aq,20),.8,q);add('libraries',europeana(aq),.75,q);add('libraries',archiveImages(aq),.8,q);add('hn',hnQuotes(q),.7,q);
-  assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
+  if(BRAND)assoc.forEach(a=>{add('arena',arena(a.t+' campaign',28,'campaigns'),.7*a.w,a.t);add('arena',arena(a.t+' packaging',16,'identity'),.6*a.w,a.t);add('arena',arena(a.t+' advertising',20,'campaigns'),.65*a.w,a.t);add('index',indexSearch(a.t+' campaign','img'),.7*a.w,a.t)});
+  else assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
   const fin=res=>{SOURCES.forEach(s=>s.n=0);res.forEach(({src,r,tag})=>{if(tag===q)SOURCES.find(s=>s.id===src).n+=r.length});return res};
   const all=Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,14000))]).then(()=>fin(got.slice()));
@@ -817,6 +818,20 @@ const DSYN={'old school':['vintage','retro','classic','90s','80s'],'vintage':['r
  'packaging':['package design','pack'],'app':['ui','mobile app'],'website':['web design','site','homepage'],'billboard':['ooh','out of home','poster'],'poster':['posters','print'],'typography':['type','lettering','font'],'social':['instagram','tiktok','social media'],'tiktok':['tik tok','social'],'ai':['artificial intelligence','generative']};
 const ERA=/\b(old school|vintage|retro|classic|80s|90s|1980s|1990s|nineties|eighties|heritage|archive)\b/i;
 const plans=new Map();let PLAN=null,BRAND=false;const brandCache=new Map();
+const GENRE={'Food & Drink':'food','Music':'music streaming','Shopping':'retail','Education':'education','Health & Fitness':'fitness','Lifestyle':'lifestyle','Travel':'travel','Finance':'fintech','Entertainment':'entertainment','Social Networking':'social media','Games':'gaming','Photo & Video':'photo app','Productivity':'productivity','Sports':'sports','News':'news media','Business':'b2b','Navigation':'mobility','Beauty':'beauty'};
+const CORPWORDS=/\b(american|british|french|german|japanese|swedish|chinese|korean|italian|spanish|dutch|swiss|danish|canadian|australian|indian|multinational|international|global|public|private|privately held|company|companies|corporation|brand|brands|business|enterprise|conglomerate|holding|subsidiary|based|founded|in|of|and|the|a|an|inc|llc)\b/gi;
+async function brandRelatives(q,k){
+  const terms=[];const push=t=>{t=String(t||'').toLowerCase().replace(/[^a-z0-9 &-]/g,' ').replace(/\s+/g,' ').trim();if(t.length>2&&t.length<30&&clean(t)&&!terms.includes(t)&&!t.includes(q.toLowerCase()))terms.push(t)};
+  try{const s=await fetchJSON(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&format=json&origin=*&limit=4&type=item`,4500);
+    const hit=(s.search||[]).find(x=>ORGISH.test(x.description||''));
+    if(hit){const e=await fetchJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${hit.id}&props=claims&format=json&origin=*`,4500);const c=e.entities?.[hit.id]?.claims||{};
+      const ids=[...(c.P1056||[]),...(c.P452||[])].map(x=>x.mainsnak?.datavalue?.value?.id).filter(Boolean).slice(0,6);
+      if(ids.length){const l=await fetchJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=labels&languages=en&format=json&origin=*`,4500);ids.forEach(id=>push(l.entities?.[id]?.labels?.en?.value))}
+      push((hit.description||'').replace(CORPWORDS,' '))}}catch(e){}
+  if(terms.length<2){try{const r=await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software&limit=5&country=us`,4500);const ql=q.toLowerCase(),rs=r.results||[];const a=rs.find(x=>x.trackName.toLowerCase().trim()===ql)||rs.find(x=>x.trackName.toLowerCase().startsWith(ql))||rs.find(x=>x.sellerName.toLowerCase().startsWith(ql));if(a)push(GENRE[a.primaryGenreName]||a.primaryGenreName)}catch(e){}}
+  if(!terms.length)push('award-winning');
+  return terms.slice(0,k>=6?3:2).map((t,i)=>({t,w:1-i*.15,rel:'cat'}));
+}
 async function isBrand(q){const key=q.toLowerCase().trim();if(brandCache.has(key))return brandCache.get(key);const ws=key.split(/\s+/);let b=false;
   if(ws.length<=3&&!ws.some(w=>FUNC.has(w))){const r=await Promise.all(ws.map(async w=>{try{const x=(await fetchJSON(`https://api.datamuse.com/words?sp=${encodeURIComponent(w)}&md=pf&max=1`,2500))[0];if(!x||x.word!==w)return true;const tg=x.tags||[];return tg.includes('prop')||+((tg.find(t=>t.startsWith('f:'))||'f:0').slice(2))<1}catch(e){return false}}));
     b=ws.length===1?r[0]:r.some(Boolean)&&!(PLAN&&PLAN.desc&&PLAN.desc.length)}
@@ -841,14 +856,16 @@ function planScore(it){const P=PLAN;if(!P)return null;const text=[it.t,it.c,it.s
   let v=P.anchor.length?.55+.45*dScore:dScore;
   if(P.era){const y=+String(it.d||'').slice(0,4);if(/\b(19[5-9]\d|198\d|199\d)\b/.test(text)||(y&&y<2006))v=Math.min(1,v+.2)}
   return v}
-function rank(q,assoc,res){const PR=phraseRx(q);
+const JUNK=/(\.(jpe?g|png|webp|gif|pdf|heic)\b|^(img|image|screenshot|screen shot|dsc|photo|file|untitled)[\s_-]*\d|^[\d_\-\s]{8,}|[a-f0-9]{14,}|^\W*$)/i;
+const CAMPW=/\b(campaign|ad|ads|advert\w*|commercial|billboard|poster|ooh|activation|launch|packaging|identity|rebrand|brand)\b/i;
+function rank(q,assoc,res){const PR=phraseRx(q);const catSt=BRAND?assoc.map(a=>stems(a.t)):[];
   const qst=qterms(q),QS=new Set(qst),multi=qst.length>1,ql=q.toLowerCase().trim();
   const cov=it=>{if(!qst.length)return 0;let s=0;qst.forEach(t=>{if(it.ts.has(t))s+=1;else if(it.st.has(t))s+=.6});const c=s/qst.length;return multi?c*c:c};
   const prom=it=>{const tq=toks(it.t).filter(w=>!STOP.has(w)).map(stem);if(!tq.length)return 0;if(toks(it.t).join(' ').startsWith(ql))return 1;if(QS.has(tq[0]))return .8;return tq.some(x=>QS.has(x))?.5:.15};
   const direct=new Map(),ind=new Map();
   let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(isQ&&(it.k==='framework'||it.k==='def')){direct.set(it.id,it.k==='def'?1:.95-j*.01);return}if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
-    if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const ps=!PR&&PLAN?planScore(it):null;if(ps!==null&&ps<0)return;const c0=ps!==null?ps:it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&ps===null&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1)+(BRAND&&!isText(it)&&(it.layer==='campaigns'||it.k==='film')?.16:0))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
-    else{if(isText(it))return;it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
+    if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const ps=!PR&&PLAN?planScore(it):null;if(ps!==null&&ps<0)return;const c0=ps!==null?ps:it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&ps===null&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1)-(JUNK.test(it.t)?.18:0)+(BRAND&&!isText(it)&&(it.layer==='campaigns'||it.k==='film')?.16:0))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
+    else{if(isText(it)||JUNK.test(it.t))return;if(BRAND){if(qterms(q).every(t=>it.st.has(t)))return;const tx=[it.t,it.c,it.x||''].join(' ');const cs=catSt.find((cst,i)=>assoc[i].t===tag)||new Set();if(![...cs].some(x=>it.st.has(x))&&!CAMPW.test(tx))return}it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
     while(chosen.length<limit&&cand.length){let best=0,bv=-1;for(let i=0;i<Math.min(cand.length,160);i++){const c=cand[i];let v=c.v,dup=0;let twin=false;for(const ch of chosen){const j=jac(c.it.ts,ch.it.ts);if(j>=.7)dup++;if(j>=.9&&(ch.it.src===c.it.src||ch.it.s===c.it.s))twin=true;if(dup>=2)break}v-=.08*dup+(twin?.8:0);const ns=bySrc[c.it.src]||0,capS=Math.max(14,Math.round(limit*.3));if(chosen.length<40&&ns>=12)v-=.04*(ns-11);if(ns>=capS)v-=.6+.01*(ns-capS);if(v>bv){bv=v;best=i}}
@@ -925,8 +942,8 @@ async function search(q,opts={}){
   if(mode!=='orbit'){mode='orbit';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';$('#cats').innerHTML=''}
   [...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});if(!opts.home)home(true);
   const k=dialK();$('#status').innerHTML=`<span class="live"></span><span id="prog">Asking ${SOURCES.filter(s=>s.on).length} sources…</span>`;
-  const assoc=door?await associations(q.toLowerCase(),k):[];if(seq!==searchSeq)return;
   PLAN=await queryPlan(q);BRAND=await isBrand(q);if(seq!==searchSeq)return;
+  const assoc=!door?[]:BRAND?await brandRelatives(q,k):await associations(q.toLowerCase(),k);if(seq!==searchSeq)return;
   const L=await live(q,assoc,k);
   const lr=await L.early;if(seq!==searchSeq)return;await settleImages(lr.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;
   let r=rank(q,assoc,lr);render(r.out,r.matches);status(r,assoc,lr);
@@ -936,7 +953,7 @@ async function search(q,opts={}){
 function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} hidden by the time filter`:'';
   const srcs=new Set(lr.filter(x=>x.r.length&&x.tag===query).map(x=>x.src)).size,ni=r.out.length-r.matches;
   let s=r.matches?`${r.matches} ${r.matches===1?'reference':'references'} from ${srcs} ${srcs===1?'source':'sources'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct references, but ${ni} distant relatives came`:'Nothing found yet. Try a brand name, a strategy like “loyalty program”, or set Matches to Related.');
-  if(door&&assoc.length)s+=`<br>Relatives found through: `+assoc.slice(0,8).map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ');
+  if(door&&assoc.length)s+=(BRAND?`<br>Other brands’ work in the outer ring, via: `:`<br>Relatives found through: `)+assoc.slice(0,8).map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ');
   s=s.replace(/^([^<]*)/,m=>m+rangeNote);const eq=encodeURIComponent(query);s+=`<span class="more">Look further: <a href="https://www.google.com/search?tbm=isch&q=${eq}" target="_blank" rel="noopener">Google Images</a> · <a href="https://www.pinterest.com/search/pins/?q=${eq}" target="_blank" rel="noopener">Pinterest</a> · <a href="https://www.behance.net/search/projects?search=${eq}" target="_blank" rel="noopener">Behance</a> · <a href="https://dribbble.com/search/${eq}" target="_blank" rel="noopener">Dribbble</a> · <a href="https://www.adsoftheworld.com/search?q=${eq}" target="_blank" rel="noopener">Ads of the World</a></span>`;if(!Object.keys(pins).length)s+='<span class="hint">Drag a reference to keep it · click to open it · ↗ opens the source</span>';$('#status').innerHTML=s;
 }
 
