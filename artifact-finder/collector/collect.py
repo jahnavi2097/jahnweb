@@ -197,9 +197,6 @@ def main():
     print(f"\n{m['total']} items saved ({m['images']} with images)")
 
 
-if __name__ == '__main__':
-    main()
-
 
 # ---------- storage: one file per year, images and text kept apart ----------
 DATA = os.path.join(HERE, '..', 'data')
@@ -258,3 +255,7 @@ def save_all(items):
                 'shards': dict(sorted(years.items(), reverse=True)), 'sources': {g: sorted(s) for g, s in srcs.items()}}
     json.dump(manifest, open(os.path.join(DATA, 'manifest.json'), 'w'), ensure_ascii=False, indent=0)
     return manifest
+
+
+if __name__ == '__main__':
+    main()
