@@ -1,0 +1,110 @@
+{
+ "Publications: Adweek": {
+  "items": 11,
+  "new": 1
+ },
+ "Publications: Ad Age": {
+  "items": 100,
+  "new": 0
+ },
+ "Publications: Campaign": {
+  "items": 21,
+  "new": 0
+ },
+ "Publications: Digiday": {
+  "items": 600,
+  "new": 480
+ },
+ "Publications: Modern Retail": {
+  "items": 400,
+  "new": 320
+ },
+ "Publications: Glossy": {
+  "items": 797,
+  "new": 637
+ },
+ "Publications: Muse by Clio": {
+  "items": 3967,
+  "new": 3176
+ },
+ "Publications: Fast Company": {
+  "items": 20,
+  "new": 0
+ },
+ "Publications: The Verge": {
+  "items": 10,
+  "new": 0
+ },
+ "Publications: Wired": {
+  "items": 49,
+  "new": 0
+ },
+ "Publications: Nieman Lab": {
+  "items": 1186,
+  "new": 949
+ },
+ "Publications: Highsnobiety": {
+  "items": 9,
+  "new": 0
+ },
+ "Design: Dezeen": {
+  "items": 1995,
+  "new": 1596
+ },
+ "Design: Creative Bloq": {
+  "items": 25,
+  "new": 0
+ },
+ "Design: Designboom": {
+  "items": 400,
+  "new": 320
+ },
+ "Design: Colossal": {
+  "items": 395,
+  "new": 316
+ },
+ "Design: Abduzeedo": {
+  "items": 51,
+  "new": 0
+ },
+ "Design: Information is Beautiful": {
+  "items": 395,
+  "new": 315
+ },
+ "Design: FlowingData": {
+  "items": 399,
+  "new": 319
+ },
+ "Design: The Pudding": {
+  "items": 20,
+  "new": 0
+ },
+ "Research: Brandwatch": {
+  "items": 399,
+  "new": 319
+ },
+ "Research: Sprout Social": {
+  "items": 10,
+  "new": 0
+ },
+ "Research: Hootsuite": {
+  "items": 10,
+  "new": 0
+ },
+ "Research: YouGov": {
+  "items": 197,
+  "new": 0
+ },
+ "Research: Ipsos": {
+  "items": 21,
+  "new": 0
+ },
+ "Research: Mintel": {
+  "items": 477,
+  "new": 381
+ },
+ "Research: Trend Hunter": {
+  "items": 30,
+  "new": 0
+ }
+}

@@ -1,0 +1,36 @@
+name: artifact-finder nightly collect
+# Reads publication, research and agency feeds into artifact-finder/data. Free on public repos.
+on:
+  schedule:
+    - cron: '17 7 * * *'   # every day, 2:17am New York
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Pages or years of older coverage to fetch (0 = only new)'
+        default: '0'
+permissions:
+  contents: write
+concurrency: artifact-finder-collect
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect feeds
+        working-directory: artifact-finder/collector
+        run: python collect.py --backfill "${{ github.event.inputs.backfill || '0' }}"
+      - name: Find preview images
+        working-directory: artifact-finder/collector
+        run: python enrich.py --minutes 15
+      - name: Save
+        run: |
+          git config user.name "artifact-finder collector"
+          git config user.email "actions@users.noreply.github.com"
+          git add artifact-finder/data artifact-finder/collector/last-run.json
+          git diff --cached --quiet && echo "Nothing new" && exit 0
+          git commit -m "artifact-finder: nightly collect $(date -u +%F)"
+          git push
