@@ -48,6 +48,16 @@ a{color:inherit}
 #when button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04)}
 #when button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
 #search .row{display:block}
+#opts{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.sel{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 14px;border:1px solid #dcdee1;border-radius:999px;background:#fff;font-size:13px;color:var(--mute)}
+.sel:hover{border-color:#a2a9b1}.sel:focus-within{border-color:var(--link);box-shadow:0 0 0 3px rgba(51,102,204,.14)}
+.sel select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23202122' stroke-width='1.4'/%3E%3C/svg%3E") right 8px center no-repeat;padding:0 26px 0 0;font:500 13px var(--sans);color:var(--ink);outline:0;height:32px}
+#status .hint{display:block;margin-top:6px;color:#72777d}
+#layers[hidden]{display:none}
+#view-sw{display:inline-flex;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px;flex:none}
+#view-sw button{height:32px;padding:0 12px}
+#view-sw button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#mark{cursor:pointer}
 .tx.quote .in{background:#fff}
 #door{display:inline-flex;margin-top:10px;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px}
 #door button{white-space:nowrap;height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
@@ -248,9 +258,14 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <svg id="lines" viewBox="-8000 -8000 16000 16000" aria-hidden="true"><g id="rings"></g><g id="pairs"></g><g id="cats"></g></svg>
     <div id="search">
       <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="A brand, strategy or website" aria-label="Search for references" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
-      <div id="dots" role="slider" tabindex="0" aria-label="How far related ideas travel, from close to lateral" aria-valuemin="0" aria-valuemax="8"><span class="end">close</span><span id="dotrow"></span><span class="end">lateral</span></div>
+      <div id="opts">
+        <label class="sel"><span>Matches</span><select id="mSel" aria-label="How close results should be"><option value="0">Exact</option><option value="1">Related</option><option value="2">Lateral</option></select></label>
+        <label class="sel"><span>Time</span><select id="tSel" aria-label="Time range"><option value="0">Any time</option><option value="1">This year</option><option value="2">Past 2 years</option><option value="5">Past 5 years</option><option value="10">Past 10 years</option></select></label>
+      </div>
+      <div hidden><div id="dots" role="slider" tabindex="0" aria-label="How far related ideas travel, from close to lateral" aria-valuemin="0" aria-valuemax="8"><span class="end">close</span><span id="dotrow"></span><span class="end">lateral</span></div>
       <div class="row"><div id="door" role="group" aria-label="Which references come to the wall"><button type="button" data-door="0" aria-pressed="false">Only direct matches</button><button type="button" data-door="1" aria-pressed="true">Add related ideas</button></div></div>
       <div class="row"><div id="when" role="group" aria-label="Time range"></div></div>
+      </div>
       <div id="status">Loading…</div>
       <div id="tip" hidden></div>
     </div>
@@ -260,25 +275,23 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 <header id="mark"><h1>artifact-finder</h1><p>References for strategy, every one sourced</p></header>
 <div id="layers" role="group" aria-label="Filter by layer"></div>
 <div id="top">
-  <button class="chip" id="srcBtn" type="button">Sources</button>
-  <button class="chip" id="sigBtn" type="button">Signals</button>
+    <button class="chip" id="sigBtn" type="button">Signals</button>
   <button class="chip" id="aboutBtn" type="button">About</button>
   <button class="chip" id="boardBtn" type="button">Board <b id="pinN">0</b></button>
 </div>
 <nav id="dock" aria-label="Wall controls">
-  <button id="restart" type="button" title="Clear the search, filters and wall. Your board is kept.">Start over</button>
-  <button id="surprise" type="button" title="Search an example">Try an example</button>
-  <button id="shuffle" type="button" title="Scatter the wall at random to spot new connections. Saved references stay put.">Shuffle</button>
-  <button id="groups" type="button" title="Gather references into their layers">Group by layer</button>
-  <button id="tidy" type="button" title="Line everything up in rows, most relevant first">Line up</button>
+  <button id="restart" type="button" title="Clear the search and filters. Your board is kept.">Start over</button>
   <span class="sep"></span>
-  <button id="addGroup" type="button" title="Add a named box to group saved references">Add group</button>
-  <button id="addNote" type="button" title="Add a text note to the canvas">Add note</button>
-  <button id="boardOnly" type="button" title="Hide everything you have not saved">Board only</button>
+  <span id="view-sw" role="group" aria-label="Layout"><button type="button" data-v="orbit" aria-pressed="true" title="Closest matches in the middle">Orbit</button><button type="button" data-v="shuffle" aria-pressed="false" title="Scatter at random to spot connections">Shuffle</button><button type="button" data-v="tidy" aria-pressed="false" title="Rows, most relevant first">Rows</button><button type="button" data-v="groups" aria-pressed="false" title="Cluster by layer">By layer</button></span>
+  <span class="sep"></span>
+  <button id="addGroup" type="button" title="Add a named box to group saved references">+ Group</button>
+  <button id="addNote" type="button" title="Add a text note">+ Note</button>
+  <button id="boardOnly" type="button" title="Hide everything you haven't saved">Board only</button>
   <span class="sep"></span>
   <button class="ic" id="zo" type="button" aria-label="Zoom out">−</button>
   <button class="ic" id="zi" type="button" aria-label="Zoom in">+</button>
   <button class="ic" id="home" type="button" aria-label="Back to the centre"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg></button>
+  <span hidden><button id="surprise" type="button"></button><button id="shuffle" type="button"></button><button id="groups" type="button"></button><button id="tidy" type="button"></button></span>
 </nav>
 
 <aside class="drawer" id="board" aria-label="Your board">
@@ -340,6 +353,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <h3>Related ideas</h3>
     <p>With “Add related ideas” on, references found through neighbouring words join the outer ring in dashed frames, each labelled with the word that brought it. The dial sets how far those words travel.</p>
     <h3>Where references come from</h3>
+    <p><button class="chip" id="srcBtn" type="button">Choose which sources to search</button></p>
     <ul>
       <li><b>Images and boards:</b> Are.na, Openverse, Wikimedia Commons, Reddit image posts, App Store screens, Simple Icons logos.</li>
       <li><b>Trade press and design press:</b> Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Little Black Book, Ads of the World, Digiday, Glossy, Modern Retail, Dezeen, It's Nice That, Creative Review, Brand New, Designboom, Colossal and others.</li>
@@ -380,7 +394,8 @@ const GRAPHIC=/martyr|execution|corpse|dead body|killed|massacre|murder|lynch|ca
 const HUMAN=/\b(swimmers?|bathers?|surfers?|climbers?|hikers?|riders?|spectators?|visitors?|pedestrians?|man|men|woman|women|girl|girls|boy|boys|child|children|people|person|sitting|posing|wearing|family|couple|soldiers?|crowd|tourists?|workers?|dancers?|baby|farmers?|vendors?|monks?|nuns?|priests?|fishermen|fisherman|shepherds?|elders?|villagers?|watchman|sellers?|merchants?|guards?|artisans?|weavers?|potters?|craftsm[ae]n|pilgrims?|students?|portrait|also known as|was an? \w+ of)\b/i;
 const ART=/painting|oil on|drawing|sculpture|statue|engraving|illustration|fresco|mosaic|woodcut|lithograph|relief|manuscript|tapestry|carving|figurine|stained glass|miniature|print/i;
 const BLOCK=/\b(black\s+(?:african|americans?|m[ae]n|wom[ae]n|persons?|people|boys?|girls?|child\w*)|colou?red\s+(?:m[ae]n|wom[ae]n|people|persons?)|jihad\w*|crusade\w*|infidel\w*|satan\w*|devil\w*|demon\w*|nazi\w*|swastika\w*|hitler|fascis\w*|terror\w*|isis|kkk|racis\w*|slave\w*|genocid\w*|holocaust|massacre\w*|war|wars|warfare|wartime|battle\w*|army|armies|military|soldier\w*|troops?|bomb\w*|guns?|gunfire|rifles?|weapons?|missiles?|kill\w*|murder\w*|death|dead|deaths|corpse\w*|execut\w*|tortur\w*|prison\w*|police|riot\w*|protest\w*|politic\w*|election\w*|president\w*|propaganda|abortion\w*|sex|sexy|sexual\w*|nude\w*|naked|porn\w*|erotic\w*|drugs?|cocaine|heroin|suicid\w*|blood\w*|gore|negro\w*|blackamoor\w*|african-american|afro-american|ethnic\w*|races?|racial\w*|migrants?|refugees?|blasphem\w*|heretic\w*|islamis\w*|zionis\w*|antisemit\w*|caste|hate|hatred|insult\w*|slur\w*)\b/i;
-const clean=t=>!BLOCK.test(String(t||''));
+let allowPhrase=null;
+const clean=t=>!BLOCK.test(allowPhrase?String(t||'').replace(allowPhrase,' '):String(t||''));
 const okImage=(text,photo)=>clean(text)&&!(GRAPHIC.test(text)||(photo&&(PEOPLE.test(text)||(HUMAN.test(text)&&!ART.test(text)))));
 const fetchJSON=async(url,ms=7000)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 
@@ -418,20 +433,26 @@ const DOTS=9,dotRow=$('#dotrow');
 dotRow.innerHTML=Array.from({length:DOTS},(_,k)=>`<button type="button" tabindex="-1" data-k="${k}" aria-label="Step ${k+1}"><i></i></button>`).join('');
 const dialK=()=>Math.round(dialV/100*(DOTS-1));
 const paintDots=()=>{const k=dialK();dotRow.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#dots').setAttribute('aria-valuenow',k)};
-const paintDoor=()=>{document.querySelectorAll('#door button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.door===door)));$('#dots').setAttribute('aria-disabled',String(!door))};
+const syncSel=()=>{const m=$('#mSel'),t=$('#tSel');if(m)m.value=String(!door?0:dialK()>=5?2:1);if(t)t.value=String(range)};
+const paintDoor=()=>{setTimeout(syncSel);document.querySelectorAll('#door button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.door===door)));$('#dots').setAttribute('aria-disabled',String(!door))};
 paintDots();paintDoor();
 const setDial=k=>{k=Math.max(0,Math.min(DOTS-1,k));const v=Math.round(k/(DOTS-1)*100);if(v===dialV)return;dialV=v;store.set('dial',v);paintDots();if(query)search(query,{home:true})};
 dotRow.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDial(+b.dataset.k)});
 $('#dots').addEventListener('keydown',e=>{const k=dialK();if(e.key==='ArrowRight'){e.preventDefault();setDial(k+1)}if(e.key==='ArrowLeft'){e.preventDefault();setDial(k-1)}});
 $('#door').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.door;if(v===door)return;door=v;store.set('door',v);paintDoor();if(query)search(query,{home:true})});
 
+/* ---------- menus ---------- */
+$('#mSel').addEventListener('change',e=>{const v=+e.target.value;door=v?1:0;store.set('door',door);if(v)dialV=v===2?75:25;store.set('dial',dialV);paintDoor();paintDots();if(query)search(query,{home:true})});
+$('#tSel').addEventListener('change',e=>{range=+e.target.value;store.set('range',range);paintWhen();if(query)search(query,{home:true})});
 /* ---------- time range ---------- */
-const paintWhen=()=>{$('#when').innerHTML=RANGES.map(([v,n])=>`<button type="button" data-r="${v}" aria-pressed="${v===range}">${n}</button>`).join('')};paintWhen();
+const paintWhen=()=>{setTimeout(syncSel);$('#when').innerHTML=RANGES.map(([v,n])=>`<button type="button" data-r="${v}" aria-pressed="${v===range}">${n}</button>`).join('')};paintWhen();
 $('#when').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.r;if(v===range)return;range=v;store.set('range',v);paintWhen();if(query)search(query,{home:true})});
 /* ---------- layer chips ---------- */
-function paintLayers(){$('#layers').innerHTML=[['all','All layers'],...LAYERS].map(([k,n])=>{const c=k==='all'?[...W.values()].length:[...W.values()].filter(f=>f.it.layer===k).length;return `<button type="button" data-l="${k}" aria-pressed="${layerOn===k}">${esc(n)}${query?` <span>${c}</span>`:''}</button>`}).join('')}
+function paintLayers(){$('#layers').hidden=!query;$('#layers').innerHTML=[['all','All layers'],...LAYERS].map(([k,n])=>{const c=k==='all'?[...W.values()].length:[...W.values()].filter(f=>f.it.layer===k).length;return `<button type="button" data-l="${k}" aria-pressed="${layerOn===k}">${esc(n)}${query?` <span>${c}</span>`:''}</button>`}).join('')}
 $('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layerOn=b.dataset.l;store.set('layer',layerOn);applyLayer()});
-function applyLayer(){W.forEach(f=>{f.el.hidden=layerOn!=='all'&&f.it.layer!==layerOn&&!f.pinned});const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);mode==='groups'?layoutGroups(vis):mode==='tidy'?layoutTidy(vis):mode==='shuffle'?layoutShuffle(vis):layoutOrbit(vis);paintLayers()}
+const paintView=()=>document.querySelectorAll('#view-sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===mode)));
+$('#view-sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!query){toast('Search first, then change the layout.');return}if(boardOnly)setBoardOnly(false);mode=b.dataset.v;applyLayer();if(mode==='groups')fit([...W.values()].filter(f=>!f.el.hidden));else if(mode==='tidy'){cam.s=Math.min(cam.s,.55);cam.x=innerWidth/2;cam.y=120;applyCam()}else home(true)});
+function applyLayer(){paintView();W.forEach(f=>{f.el.hidden=layerOn!=='all'&&f.it.layer!==layerOn&&!f.pinned});const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);mode==='groups'?layoutGroups(vis):mode==='tidy'?layoutTidy(vis):mode==='shuffle'?layoutShuffle(vis):layoutOrbit(vis);paintLayers()}
 
 /* ---------- associations (Datamuse) ---------- */
 const assocCache=new Map();
@@ -594,7 +615,7 @@ function rank(q,assoc,res){
   const prom=it=>{const tq=toks(it.t).filter(w=>!STOP.has(w)).map(stem);if(!tq.length)return 0;if(toks(it.t).join(' ').startsWith(ql))return 1;if(QS.has(tq[0]))return .8;return tq.some(x=>QS.has(x))?.5:.15};
   const direct=new Map(),ind=new Map();
   let hidden=0;res.forEach(({r,weight,tag})=>{const isQ=tag===q;r.forEach((it,j)=>{if(it.bad)return;if(!inRange(it)){if(isQ)hidden++;return}const pos=1-j/(r.length+6);
-    if(isQ){const c=it.src==='Are.na'||it.src==='Simple Icons'?Math.max(.55,cov(it)):cov(it);if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
+    if(isQ){const c0=cov(it);if(multi&&c0<.99&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
     else{if(isText(it))return;it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
@@ -665,7 +686,7 @@ async function search(q,opts={}){
   q=(q||'').trim().replace(/\s+/g,' ').slice(0,200);if(!q)return;siteUrl='';
   const um=q.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+)((?:\.[a-z0-9-]+)+)(\/\S*)?$/i);
   if(um&&!/\s/.test(q)){siteUrl=/^https?:/i.test(q)?q:'https://'+q;q=um[1].replace(/-/g,' ')}
-  q=q.slice(0,80);const seq=++searchSeq;query=q;$('#q').value=q;$('#tip').hidden=true;
+  q=q.slice(0,80);{const ws=q.trim().split(/\s+/);allowPhrase=ws.length>1?new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'[\\s-]*'),'gi'):null}const seq=++searchSeq;query=q;$('#q').value=q;$('#tip').hidden=true;
   const hq=q.toLowerCase().replace(/ /g,'-');if(/^[a-z0-9-]+$/.test(hq))history.replaceState(null,'','#'+hq);
   if(mode!=='orbit'){mode='orbit';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';$('#cats').innerHTML=''}
   [...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});if(!opts.home)home(true);
@@ -677,11 +698,11 @@ async function search(q,opts={}){
   if(L.count()<L.total){const lr2=await L.all;if(seq!==searchSeq)return;if(lr2.length>lr.length){await settleImages(lr2.flatMap(x=>x.r),2500);if(seq!==searchSeq)return;r=rank(q,assoc,lr2);render(r.out,r.matches);status(r,assoc,lr2)}}
   loadSignals(q);
 }
-function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} outside ${RANGES.find(x=>x[0]===range)[1].toLowerCase()} or undated, hidden`:'';
+function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} hidden by the time filter`:'';
   const srcs=new Set(lr.filter(x=>x.r.length&&x.tag===query).map(x=>x.src)).size,ni=r.out.length-r.matches;
   let s=r.matches?`${r.matches} references from ${srcs} ${srcs===1?'source':'sources'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct references, but ${ni} distant relatives came`:'Nothing found yet. Try a brand name, a strategy like “loyalty program”, or open the door to strangers.');
   if(door&&assoc.length)s+=`<br>Relatives found through: `+assoc.slice(0,8).map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ');
-  s=s.replace(/^([^<]*)/,m=>m+rangeNote);$('#status').innerHTML=s;
+  s=s.replace(/^([^<]*)/,m=>m+rangeNote);if(!Object.keys(pins).length)s+='<span class="hint">Drag a reference to keep it · click to open it · ↗ opens the source</span>';$('#status').innerHTML=s;
 }
 
 /* ---------- signals (charts) ---------- */
@@ -797,7 +818,7 @@ world.addEventListener('click',e=>{const gx=e.target.closest('.gx');if(gx){const
 function layoutShuffle(fs){$('#rings').innerHTML='';$('#cats').innerHTML='';const list=fs.filter(f=>!f.pinned),R=260+120*Math.sqrt(list.length);
   const pts=list.map(f=>{const a=Math.random()*Math.PI*2,r=300+Math.random()*R;return {f,x:Math.cos(a)*r*1.4,y:Math.sin(a)*r*.9,w:f.w,h:f.h}});relax(pts,40);pts.forEach(o=>place(o.f,o.x,o.y))}
 let boardOnly=false;
-function setBoardOnly(on){boardOnly=on;document.body.classList.toggle('boardonly',on);$('#boardOnly').classList.toggle('on',on);$('#boardOnly').textContent=on?'Show everything':'Board only';
+function setBoardOnly(on){boardOnly=on;document.body.classList.toggle('boardonly',on);$('#boardOnly').classList.toggle('on',on);
   if(on){const fs=[...W.values()].filter(f=>f.pinned),boxes=[...fs.map(f=>({x:f.x,y:f.y,w:f.w,h:f.h})),...groups.map(g=>({x:g.x+g.w/2,y:g.y+g.h/2,w:g.w,h:g.h})),...notes.map(n=>({x:n.x+110,y:n.y+20,w:220,h:40}))];if(boxes.length)fit(boxes);else toast('Your board is empty. Save references, or add a group or a note.')}}
 /* ---------- export: SVG for Figma, PNG, SVG ---------- */
 const xe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -852,7 +873,7 @@ $('#bPng').onclick=async()=>{if(!needBoard())return;toast('Building the image…
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 view.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#search form,#dots,#door,#when,input,.pin,.go,.play,[contenteditable],.gx,.nx'))return;
+  if(e.target.closest('#search form,#opts,select,#dots,#door,#when,input,.pin,.go,.play,[contenteditable],.gx,.nx'))return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){act={type:'pinch',d:dist2(),s:cam.s};return}
   const ge=e.target.closest('.grp'),ne=e.target.closest('.note');
@@ -908,7 +929,7 @@ $('#hero').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){clo
 ['about','sources'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target.id===id||e.target.closest('[data-close]'))close()}));
 $('#aboutBtn').onclick=()=>{$('#about').classList.add('open');$('#about .x').focus()};
 function paintSources(){$('#srcList').innerHTML=SOURCES.map(s=>`<label><input type="checkbox" data-s="${s.id}" ${s.on?'checked':''}><b>${esc(s.name)}<small>${esc(s.note)}</small></b><span>${query?s.n+' for “'+esc(query)+'”':''}</span></label>`).join('')}
-$('#srcBtn').onclick=()=>{paintSources();$('#sources').classList.add('open');$('#sources .x').focus()};
+$('#srcBtn').onclick=()=>{close();paintSources();$('#sources').classList.add('open');$('#sources .x').focus()};
 $('#srcList').addEventListener('change',e=>{const s=SOURCES.find(x=>x.id===e.target.dataset.s);if(!s)return;s.on=e.target.checked;store.set('src',Object.fromEntries(SOURCES.map(x=>[x.id,x.on])));if(query)search(query,{home:true})});
 const drawer=id=>{const d=$('#'+id),open=!d.classList.contains('open');document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',open)};
 $('#boardBtn').onclick=()=>{paintBoard();drawer('board')};$('#sigBtn').onclick=()=>{drawer('signals');if(query&&sigFor!==query)loadSignals(query)};
@@ -920,13 +941,14 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelect
 /* ---------- controls ---------- */
 $('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();search($('#q').value)});
 const EXAMPLES=['Liquid Death','loyalty program','onboarding','Glossier','data visualization','rebrand','Duolingo','packaging design','creator partnership','Gen Z beauty','AI assistant','out-of-home'];
+$('#mark').onclick=()=>$('#restart').click();$('#mark').title='Start over';
 $('#addGroup').onclick=addGroup;$('#addNote').onclick=addNote;$('#boardOnly').onclick=()=>setBoardOnly(!boardOnly);
 $('#shuffle').onclick=()=>{const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);if(!vis.length){toast('Search first, then shuffle.');return}if(boardOnly)setBoardOnly(false);mode='shuffle';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';layoutShuffle(vis)};
 $('#restart').onclick=()=>{setBoardOnly(false);searchSeq++;query='';$('#q').value='';[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});pairs=[];drawPairs();
   layerOn='all';store.set('layer','all');range=0;store.set('range',0);paintWhen();door=1;store.set('door',1);paintDoor();dialV=25;store.set('dial',25);paintDots();
   mode='orbit';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';$('#rings').innerHTML='';$('#cats').innerHTML='';
   history.replaceState(null,'',location.pathname);close();document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('open'));sigFor='';$('#sigBody').innerHTML='<p class="sm">Search for a brand or topic to see how much attention it gets, with the source under each chart.</p>';
-  intro();paintLayers();home(true);setTimeout(()=>$('#q').focus(),300);toast(Object.keys(pins).length?'Started over. Your board is kept.':'Started over.')};
+  intro();paintLayers();paintView();home(true);setTimeout(()=>$('#q').focus(),300);toast(Object.keys(pins).length?'Started over. Your board is kept.':'Started over.')};
 $('#surprise').onclick=()=>search(EXAMPLES[Math.random()*EXAMPLES.length|0]);
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&!h.startsWith('board=')&&h.replace(/-/g,' ')!==query.toLowerCase())search(h.replace(/-/g,' '))});
 
