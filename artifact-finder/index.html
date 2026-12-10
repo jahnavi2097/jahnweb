@@ -799,8 +799,27 @@ async function live(q,assoc,k){
   const early=Promise.race([all,new Promise(r=>setTimeout(r,3500))]).then(()=>fin(got.slice()));
   return {early,all,count:()=>got.length,total:jobs.length};
 }
-async function settleImages(items,ms=3000){
-  await Promise.all(items.filter(it=>it.s&&!it.r).map(it=>new Promise(res=>{const im=new Image();const t=setTimeout(()=>{it.r=it.k==='screen'?.5:1;res()},ms);im.onload=()=>{clearTimeout(t);it.r=im.naturalWidth/im.naturalHeight||1;res()};im.onerror=()=>{clearTimeout(t);it.bad=true;res()};im.referrerPolicy='no-referrer';im.src=it.s})));
+/* ---------- duplicate detection ---------- */
+const CORSIMG=/^https:\/\/(images\.are\.na|d2w9rnfcy7mm78\.cloudfront\.net|images\.weserv\.nl|cdn\.bsky\.app|files\.mastodon\.social|is\d-ssl\.mzstatic\.com|api\.openverse\.org|cdn\.jsdelivr\.net|live\.staticflickr\.com|archive\.org|iiif\.micr\.io|www\.artic\.edu|framemark\.vam\.ac\.uk)/;
+function dhash(im){try{const c=document.createElement('canvas');c.width=9;c.height=8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,9,8);const d=x.getImageData(0,0,9,8).data;let h='';
+  for(let y=0;y<8;y++)for(let i=0;i<8;i++){const a=(y*9+i)*4,b=a+4;h+=(d[a]+d[a+1]+d[a+2])>(d[b]+d[b+1]+d[b+2])?'1':'0'}return /^0+$|^1+$/.test(h)?'':h}catch(e){return ''}}
+const ham=(a,b)=>{let n=0;for(let i=0;i<64;i++)if(a[i]!==b[i])n++;return n};
+const phCache=new Map();
+function fingerprint(items,ms=3500){return Promise.all(items.filter(it=>it.s&&!it.ph&&CORSIMG.test(it.s)).map(it=>new Promise(res=>{if(phCache.has(it.s)){it.ph=phCache.get(it.s);return res()}
+  const im=new Image();im.crossOrigin='anonymous';const t=setTimeout(res,ms);im.onload=()=>{clearTimeout(t);it.ph=dhash(im);phCache.set(it.s,it.ph);res()};im.onerror=()=>{clearTimeout(t);res()};im.src=it.s})))}
+const normUrl=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\.|^m\./,'')+x.pathname.replace(/\/(index\.html?)?$/,'')).toLowerCase()}catch(e){return ''}};
+const normTitle=t=>String(t||'').toLowerCase().replace(/\b(pin on|on instagram|on vimeo|on youtube|on behance|on dribbble|on pinterest)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+function dedupe(ids){const seenU=new Set(),seenT=new Set(),phs=[],out=[];
+  for(const id of ids){const it=BY.get(id);if(!it)continue;
+    const u=it.u&&!/are\.na\/block|news\.google\.com|archive\.org\/details|reddit\.com|bsky\.app|mastodon|flickr\.com\/photos\/[^/]+\/?$/.test(it.u)?normUrl(it.u):'';
+    const tt=normTitle(it.t),tKey=tt.length>=14&&!/^(untitled|image|photo|poster|logo|design|branding|campaign|advertising)\b.{0,12}$/.test(tt)?tt.slice(0,48):'';
+    const s0=it.s?normUrl(it.s.replace(/[?#].*$/,'')):'';
+    if((u&&seenU.has('u'+u))||(tKey&&seenT.has(tKey))||(s0&&seenU.has('s'+s0)))continue;
+    if(it.ph&&phs.some(p=>ham(p,it.ph)<=5))continue;
+    if(u)seenU.add('u'+u);if(tKey)seenT.add(tKey);if(s0)seenU.add('s'+s0);if(it.ph)phs.push(it.ph);out.push(id)}
+  return out}
+async function settleImages(items,ms=3000){const fp=fingerprint(items,ms).catch(()=>{});
+  await Promise.all(items.filter(it=>it.s&&!it.r).map(it=>new Promise(res=>{const im=new Image();const t=setTimeout(()=>{it.r=it.k==='screen'?.5:1;res()},ms);im.onload=()=>{clearTimeout(t);it.r=im.naturalWidth/im.naturalHeight||1;res()};im.onerror=()=>{clearTimeout(t);it.bad=true;res()};im.referrerPolicy='no-referrer';im.src=it.s})));;await fp
 }
 
 /* ---------- ranking ---------- */
@@ -867,6 +886,8 @@ function rank(q,assoc,res){const PR=phraseRx(q);const catSt=BRAND?assoc.map(a=>s
     if(isQ){if(isQ&&PR&&!it.board&&it.src!=='Simple Icons'&&!PR.test([it.t,it.c,it.src==='App Store'?'':it.x||'',it.a||''].join(' ')))return;const ps=!PR&&PLAN?planScore(it):null;if(ps!==null&&ps<0)return;const c0=ps!==null?ps:it.board?Math.max(.8,cov(it)):(PR?1:cov(it));if(multi&&ps===null&&c0<.79&&!(it.src==='Simple Icons'))return;const c=(it.src==='Are.na'&&!multi)||it.src==='Simple Icons'?Math.max(.55,c0):c0;if(c<=0&&it.src!=='Openverse')return;const v=(.42*c+.22*prom(it)+.16*(PRIOR[it.src]||.85)+.2*pos+(isText(it)?0:.1)-(JUNK.test(it.t)?.18:0)+(BRAND&&!isText(it)&&(it.layer==='campaigns'||it.k==='film')?.16:0))*Math.min(1.1,weight+.1);direct.set(it.id,Math.max(direct.get(it.id)||0,v))}
     else{if(isText(it)||JUNK.test(it.t))return;if(BRAND){if(qterms(q).every(t=>it.st.has(t)))return;const tx=[it.t,it.c,it.x||''].join(' ');const cs=catSt.find((cst,i)=>assoc[i].t===tag)||new Set();if(![...cs].some(x=>it.st.has(x))&&!CAMPW.test(tx))return}it.via=tag;ind.set(it.id,Math.max(ind.get(it.id)||0,weight*(.5+.5*pos)))}})});
   for(const id of ind.keys())if(direct.has(id))ind.delete(id);
+  {const keepD=new Set(dedupe([...direct].sort((a,b)=>b[1]-a[1]).map(x=>x[0])));for(const id of [...direct.keys()])if(!keepD.has(id))direct.delete(id);
+   const all=dedupe([...keepD,...[...ind].sort((a,b)=>b[1]-a[1]).map(x=>x[0])]);const keepI=new Set(all);for(const id of [...ind.keys()])if(!keepI.has(id))ind.delete(id)}
   const pick=(arr,limit)=>{const chosen=[],bySrc={},cand=arr.map(([id,v])=>({id,v,it:BY.get(id)}));
     while(chosen.length<limit&&cand.length){let best=0,bv=-1;for(let i=0;i<Math.min(cand.length,160);i++){const c=cand[i];let v=c.v,dup=0;let twin=false;for(const ch of chosen){const j=jac(c.it.ts,ch.it.ts);if(j>=.7)dup++;if(j>=.9&&(ch.it.src===c.it.src||ch.it.s===c.it.s))twin=true;if(dup>=2)break}v-=.08*dup+(twin?.8:0);const ns=bySrc[c.it.src]||0,capS=Math.max(14,Math.round(limit*.3));if(chosen.length<40&&ns>=12)v-=.04*(ns-11);if(ns>=capS)v-=.6+.01*(ns-capS);if(v>bv){bv=v;best=i}}
       const c=cand.splice(best,1)[0];chosen.push(c);bySrc[c.it.src]=(bySrc[c.it.src]||0)+1}return chosen.map(c=>c.id)};
