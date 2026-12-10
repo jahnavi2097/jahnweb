@@ -164,6 +164,23 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #toast.on{opacity:1}
 
 /* artifact-finder additions */
+.grp{position:absolute;left:0;top:0;background:rgba(241,242,243,.7);border:1px solid #c8ccd1;border-radius:10px}
+.grp .gh{display:flex;align-items:center;gap:8px;padding:10px 12px 0 8px;cursor:grab}
+.grp .grip,.note .grip{color:#a2a9b1;font-size:16px;line-height:1;padding:4px;border-radius:4px}
+.grp .grip:hover,.note .grip:hover{background:#e3e5e8;color:var(--ink)}
+.grp .gt{font:400 28px/1.1 var(--serif);outline:0;min-width:40px;padding:2px 4px;border-radius:4px;cursor:text}
+.grp .gt:focus,.note .nt:focus{background:#fff;box-shadow:0 0 0 2px var(--link)}
+.grp .gx,.note .nx{margin-left:auto;width:26px;height:26px;border-radius:50%;color:var(--mute);font-size:16px;opacity:0;transition:opacity .15s}
+.grp:hover .gx,.note:hover .nx{opacity:1}
+.grp .gx:hover,.note .nx:hover{background:#fff;color:var(--ink)}
+.grp .rs{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#a2a9b1 50%,#a2a9b1 58%,transparent 58%,transparent 70%,#a2a9b1 70%,#a2a9b1 78%,transparent 78%);border-bottom-right-radius:10px}
+.note{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:4px;max-width:340px;z-index:5}
+.note .nt{width:max-content;max-width:320px;font:400 22px/1.2 var(--serif);outline:0;padding:4px 8px;border-radius:4px;min-width:60px;white-space:pre-wrap;cursor:text}
+.note .grip{cursor:grab;margin-top:4px}
+.note .nx{margin-left:0;margin-top:2px}
+.boardonly .fr:not(.pinned),.boardonly #rings,.boardonly #cats,.boardonly #pairs,.boardonly #search,.boardonly #layers{display:none}
+#boardList li.gl{display:block;font:400 20px/1.2 var(--serif);padding:16px 0 4px;border:0}
+.acts2 .pri.wide{grid-column:1/-1}
 .go{position:absolute;right:-6px;top:-6px;width:22px;height:22px;z-index:3;opacity:0;transition:opacity .15s;display:grid;place-items:center;background:#fff;border:1px solid #202122;box-shadow:1px 1px 0 #202122;font-size:12px;line-height:1;text-decoration:none;color:var(--ink)}
 .go:hover{background:var(--ink);color:#fff}
 .fr:hover .go,.fr:focus-within .go{opacity:1}
@@ -209,6 +226,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .acts2 .pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 .acts2 .lo{grid-column:1/-1;height:auto;border:0;font-size:12px;color:var(--mute);background:none}
 .acts2 .lo:hover{color:var(--red)}
+.acts2 .lo[data-arm]{color:var(--red)}
 .ch{margin:16px 0 0;padding:0 0 14px;border-bottom:1px solid #f1f2f3}
 .ch figcaption b{display:block;font:400 20px/1.15 var(--serif);font-weight:400}
 .ch figcaption span{display:block;font-size:12px;color:var(--mute);margin:2px 0 8px}
@@ -250,8 +268,13 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 <nav id="dock" aria-label="Wall controls">
   <button id="restart" type="button" title="Clear the search, filters and wall. Your board is kept.">Start over</button>
   <button id="surprise" type="button" title="Search an example">Try an example</button>
+  <button id="shuffle" type="button" title="Scatter the wall at random to spot new connections. Saved references stay put.">Shuffle</button>
   <button id="groups" type="button" title="Gather references into their layers">Group by layer</button>
   <button id="tidy" type="button" title="Line everything up in rows, most relevant first">Line up</button>
+  <span class="sep"></span>
+  <button id="addGroup" type="button" title="Add a named box to group saved references">Add group</button>
+  <button id="addNote" type="button" title="Add a text note to the canvas">Add note</button>
+  <button id="boardOnly" type="button" title="Hide everything you have not saved">Board only</button>
   <span class="sep"></span>
   <button class="ic" id="zo" type="button" aria-label="Zoom out">−</button>
   <button class="ic" id="zi" type="button" aria-label="Zoom in">+</button>
@@ -262,13 +285,15 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <header><h2>Board</h2><button type="button" data-close aria-label="Close the board">×</button></header>
   <div class="body"><ul id="boardList"></ul></div>
   <div class="acts2">
-    <button class="pri" id="bShare" type="button">Copy board link</button>
-    <button class="pri" id="bZip" type="button">Download all</button>
+    <button class="pri wide" id="bFigma" type="button">Copy for Figma</button>
+    <button id="bPng" type="button">Download PNG</button>
+    <button id="bSvg" type="button">Download SVG</button>
+    <button id="bZip" type="button">Download images</button>
+    <button id="bShare" type="button">Copy board link</button>
     <button id="bCopy" type="button">Copy source list</button>
-    <button id="bMiro" type="button">Copy to Figma or Miro</button>
-    <button id="bClaude" type="button" class="wide">Copy prompt for Claude</button>
+    <button id="bClaude" type="button">Copy prompt for Claude</button>
     <button class="lo" id="bClear" type="button">Clear the board</button>
-    <p class="hint">Download all saves every image with a sources file. The Claude prompt asks why each reference works and what the board adds up to.</p>
+    <p class="hint">Copy for Figma pastes the board as you arranged it: groups, notes, images, captions and sources. PNG and SVG work in FigJam, Miro and slides. Download images includes a sources file.</p>
   </div>
 </aside>
 <aside class="drawer" id="signals" aria-label="Signals">
@@ -302,6 +327,14 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     </ul>
     <h3>Layers</h3>
     <p>Each reference is sorted into Identity, Campaigns, Product and UI, Culture, Data viz, or AI and tech, from its title and source. Use the chips at the top to filter, or Group by layer to see them clustered.</p>
+    <h3>Arranging your board</h3>
+    <ul>
+      <li>Drag any reference to where you want it. It stays there and is saved to your board.</li>
+      <li>Add group makes a named box. Drag references into it; drag the box by its title to move everything inside. Drag the corner to resize it.</li>
+      <li>Add note puts free text anywhere. Board only hides everything you haven’t saved.</li>
+      <li>Shuffle scatters the rest of the wall at random, to help you spot connections.</li>
+      <li>From the board, Copy for Figma pastes the whole arrangement into Figma. PNG and SVG work in FigJam, Miro and slides.</li>
+    </ul>
     <h3>Time</h3>
     <p>The row under the search field limits results to a period: any time, this year, or the past 2, 5 or 10 years. Logos, app screens and Wikipedia articles are treated as current. Anything else without a date is hidden while a period is set, and the status line says how many.</p>
     <h3>Related ideas</h3>
@@ -398,7 +431,7 @@ $('#when').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* ---------- layer chips ---------- */
 function paintLayers(){$('#layers').innerHTML=[['all','All layers'],...LAYERS].map(([k,n])=>{const c=k==='all'?[...W.values()].length:[...W.values()].filter(f=>f.it.layer===k).length;return `<button type="button" data-l="${k}" aria-pressed="${layerOn===k}">${esc(n)}${query?` <span>${c}</span>`:''}</button>`}).join('')}
 $('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;layerOn=b.dataset.l;store.set('layer',layerOn);applyLayer()});
-function applyLayer(){W.forEach(f=>{f.el.hidden=layerOn!=='all'&&f.it.layer!==layerOn&&!f.pinned});const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);mode==='groups'?layoutGroups(vis):mode==='tidy'?layoutTidy(vis):layoutOrbit(vis);paintLayers()}
+function applyLayer(){W.forEach(f=>{f.el.hidden=layerOn!=='all'&&f.it.layer!==layerOn&&!f.pinned});const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);mode==='groups'?layoutGroups(vis):mode==='tidy'?layoutTidy(vis):mode==='shuffle'?layoutShuffle(vis):layoutOrbit(vis);paintLayers()}
 
 /* ---------- associations (Datamuse) ---------- */
 const assocCache=new Map();
@@ -425,7 +458,7 @@ async function arena(q,n,lay){
     const img=b.image||{},s=safeUrl(img.display?.url||img.thumb?.url||img.square?.url),L=safeUrl(img.large?.url||img.display?.url||s);if(!s)return null;
     const src=b.source||{},prov=nice(src.provider?.name||src.url||'');const t=(b.title||b.generated_title||src.title||'Untitled').slice(0,140);
     const text=[t,b.description,src.title,prov].join(' ');if(!clean(text)||GRAPHIC.test(text))return null;
-    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:lay&&classify(text)==='culture'?lay:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:safeUrl(src.url)||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
+    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:lay&&classify(text)==='culture'?lay:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:(nice(src.url||'')&&safeUrl(src.url))||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
 }
 async function appstore(q,n){
   const r=await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software,iPadSoftware&limit=${n}&country=us`);
@@ -676,18 +709,16 @@ function chartBars(title,sub,pts,src){const mx=Math.max(...pts.map(x=>x.v))||1;r
 const slim=it=>{const o={};['id','k','layer','src','orig','t','c','a','l','u','u2','s','L','s0','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it),q:query};else delete pins[f.it.id];store.set('pins',pins);paintBoard()}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{if(W.has(id))return;const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it)return;const f=makeFrame(it,20,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''})}
-function paintBoard(){const ps=Object.values(pins);$('#pinN').textContent=ps.length;
-  $('#boardList').innerHTML=ps.length?ps.map(p=>{const it=p.it;return `<li><div class="bthumb">${it.hex?`<span style="background:#${esc(it.hex)}"></span>`:it.s?`<img src="${esc(it.s)}" alt="" referrerpolicy="no-referrer">`:'<span class="txt">Aa</span>'}</div><div><b>${esc(it.t)}</b><small>${esc(LNAME[it.layer]||'')} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</small>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Source</a>`:''}</div><button type="button" data-rm="${esc(it.id)}" aria-label="Remove from board">×</button></li>`}).join(''):'<li class="empty">Nothing saved yet. Hover any reference and click the square in its corner, or press S in the large view.</li>'}
+function paintBoard(){const gOf=p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?g.title:''};const ps=Object.values(pins).sort((a,b)=>gOf(a).localeCompare(gOf(b)));$('#pinN').textContent=ps.length;let lastG=null;
+  $('#boardList').innerHTML=ps.length?ps.map(p=>{const it=p.it,gn=gOf(p),head=gn!==lastG&&(gn||lastG!==null)?`<li class="gl">${esc(gn||'Not in a group')}</li>`:'';lastG=gn;return `${head}<li><div class="bthumb">${it.hex?`<span style="background:#${esc(it.hex)}"></span>`:it.s?`<img src="${esc(it.s)}" alt="" referrerpolicy="no-referrer">`:'<span class="txt">Aa</span>'}</div><div><b>${esc(it.t)}</b><small>${esc(LNAME[it.layer]||'')} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</small>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Source</a>`:''}</div><button type="button" data-rm="${esc(it.id)}" aria-label="Remove from board">×</button></li>`}).join(''):'<li class="empty">Nothing saved yet. Hover any reference and click the square in its corner, or press S in the large view.</li>'}
 $('#boardList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;const f=W.get(id);if(f)setPin(f,false);else{delete pins[id];store.set('pins',pins);paintBoard()}});
-const boardItems=()=>Object.values(pins).map(p=>p.it);
+const boardItems=()=>Object.values(pins).map(p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?{...p.it,group:g.title}:p.it});
 const srcLine=it=>[it.t,it.a,it.l,it.orig?`via ${it.orig}`:'',it.src,it.u].filter(Boolean).join(' | ');
 async function b64url(str){const cs=new CompressionStream('deflate-raw');const w=cs.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();const buf=await new Response(cs.readable).arrayBuffer();let bin='';new Uint8Array(buf).forEach(c=>bin+=String.fromCharCode(c));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function unb64url(s){const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const u=Uint8Array.from(bin,c=>c.charCodeAt(0));const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
 const need=()=>{if(!Object.keys(pins).length){toast('Pin a few references first.');return false}return true};
-$('#bShare').onclick=async()=>{if(!need())return;const s=await b64url(JSON.stringify(Object.values(pins).map(p=>({x:Math.round(p.x),y:Math.round(p.y),it:p.it}))));const url=location.origin+location.pathname+'#board='+s;try{await navigator.clipboard.writeText(url);toast('Board link copied. Anyone with it sees these references.')}catch(e){prompt('Copy this link',url)}};
-$('#bClaude').onclick=async()=>{if(!need())return;const its=boardItems();const txt=`I'm researching${query?` “${query}”`:''} for brand, product and content strategy. Below are ${its.length} references I pinned, each with its source.\n\nFor each reference: in 2 sentences, say why it works strategically, and give 3 tags (tone, format, channel).\nThen synthesise the board: 3 patterns across the references, 2 tensions or gaps, and 3 opportunities for a brand to act on. Cite references by number. Don't add facts the sources don't support.\n\n`+its.map((it,i)=>`${i+1}. ${it.t}\n   Layer: ${LNAME[it.layer]||''}\n   Credit: ${[it.a,it.l].filter(Boolean).join('; ')||'see source'}\n   Source: ${it.u||''}${it.u2&&it.u2!==it.u?`\n   Found via: ${it.u2}`:''}${it.c&&it.c!==it.t?`\n   Note: ${it.c}`:''}`).join('\n');try{await navigator.clipboard.writeText(txt);toast('Prompt copied. Paste it into Claude.')}catch(e){prompt('Copy this prompt',txt)}};
-$('#bMiro').onclick=async()=>{if(!need())return;const its=boardItems();const html=`<div>${its.map((it,i)=>`<p>${it.s&&!it.hex?`<img src="${esc(it.L||it.s)}" width="320"><br>`:''}<b>${i+1}. ${esc(it.t)}</b><br>${esc([it.a,it.l,it.src].filter(Boolean).join(' · '))}<br><a href="${esc(it.u||'')}">${esc(it.u||'')}</a></p>`).join('')}</div>`;const plain=its.map((it,i)=>`${i+1}. ${srcLine(it)}`).join('\n');
-  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);toast('Copied. Paste into Miro or Figma; images that their sites allow will come along.',4000)}catch(e){try{await navigator.clipboard.writeText(plain);toast('Copied the list with sources.')}catch(e2){prompt('Copy',plain)}}};
+$('#bShare').onclick=async()=>{if(!needBoard())return;const s=await b64url(JSON.stringify({v:2,pins:Object.values(pins).map(p=>({x:Math.round(p.x),y:Math.round(p.y),it:p.it})),groups,notes}));const url=location.origin+location.pathname+'#board='+s;try{await navigator.clipboard.writeText(url);toast('Board link copied. Anyone with it sees these references.')}catch(e){prompt('Copy this link',url)}};
+$('#bClaude').onclick=async()=>{if(!need())return;const its=boardItems();const txt=`I'm researching${query?` “${query}”`:''} for brand, product and content strategy. Below are ${its.length} references I pinned, each with its source.\n\nFor each reference: in 2 sentences, say why it works strategically, and give 3 tags (tone, format, channel).\nMy groups and notes:\n${groups.map(g=>'- Group: '+g.title).join('\n')||'- none'}\n${notes.map(n=>'- Note: '+n.text.replace(/\n/g,' ')).join('\n')}\n\nThen synthesise the board, group by group where there are groups: 3 patterns across the references, 2 tensions or gaps, and 3 opportunities for a brand to act on. Cite references by number. Don't add facts the sources don't support.\n\n`+its.map((it,i)=>`${i+1}. ${it.t}\n   Layer: ${LNAME[it.layer]||''}${it.group?`\n   Group: ${it.group}`:''}\n   Credit: ${[it.a,it.l].filter(Boolean).join('; ')||'see source'}\n   Source: ${it.u||''}${it.u2&&it.u2!==it.u?`\n   Found via: ${it.u2}`:''}${it.c&&it.c!==it.t?`\n   Note: ${it.c}`:''}`).join('\n');try{await navigator.clipboard.writeText(txt);toast('Prompt copied. Paste it into Claude.')}catch(e){prompt('Copy this prompt',txt)}};
 const loadLib=(u,g)=>window[g]?Promise.resolve(window[g]):new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=()=>res(window[g]);s.onerror=rej;document.head.appendChild(s)});
 const imgData=async u=>{try{const r=await fetch(u,{mode:'cors'});if(!r.ok)return null;const b=await r.blob();if(!/^image\//.test(b.type)||b.size>6e6)return null;return b}catch(e){return null}};
 const blobToData=b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});
@@ -697,7 +728,8 @@ $('#bZip').onclick=async()=>{if(!need())return;toast('Collecting images…',6000
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');z.file('sources.csv',csv);z.file('sources.md',`# artifact-finder board${query?`: ${query}`:''}\n\n`+its.map((it,i)=>`${i+1}. **${it.t}**  \n   ${[it.a,it.l].filter(Boolean).join(' · ')}  \n   Source: ${it.u||''}`).join('\n'));
   dlBlob(await z.generateAsync({type:'blob'}),'artifact-finder-board.zip');toast(`Downloaded ${got} of ${its.length} images plus a source list. Sites that block downloads are listed with links.`,5000)}catch(e){toast('The download could not be built. Try again.')}};
 $('#bCopy').onclick=async()=>{if(!need())return;const txt=boardItems().map((it,i)=>`${i+1}. ${srcLine(it)}`).join('\n');try{await navigator.clipboard.writeText(txt);toast('Source list copied.')}catch(e){prompt('Copy',txt)}};
-$('#bClear').onclick=()=>{if(!Object.keys(pins).length)return;[...W.values()].forEach(f=>{if(f.pinned){f.pinned=false;f.el.classList.remove('pinned')}});pins={};store.set('pins',pins);paintBoard();toast('Board cleared.')};
+$('#bClear').onclick=()=>{const b=$('#bClear');if(!needBoard())return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Click again to clear every reference, group and note';setTimeout(()=>{delete b.dataset.arm;b.textContent='Clear the board'},3500);return}delete b.dataset.arm;b.textContent='Clear the board';
+  [...W.values()].forEach(f=>{if(f.pinned){f.pinned=false;f.el.classList.remove('pinned')}});pins={};store.set('pins',pins);groups=[];notes=[];GEL.forEach(e=>e.remove());NEL.forEach(e=>e.remove());GEL.clear();NEL.clear();saveCanvas();toast('Board cleared.')};
 
 /* ---------- camera ---------- */
 function home(anim,keepScale){if(!keepScale)cam.s=innerWidth<640?.5:.74;cam.x=innerWidth/2;cam.y=innerHeight/2-20;world.style.transition=anim?'transform .8s cubic-bezier(.2,.8,.2,1)':'';applyCam();setTimeout(()=>world.style.transition='',820)}
@@ -733,15 +765,103 @@ function drawRings(list){
 }
 
 
+/* ---------- canvas: groups, notes, shuffle, board only ---------- */
+let groups=store.get('groups',[]),notes=store.get('notes',[]);
+const GEL=new Map(),NEL=new Map();
+const saveCanvas=()=>{store.set('groups',groups);store.set('notes',notes);paintBoard()};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const viewCenter=()=>({x:(innerWidth/2-cam.x)/cam.s,y:(innerHeight/2-cam.y)/cam.s});
+function editable(el,get,set,max){el.textContent=get();el.addEventListener('input',()=>{set(el.textContent.slice(0,max));store.set('groups',groups);store.set('notes',notes)});el.addEventListener('blur',()=>paintBoard());el.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')el.blur()})}
+function drawGroup(g){let el=GEL.get(g.id);
+  if(!el){el=document.createElement('div');el.className='grp';el.dataset.gid=g.id;
+    el.innerHTML=`<div class="gh"><span class="grip" title="Drag to move the group and everything in it">⠿</span><span class="gt" contenteditable="true" spellcheck="false" aria-label="Group name"></span><button class="gx" type="button" aria-label="Delete this group">×</button></div><div class="rs" title="Drag to resize"></div>`;
+    world.insertBefore(el,$('#search'));GEL.set(g.id,el);const t=el.querySelector('.gt');editable(t,()=>g.title,v=>g.title=v,80);t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.blur()}})}
+  el.style.transform=`translate(${g.x}px,${g.y}px)`;el.style.width=g.w+'px';el.style.height=g.h+'px'}
+function drawNote(n){let el=NEL.get(n.id);
+  if(!el){el=document.createElement('div');el.className='note';el.dataset.nid=n.id;
+    el.innerHTML=`<span class="grip" title="Drag to move">⠿</span><div class="nt" contenteditable="true" spellcheck="true" aria-label="Note"></div><button class="nx" type="button" aria-label="Delete this note">×</button>`;
+    world.appendChild(el);NEL.set(n.id,el);editable(el.querySelector('.nt'),()=>n.text,v=>n.text=v,600)}
+  el.style.transform=`translate(${n.x}px,${n.y}px)`}
+function drawCanvas(){groups.forEach(drawGroup);notes.forEach(drawNote)}
+const inside=(g,x,y)=>x>=g.x&&x<=g.x+g.w&&y>=g.y&&y<=g.y+g.h;
+const groupAt=(x,y)=>{for(let i=groups.length-1;i>=0;i--)if(inside(groups[i],x,y))return groups[i];return null};
+const SEARCHBOX={x:-330,y:-80,w:660,h:330};
+const hits=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+function freeSpot(w,h){const c=viewCenter(),taken=[...(boardOnly?[]:[SEARCHBOX]),...groups,...notes.map(n=>({x:n.x,y:n.y,w:240,h:60}))];
+  for(let r=0;r<40;r++)for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const b={x:Math.round(c.x-w/2+dx*r*(w+40)/3),y:Math.round(c.y-h/2+dy*r*(h+40)/3),w,h};if(!taken.some(t=>hits(t,b)))return b}
+  return {x:Math.round(c.x-w/2),y:Math.round(c.y+260),w,h}}
+function addGroup(){const sp=freeSpot(560,400),g={id:uid(),x:sp.x,y:sp.y,w:560,h:400,title:'Untitled group'};groups.push(g);saveCanvas();drawGroup(g);const t=GEL.get(g.id).querySelector('.gt');t.focus();document.getSelection().selectAllChildren(t);toast('Name the group, then drag references into it.')}
+function addNote(){const sp=freeSpot(240,60),n={id:uid(),x:sp.x,y:sp.y,text:'Note'};notes.push(n);saveCanvas();drawNote(n);const t=NEL.get(n.id).querySelector('.nt');t.focus();document.getSelection().selectAllChildren(t)}
+world.addEventListener('click',e=>{const gx=e.target.closest('.gx');if(gx){const id=gx.closest('.grp').dataset.gid;groups=groups.filter(g=>g.id!==id);GEL.get(id).remove();GEL.delete(id);saveCanvas();toast('Group deleted. The references in it stay on your board.');return}
+  const nx=e.target.closest('.nx');if(nx){const id=nx.closest('.note').dataset.nid;notes=notes.filter(n=>n.id!==id);NEL.get(id).remove();NEL.delete(id);saveCanvas()}});
+function layoutShuffle(fs){$('#rings').innerHTML='';$('#cats').innerHTML='';const list=fs.filter(f=>!f.pinned),R=260+120*Math.sqrt(list.length);
+  const pts=list.map(f=>{const a=Math.random()*Math.PI*2,r=300+Math.random()*R;return {f,x:Math.cos(a)*r*1.4,y:Math.sin(a)*r*.9,w:f.w,h:f.h}});relax(pts,40);pts.forEach(o=>place(o.f,o.x,o.y))}
+let boardOnly=false;
+function setBoardOnly(on){boardOnly=on;document.body.classList.toggle('boardonly',on);$('#boardOnly').classList.toggle('on',on);$('#boardOnly').textContent=on?'Show everything':'Board only';
+  if(on){const fs=[...W.values()].filter(f=>f.pinned),boxes=[...fs.map(f=>({x:f.x,y:f.y,w:f.w,h:f.h})),...groups.map(g=>({x:g.x+g.w/2,y:g.y+g.h/2,w:g.w,h:g.h})),...notes.map(n=>({x:n.x+110,y:n.y+20,w:220,h:40}))];if(boxes.length)fit(boxes);else toast('Your board is empty. Save references, or add a group or a note.')}}
+/* ---------- export: SVG for Figma, PNG, SVG ---------- */
+const xe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function wrap(text,chars,maxLines){const words=String(text||'').split(/\s+/),lines=[];let cur='';for(const w of words){if((cur+' '+w).trim().length>chars){if(cur)lines.push(cur);cur=w}else cur=(cur+' '+w).trim();if(lines.length>=maxLines)break}if(cur&&lines.length<maxLines)lines.push(cur);if(lines.length===maxLines&&words.join(' ').length>lines.join(' ').length)lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…';return lines}
+async function asDataURL(it){
+  try{let url;if(it.hex)url=it.s;else url=viaW(it.s0||(/weserv/.test(it.s||'')?decodeURIComponent((it.s.match(/url=([^&]+)/)||[])[1]||''):it.L||it.s),700);
+    if(!url)return '';if(!/^https:/.test(url))url='https://'+url;
+    const r=await fetch(url,{mode:'cors'});if(!r.ok)return '';const b=await r.blob();if(b.size>4e6)return '';return await blobToData(b)}catch(e){return ''}
+}
+async function boardSVG(){
+  const fs=[...W.values()].filter(f=>f.pinned);if(!fs.length&&!groups.length&&!notes.length)return null;
+  const noteBox=n=>{const el=NEL.get(n.id);return {x:n.x,y:n.y,w:el?el.offsetWidth:240,h:el?el.offsetHeight:44}};
+  const boxes=[...fs.map(f=>({x:f.x-f.w/2,y:f.y-f.h/2,w:f.w,h:f.h})),...groups,...notes.map(noteBox)];
+  const x0=Math.min(...boxes.map(b=>b.x))-60,y0=Math.min(...boxes.map(b=>b.y))-60,x1=Math.max(...boxes.map(b=>b.x+b.w))+60,y1=Math.max(...boxes.map(b=>b.y+b.h))+60;
+  const W2=Math.round(x1-x0),H2=Math.round(y1-y0),X=v=>Math.round(v-x0),Y=v=>Math.round(v-y0);
+  const imgs=await Promise.all(fs.map(f=>isText(f.it)?'':asDataURL(f.it)));
+  const out=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W2}" height="${H2}" viewBox="0 0 ${W2} ${H2}">`,`<rect width="${W2}" height="${H2}" fill="#ffffff"/>`];
+  const SANS='Helvetica, Arial, sans-serif',SERIF='Instrument Serif, Georgia, serif';
+  groups.forEach(g=>{out.push(`<g id="${xe('Group: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#f6f7f8" stroke="#c8ccd1"/><text x="${X(g.x)+20}" y="${Y(g.y)+40}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(g.title)}</text></g>`)});
+  fs.forEach((f,i)=>{const it=f.it,x=X(f.x-f.w/2),y=Y(f.y-f.h/2),w=Math.round(f.w);const fit=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;const short=it.u?(host(it.u)+new URL(it.u).pathname).replace(/\/$/,'').slice(0,48):'',src=[it.orig&&it.orig!==it.src?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · ')+(short?'  ·  '+short:'');
+    const g=[`<g id="${xe((it.t||'Reference').slice(0,60))}">`];
+    if(isText(it)){const lines=wrap(it.k==='quote'?'“'+it.c+'”':it.t,Math.floor((w-28)/9.5),it.k==='quote'?8:4),body=it.k==='quote'?[]:wrap(it.c&&it.c!==it.t?it.c:'',Math.floor((w-28)/6.6),5);const h=Math.max(f.h,70+lines.length*24+body.length*18);
+      g.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f8f9fa" stroke="#c8ccd1"/><text x="${x+14}" y="${y+24}" font-family="${SANS}" font-size="12" fill="#54595d">${xe(fit((LNAME[it.layer]||'')+' · '+src,Math.floor((w-28)/6.2)))}</text>`);
+      lines.forEach((l,j)=>g.push(`<text x="${x+14}" y="${y+52+j*24}" font-family="${SERIF}" font-size="20" fill="#202122">${xe(l)}</text>`));
+      body.forEach((l,j)=>g.push(`<text x="${x+14}" y="${y+58+lines.length*24+j*18}" font-family="${SANS}" font-size="13" fill="#202122">${xe(l)}</text>`))}
+    else{const im=f.el.querySelector('.im'),iw=im?im.offsetWidth:w-8,ih=im?im.offsetHeight:Math.round((w-8)/(it.r||1)),ix=x+Math.round((w-iw)/2),iy=y+4;
+      const cap=wrap(it.c||it.t,Math.floor((w-10)/6.6),3),h=ih+16+cap.length*17+18;
+      g.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f8f9fa" stroke="#c8ccd1"/>`);
+      if(it.hex)g.push(`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#${xe(it.hex)}"/>`);
+      if(imgs[i])g.push(`<image x="${it.hex?ix+iw*.3:ix}" y="${it.hex?iy+ih*.2:iy}" width="${it.hex?iw*.4:iw}" height="${it.hex?ih*.6:ih}" preserveAspectRatio="xMidYMid ${it.hex?'meet':'slice'}" href="${imgs[i]}" xlink:href="${imgs[i]}"/>`);
+      else g.push(`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#eaecf0"/><text x="${ix+10}" y="${iy+22}" font-family="${SANS}" font-size="12" fill="#54595d">Image not exportable; see source</text>`);
+      cap.forEach((l,j)=>g.push(`<text x="${x+5}" y="${iy+ih+18+j*17}" font-family="${SANS}" font-size="13" fill="#202122">${xe(l)}</text>`));
+      g.push(`<text x="${x+5}" y="${iy+ih+18+cap.length*17+2}" font-family="${SANS}" font-size="11" fill="#54595d">${xe(fit(src,Math.floor((w-10)/5.8)))}</text>`)}
+    g.push('</g>');
+    out.push(it.u?`<a href="${xe(it.u)}" target="_blank">${g.join('')}</a>`:g.join(''))});
+  notes.forEach(n=>{const b=noteBox(n),lines=String(n.text||'').split('\n').flatMap(l=>wrap(l,Math.max(12,Math.floor(b.w/10)),20));
+    out.push(`<g id="Note">${lines.map((l,j)=>`<text x="${X(n.x)+18}" y="${Y(n.y)+28+j*26}" font-family="${SERIF}" font-size="22" fill="#202122">${xe(l)}</text>`).join('')}</g>`)});
+  out.push('</svg>');return {svg:out.join(''),w:W2,h:H2};
+}
+const exportName=()=>'artifact-finder board'+(query?' - '+query.replace(/[^a-z0-9 ]/gi,'').slice(0,40):'');
+const needBoard=()=>{if(!Object.keys(pins).length&&!groups.length&&!notes.length){toast('Save a few references first.');return false}return true};
+$('#bFigma').onclick=async()=>{if(!needBoard())return;toast('Preparing the board for Figma…',8000);
+  const p=boardSVG().then(r=>new Blob([r.svg],{type:'text/plain'}));
+  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':p})]);toast('Copied. Click an empty spot in Figma and paste. Layout, groups, notes, images and sources come along.',6000)}
+  catch(e){try{const b=await p;await navigator.clipboard.writeText(await b.text());toast('Copied. Click an empty spot in Figma and paste.',6000)}catch(e2){toast('Copying was blocked, so the board is downloading as an SVG. Drag it into Figma.',6000);dlBlob(new Blob([(await boardSVG()).svg],{type:'image/svg+xml'}),exportName()+'.svg')}}};
+$('#bSvg').onclick=async()=>{if(!needBoard())return;toast('Building the SVG…',6000);const r=await boardSVG();dlBlob(new Blob([r.svg],{type:'image/svg+xml'}),exportName()+'.svg');toast('SVG downloaded. It opens in Figma, FigJam, Miro and Illustrator.')};
+$('#bPng').onclick=async()=>{if(!needBoard())return;toast('Building the image…',8000);const r=await boardSVG();const sc=Math.min(2,8000/Math.max(r.w,r.h));
+  const url=URL.createObjectURL(new Blob([r.svg],{type:'image/svg+xml'})),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(r.w*sc);c.height=Math.round(r.h*sc);const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0);URL.revokeObjectURL(url);c.toBlob(b=>{dlBlob(b,exportName()+'.png');toast('PNG downloaded.')},'image/png')};
+  im.onerror=()=>toast('The image could not be built. Try the SVG.');im.src=url};
 /* ---------- pointer ---------- */
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 view.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#search form,#dots,#door,#when,input,.pin,.go,.play'))return;
+  if(e.target.closest('#search form,#dots,#door,#when,input,.pin,.go,.play,[contenteditable],.gx,.nx'))return;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){act={type:'pinch',d:dist2(),s:cam.s};return}
-  const fe=e.target.closest('.fr');
-  if(fe&&!e.target.closest('.w')){const f=W.get(fe.dataset.id);if(!f)return;act={type:'frame',f,sx:e.clientX,sy:e.clientY,ox:f.x,oy:f.y,moved:false}}
+  const ge=e.target.closest('.grp'),ne=e.target.closest('.note');
+  if(ge&&e.target.closest('.rs')){const g=groups.find(x=>x.id===ge.dataset.gid);act={type:'gresize',g,sx:e.clientX,sy:e.clientY,ow:g.w,oh:g.h}}
+  else if(ge&&e.target.closest('.gh')){const g=groups.find(x=>x.id===ge.dataset.gid);const mem=[...W.values()].filter(f=>f.pinned&&!f.el.hidden&&inside(g,f.x,f.y)&&groupAt(f.x,f.y)===g).map(f=>({f,ox:f.x,oy:f.y}));const nm=notes.filter(n=>inside(g,n.x,n.y)).map(n=>({n,ox:n.x,oy:n.y}));act={type:'gmove',g,sx:e.clientX,sy:e.clientY,ox:g.x,oy:g.y,mem,nm}}
+  else if(ne){const n=notes.find(x=>x.id===ne.dataset.nid);act={type:'nmove',n,sx:e.clientX,sy:e.clientY,ox:n.x,oy:n.y}}
+  const fe=!act&&e.target.closest('.fr');
+  if(act){}
+  else if(fe&&!e.target.closest('.w')){const f=W.get(fe.dataset.id);if(!f)return;act={type:'frame',f,sx:e.clientX,sy:e.clientY,ox:f.x,oy:f.y,moved:false}}
   else if(!e.target.closest('.w,button'))act={type:'pan',sx:e.clientX,sy:e.clientY,cx:cam.x,cy:cam.y};
   view.setPointerCapture(e.pointerId);
 });
@@ -749,12 +869,17 @@ view.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!act)return;
   if(act.type==='pinch'&&ptrs.size===2){const [a,b]=[...ptrs.values()];zoomAt(act.s*dist2()/act.d/cam.s,(a.x+b.x)/2,(a.y+b.y)/2);return}
   if(act.type==='pan'){cam.x=act.cx+e.clientX-act.sx;cam.y=act.cy+e.clientY-act.sy;applyCam();return}
+  if(act.type==='gresize'){act.g.w=Math.max(220,Math.round(act.ow+(e.clientX-act.sx)/cam.s));act.g.h=Math.max(140,Math.round(act.oh+(e.clientY-act.sy)/cam.s));drawGroup(act.g);return}
+  if(act.type==='gmove'){const dx=(e.clientX-act.sx)/cam.s,dy=(e.clientY-act.sy)/cam.s;act.g.x=Math.round(act.ox+dx);act.g.y=Math.round(act.oy+dy);drawGroup(act.g);act.mem.forEach(m=>place(m.f,m.ox+dx,m.oy+dy));act.nm.forEach(m=>{m.n.x=Math.round(m.ox+dx);m.n.y=Math.round(m.oy+dy);drawNote(m.n)});if(pairs.length)drawPairs();return}
+  if(act.type==='nmove'){act.n.x=Math.round(act.ox+(e.clientX-act.sx)/cam.s);act.n.y=Math.round(act.oy+(e.clientY-act.sy)/cam.s);drawNote(act.n);return}
   if(act.type==='frame'){const dx=e.clientX-act.sx,dy=e.clientY-act.sy;if(!act.moved&&Math.hypot(dx,dy)<5)return;
     if(!act.moved){act.moved=true;act.f.el.classList.add('drag');act.f.el.style.zIndex=++zTop}
     place(act.f,act.ox+dx/cam.s,act.oy+dy/cam.s);act.f.touched=performance.now();act.f.el.style.opacity='';if(pairs.length)drawPairs()}
 });
 const end=e=>{ptrs.delete(e.pointerId);if(!act)return;const a=act;act=null;
-  if(a.type==='frame'){a.f.el.classList.remove('drag');if(a.moved){a.f.el.style.zIndex=++zTop;if(a.f.pinned){pins[a.f.it.id].x=a.f.x;pins[a.f.it.id].y=a.f.y;store.set('pins',pins)}const g=nearest(a.f);if(g)makePair(a.f,g)}else{const f=a.f;setTimeout(()=>openHero(f),40)}}};
+  if(a.type==='gresize'||a.type==='nmove')return saveCanvas();
+  if(a.type==='gmove'){a.mem.forEach(m=>{pins[m.f.it.id].x=m.f.x;pins[m.f.it.id].y=m.f.y});store.set('pins',pins);return saveCanvas()}
+  if(a.type==='frame'){a.f.el.classList.remove('drag');if(a.moved){a.f.el.style.zIndex=++zTop;if(a.f.pinned){pins[a.f.it.id].x=a.f.x;pins[a.f.it.id].y=a.f.y;store.set('pins',pins);paintBoard()}else{setPin(a.f,true);toast('Saved to your board, where you put it.')}const gg=groupAt(a.f.x,a.f.y);if(gg){toast(`In “${gg.title}”.`)}else{const g=nearest(a.f);if(g)makePair(a.f,g)}}else{const f=a.f;setTimeout(()=>openHero(f),40)}}};
 view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
 view.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){e.stopPropagation();search(w.dataset.w);return}
   const pl=e.target.closest('.play');if(pl){const f=W.get(pl.closest('.fr').dataset.id);f&&toggleSound(f);return}
@@ -795,7 +920,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelect
 /* ---------- controls ---------- */
 $('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();search($('#q').value)});
 const EXAMPLES=['Liquid Death','loyalty program','onboarding','Glossier','data visualization','rebrand','Duolingo','packaging design','creator partnership','Gen Z beauty','AI assistant','out-of-home'];
-$('#restart').onclick=()=>{searchSeq++;query='';$('#q').value='';[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});pairs=[];drawPairs();
+$('#addGroup').onclick=addGroup;$('#addNote').onclick=addNote;$('#boardOnly').onclick=()=>setBoardOnly(!boardOnly);
+$('#shuffle').onclick=()=>{const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);if(!vis.length){toast('Search first, then shuffle.');return}if(boardOnly)setBoardOnly(false);mode='shuffle';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';layoutShuffle(vis)};
+$('#restart').onclick=()=>{setBoardOnly(false);searchSeq++;query='';$('#q').value='';[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});pairs=[];drawPairs();
   layerOn='all';store.set('layer','all');range=0;store.set('range',0);paintWhen();door=1;store.set('door',1);paintDoor();dialV=25;store.set('dial',25);paintDots();
   mode='orbit';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';$('#rings').innerHTML='';$('#cats').innerHTML='';
   history.replaceState(null,'',location.pathname);close();document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('open'));sigFor='';$('#sigBody').innerHTML='<p class="sm">Search for a brand or topic to see how much attention it gets, with the source under each chart.</p>';
@@ -807,8 +934,8 @@ addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slic
 function intro(){const ex=EXAMPLES.slice().sort(()=>Math.random()-.5).slice(0,3);$('#status').innerHTML='Type a brand, a strategy, a category or a website, or try '+ex.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(', ')}
 (async()=>{
   const h=location.hash.slice(1);
-  if(h.startsWith('board=')){try{const arr=JSON.parse(await unb64url(h.slice(6)));arr.forEach(p=>{if(p&&p.it&&p.it.id){const it=mk(Object.assign({},p.it));pins[it.id]={x:p.x||0,y:p.y||0,it:slim(it)}}});store.set('pins',pins);toast('Opened a shared board.');history.replaceState(null,'',location.pathname)}catch(e){toast('That board link could not be read.')}}
-  restorePins();paintBoard();paintLayers();
+  if(h.startsWith('board=')){try{const data=JSON.parse(await unb64url(h.slice(6)));const arr=Array.isArray(data)?data:data.pins||[];if(!Array.isArray(data)){groups=data.groups||[];notes=data.notes||[];store.set('groups',groups);store.set('notes',notes)}arr.forEach(p=>{if(p&&p.it&&p.it.id){const it=mk(Object.assign({},p.it));pins[it.id]={x:p.x||0,y:p.y||0,it:slim(it)}}});store.set('pins',pins);toast('Opened a shared board.');history.replaceState(null,'',location.pathname)}catch(e){toast('That board link could not be read.')}}
+  restorePins();drawCanvas();paintBoard();paintLayers();
   const shown=[...W.values()];if(shown.length){layoutOrbit([]);if(h.startsWith('board='))drawer('board')}
   intro();
   const hq=decodeURIComponent(h);if(hq&&!hq.startsWith('board=')&&/^[a-z0-9-]{2,80}$/.test(hq))search(hq.replace(/-/g,' '));
