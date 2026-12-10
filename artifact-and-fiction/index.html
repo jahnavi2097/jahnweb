@@ -371,9 +371,10 @@ async function aic(q,n){
   const base=r.config?.iiif_url||'https://www.artic.edu/iiif/2';
   return (r.data||[]).filter(o=>o.is_public_domain&&o.image_id&&okImage(o.title||'',/photograph/i.test(o.classification_title||''))).map(o=>{const tw=o.thumbnail?.width,th=o.thumbnail?.height;return mk({id:'a'+o.id,k:'object',src:'Art Institute of Chicago',t:o.title||'Untitled',c:[o.title,o.date_display].filter(Boolean).join(', '),a:o.artist_title||'',d:o.date_display||'',l:'Public domain',u:'https://www.artic.edu/artworks/'+o.id,s:`${base}/${o.image_id}/full/400,/0/default.jpg`,L:`${base}/${o.image_id}/full/843,/0/default.jpg`,r:tw&&th?tw/th:0})});
 }
+const viaW=(u,w)=>`https://images.weserv.nl/?url=${encodeURIComponent(u.replace(/^https:\/\//,''))}&w=${w}&output=jpg&q=80`;
 async function cma(q,n){
   const r=await fetchJSON(`https://openaccess-api.clevelandart.org/api/artworks/?q=${encodeURIComponent(q)}&has_image=1&cc0=1&limit=${n}`);
-  return (r.data||[]).filter(o=>o.images?.web?.url&&okImage((o.title||'')+' '+(o.type||''),o.type==='Photograph')).map(o=>{const w=o.images.web;return mk({id:'k'+o.id,k:'object',src:'Cleveland Museum of Art',t:o.title||'Untitled',c:[o.title,o.creation_date].filter(Boolean).join(', '),a:(o.creators&&o.creators[0]?.description||o.culture?.[0]||'').slice(0,70),d:o.creation_date||'',l:'CC0',u:safeUrl(o.url),s:safeUrl(w.url),L:safeUrl(o.images.print?.url||w.url),r:+w.width&&+w.height?w.width/w.height:0})});
+  return (r.data||[]).filter(o=>o.images?.web?.url&&okImage((o.title||'')+' '+(o.type||''),o.type==='Photograph')).map(o=>{const w=o.images.web;return mk({id:'k'+o.id,k:'object',src:'Cleveland Museum of Art',t:o.title||'Untitled',c:[o.title,o.creation_date].filter(Boolean).join(', '),a:(o.creators&&o.creators[0]?.description||o.culture?.[0]||'').slice(0,70),d:o.creation_date||'',l:'CC0',u:safeUrl(o.url),s:viaW(safeUrl(w.url),400),L:viaW(safeUrl(w.url),1000),s0:safeUrl(w.url),r:+w.width&&+w.height?w.width/w.height:0})});
 }
 async function loc(q,n){
   const r=await fetchJSON(`https://www.loc.gov/maps/?q=${encodeURIComponent(q)}&fo=json&c=${n}`,9000);
@@ -498,7 +499,7 @@ function makeFrame(it,rank,drift){
   const tier=tierOf(rank),el=document.createElement('div');
   el.className='fr t'+tier+(drift?' drift':'');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',(it.c||it.t||'fragment').slice(0,120));
   el.innerHTML=frameHTML(it,tier);el.style.opacity=0;world.appendChild(el);
-  el.querySelectorAll('img.im').forEach(im=>{const bad=()=>{it.bad=true;const f=W.get(it.id);if(f&&!f.pinned)removeFrame(f);else im.style.visibility='hidden'};im.addEventListener('error',bad,{once:true});if(im.complete&&im.naturalWidth===0&&im.src)setTimeout(bad,0)});el.querySelectorAll('img.thumb').forEach(im=>im.addEventListener('error',()=>im.remove(),{once:true}));
+  el.querySelectorAll('img.im').forEach(im=>{const bad=()=>{if(it.s0&&!im.dataset.fb){im.dataset.fb=1;im.src=it.s0;return}it.bad=true;const f=W.get(it.id);if(f&&!f.pinned)removeFrame(f);else im.style.visibility='hidden'};im.addEventListener('error',bad);if(im.complete&&im.naturalWidth===0&&im.src)setTimeout(bad,0)});el.querySelectorAll('img.thumb').forEach(im=>im.addEventListener('error',()=>im.remove(),{once:true}));
   const f={el,it,tier,rank,drift,x:0,y:0,w:el.offsetWidth,h:el.offsetHeight,pinned:false,touched:performance.now()};
   el.dataset.id=it.id;W.set(it.id,f);return f;
 }
@@ -632,7 +633,7 @@ function layoutTidy(){
 $('#tidy').onclick=()=>{if(mode==='tidy'){mode='orbit';$('#tidy').classList.remove('on');$('#tidy').textContent='Line up';layoutOrbit([...W.values()].filter(f=>!f.pinned));return}mode='tidy';$('#tidy').classList.add('on');$('#tidy').textContent='Back to the orbit';$('#borges').textContent='Shuffle the categories';layoutTidy();cam.s=Math.min(cam.s,.5);cam.x=innerWidth/2;cam.y=110;applyCam()};
 
 /* ---------- pins (stored with their content, so live finds survive) ---------- */
-const slim=it=>{const o={};['id','k','src','t','c','c2','a','d','l','u','s','L','r','au','vd','pos','by','th','n','local'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
+const slim=it=>{const o={};['id','k','src','t','c','c2','a','d','l','u','s','L','r','au','vd','pos','by','th','n','local','s0'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it)};else delete pins[f.it.id];store.set('pins',pins);$('#pinN').textContent=Object.keys(pins).length;f.touched=performance.now();f.el.style.opacity=''}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it){delete pins[id];return}const f=makeFrame(it,30,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''});$('#pinN').textContent=Object.keys(pins).length}
 $('#pinsBtn').onclick=()=>{const ps=[...W.values()].filter(f=>f.pinned);if(!ps.length){toast('Nothing pinned yet. Hover a frame and click its corner square.',3200);return}fit(ps)};
@@ -691,7 +692,7 @@ function openHero(f){heroF=f;f.touched=performance.now();const it=f.it,L=$('#her
   }else{
     const media=it.k==='sound'?`<div style="padding:24px 18px 8px">${waveSVG(it.id)}</div><audio controls autoplay src="${esc(it.au)}"></audio>`:it.k==='film'?`<video controls autoplay playsinline poster="${esc(it.L)}" src="${esc(it.vd)}"></video>`:`<img src="${esc(it.L||it.s)}" alt="${esc(it.c)}" referrerpolicy="no-referrer" style="background:#eaecf0 url('${esc(it.s)}') center/cover">`;
     if(it.k==='sound')stopAudio();
-    L.innerHTML=`<div id="heroFig">${media}</div>`;
+    L.innerHTML=`<div id="heroFig">${media}</div>`;const hi=L.querySelector('img');if(hi&&it.s0)hi.addEventListener('error',()=>{if(hi.src!==it.s0)hi.src=it.s0},{once:true});
     M.innerHTML=`<p style="font-size:13px;margin:0 0 8px">${esc(KIND[it.k]||'Image')}${it.d?' · '+esc(it.d):''}</p><h2>${words(it.c)}</h2>${it.a?`<p>${esc(it.a)}</p>`:''}<p>${esc([it.l,it.src].filter(Boolean).join(' · '))}</p><div class="acts">${pinB}${link}</div><p class="hint">Click any word in the caption to search for it.</p>`;
   }
     const order=[...W.values()].filter(g=>!g.pinned||g===f).sort((a,b)=>a.rank-b.rank),ix=order.indexOf(f);
