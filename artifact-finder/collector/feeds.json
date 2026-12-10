@@ -532,5 +532,119 @@
    "Product launches",
    "q:brand product launch campaign"
   ]
+ ],
+ "UI": [
+  [
+   "Siteinspire",
+   "https://www.siteinspire.com/websites/feed"
+  ],
+  [
+   "Behance",
+   "https://www.behance.net/feeds/projects?field=132"
+  ],
+  [
+   "One Page Love",
+   "https://onepagelove.com/feed"
+  ],
+  [
+   "Minimal Gallery",
+   "https://minimal.gallery/feed/"
+  ],
+  [
+   "Land-book",
+   "https://land-book.com/feed"
+  ],
+  [
+   "SaaS Landing Page",
+   "https://saaslandingpage.com/feed/"
+  ],
+  [
+   "Muzli",
+   "https://medium.muz.li/feed"
+  ],
+  [
+   "UX Planet",
+   "https://uxplanet.org/feed"
+  ],
+  [
+   "Webflow",
+   "https://webflow.com/blog/rss.xml"
+  ],
+  [
+   "Figma",
+   "https://www.figma.com/blog/feed/atom.xml"
+  ],
+  [
+   "Codrops",
+   "https://tympanus.net/codrops/feed/"
+  ],
+  [
+   "Product Hunt",
+   "https://www.producthunt.com/feed"
+  ],
+  [
+   "Apple Developer",
+   "https://developer.apple.com/news/rss/news.rss"
+  ],
+  [
+   "Material Design",
+   "https://material.io/feed.xml"
+  ],
+  [
+   "Lenny's Newsletter",
+   "https://www.lennysnewsletter.com/feed"
+  ],
+  [
+   "UX Movement",
+   "https://uxmovement.com/feed/"
+  ],
+  [
+   "Awwwards",
+   "q:site:awwwards.com"
+  ],
+  [
+   "Mobbin",
+   "q:site:mobbin.com"
+  ],
+  [
+   "Page Flows",
+   "q:site:pageflows.com"
+  ],
+  [
+   "Lapa Ninja",
+   "q:site:lapa.ninja"
+  ],
+  [
+   "CSS Design Awards",
+   "q:site:cssdesignawards.com"
+  ],
+  [
+   "Built for Mars",
+   "q:site:builtformars.com"
+  ],
+  [
+   "Growth.Design",
+   "q:site:growth.design"
+  ],
+  [
+   "Dribbble",
+   "q:site:dribbble.com"
+  ],
+  [
+   "App redesigns",
+   "q:app redesign UX"
+  ],
+  [
+   "Onboarding UX",
+   "q:onboarding UX design app"
+  ],
+  [
+   "Design systems",
+   "q:\"design system\" launch"
+  ],
+  [
+   "AI interfaces",
+   "q:AI interface design UX"
+  ]
  ]
 }

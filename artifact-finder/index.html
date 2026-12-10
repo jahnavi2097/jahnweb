@@ -42,13 +42,15 @@ a{color:inherit}
 #dots button i{width:4px;height:4px;border-radius:50%;background:#a2a9b1;transition:all .2s}
 #dots button:hover i{background:var(--ink)}
 #dots button.on i{width:10px;height:10px;background:var(--ink)}
-#when{display:flex;justify-content:center;gap:4px;margin:10px auto 0;flex-wrap:wrap}
-#when button{height:26px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--mute);border:1px solid transparent}
-#when button:hover{color:var(--ink)}
-#when button[aria-pressed=true]{border-color:#202122;color:var(--ink)}
+#when{display:inline-flex;margin-top:8px;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px}
+#when button{height:30px;padding:0 11px;white-space:nowrap;border-radius:999px;font-size:13px;color:var(--mute);transition:background .2s,color .2s,box-shadow .2s}
+#when button:hover,#door button:hover{color:var(--ink)}
+#when button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04)}
+#when button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+#search .row{display:block}
 .tx.quote .in{background:#fff}
 #door{display:inline-flex;margin-top:10px;padding:3px;border-radius:999px;background:#f1f2f3;gap:2px}
-#door button{height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
+#door button{white-space:nowrap;height:30px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,box-shadow .2s}
 #door button svg{width:13px;height:13px}
 #door button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04)}
 #door button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
@@ -200,7 +202,9 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #boardList li>button{width:28px;height:28px;border-radius:50%;color:var(--mute);font-size:18px}
 #boardList li>button:hover{background:#f1f2f3;color:var(--ink)}
 .acts2{padding:14px 20px 18px;border-top:1px solid #eaecf0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.acts2 button{height:38px;border-radius:999px;border:1px solid #c8ccd1;font-size:13px;background:#fff}
+.acts2 button{height:38px;padding:0 12px;border-radius:999px;border:1px solid #c8ccd1;font-size:13px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts2 .wide{grid-column:1/-1}
+.acts2 .hint{grid-column:1/-1;margin:2px 4px 0;font-size:12px;line-height:1.45;color:var(--mute)}
 .acts2 button:hover{border-color:#72777d}
 .acts2 .pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 .acts2 .lo{grid-column:1/-1;height:auto;border:0;font-size:12px;color:var(--mute);background:none}
@@ -225,10 +229,10 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <div id="world">
     <svg id="lines" viewBox="-8000 -8000 16000 16000" aria-hidden="true"><g id="rings"></g><g id="pairs"></g><g id="cats"></g></svg>
     <div id="search">
-      <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="A brand, a strategy or a category" aria-label="Search for references" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
+      <form id="sf" role="search" autocomplete="off"><input id="q" name="q" placeholder="A brand, strategy or website" aria-label="Search for references" spellcheck="false"><button id="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button></form>
       <div id="dots" role="slider" tabindex="0" aria-label="How far related ideas travel, from close to lateral" aria-valuemin="0" aria-valuemax="8"><span class="end">close</span><span id="dotrow"></span><span class="end">lateral</span></div>
-      <div id="door" role="group" aria-label="Which references come to the wall"><button type="button" data-door="0" aria-pressed="false">Only direct matches</button><button type="button" data-door="1" aria-pressed="true">Add related ideas</button></div>
-      <div id="when" role="group" aria-label="Time range"></div>
+      <div class="row"><div id="door" role="group" aria-label="Which references come to the wall"><button type="button" data-door="0" aria-pressed="false">Only direct matches</button><button type="button" data-door="1" aria-pressed="true">Add related ideas</button></div></div>
+      <div class="row"><div id="when" role="group" aria-label="Time range"></div></div>
       <div id="status">Loading…</div>
       <div id="tip" hidden></div>
     </div>
@@ -244,6 +248,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <button class="chip" id="boardBtn" type="button">Board <b id="pinN">0</b></button>
 </div>
 <nav id="dock" aria-label="Wall controls">
+  <button id="restart" type="button" title="Clear the search, filters and wall. Your board is kept.">Start over</button>
   <button id="surprise" type="button" title="Search an example">Try an example</button>
   <button id="groups" type="button" title="Gather references into their layers">Group by layer</button>
   <button id="tidy" type="button" title="Line everything up in rows, most relevant first">Line up</button>
@@ -258,11 +263,12 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <div class="body"><ul id="boardList"></ul></div>
   <div class="acts2">
     <button class="pri" id="bShare" type="button">Copy board link</button>
-    <button class="pri" id="bZip" type="button">Download images and sources</button>
+    <button class="pri" id="bZip" type="button">Download all</button>
     <button id="bCopy" type="button">Copy source list</button>
-    <button id="bMiro" type="button">Copy for Figma or Miro</button>
-    <button id="bClaude" type="button" style="grid-column:1/-1">Copy a prompt for Claude: why each works, tags, synthesis</button>
+    <button id="bMiro" type="button">Copy to Figma or Miro</button>
+    <button id="bClaude" type="button" class="wide">Copy prompt for Claude</button>
     <button class="lo" id="bClear" type="button">Clear the board</button>
+    <p class="hint">Download all saves every image with a sources file. The Claude prompt asks why each reference works and what the board adds up to.</p>
   </div>
 </aside>
 <aside class="drawer" id="signals" aria-label="Signals">
@@ -360,19 +366,19 @@ const PRIOR={'Reddit':.85,'News':.8,'OpenAlex':.75,'Are.na':1,'App Store':.95,'S
 const BY=new Map(),W=new Map();
 const cam={x:innerWidth/2,y:innerHeight/2-20,s:innerWidth<640?.5:.74};
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',25),door=store.get('door',1),zTop=10,searchSeq=0,layerOn=store.get('layer','all');
-const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts and first-person quotes'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers',note:'academic studies (OpenAlex)'}];
+const SOURCES=[{id:'arena',name:'Are.na',note:'designer-curated references'},{id:'appstore',name:'App Store',note:'product screens'},{id:'openverse',name:'Openverse',note:'openly licensed photos'},{id:'commons',name:'Wikimedia Commons',note:'logos and historical ads'},{id:'icons',name:'Simple Icons',note:'logos and brand colours'},{id:'wikipedia',name:'Wikipedia',note:'brands, campaigns, ideas'},{id:'archive',name:'Internet Archive',note:'classic TV commercials'},{id:'sites',name:'Live websites',note:'screenshots of the brand’s own site, desktop and mobile'},{id:'hn',name:'Hacker News',note:'tech launches and first-person comments'},{id:'index',name:'Publications, research and agencies',note:'Adweek, Ad Age, Campaign, The Drum, Muse by Clio, Dezeen, Kantar, Forrester, Brandwatch, YouGov, agency news and more, collected nightly'},{id:'reddit',name:'Reddit',note:'image posts and first-person quotes'},{id:'news',name:'News photos',note:'world news coverage with images, last 3 months (GDELT)'},{id:'papers',name:'Research papers',note:'academic studies (OpenAlex)'}];
 SOURCES.forEach(s=>{s.on=(store.get('src',{})[s.id])!==false;s.n=0});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
 const RANGES=[[0,'Any time'],[1,'This year'],[2,'Past 2 years'],[5,'Past 5 years'],[10,'Past 10 years']];
 let range=store.get('range',0);
 const NOW=new Date(),fromYear=()=>range?NOW.getFullYear()-range+1:0;
-const TIMELESS=new Set(['App Store','Simple Icons','Wikipedia']);
+const TIMELESS=new Set(['App Store','Simple Icons','Wikipedia','Live website']);let siteUrl='';
 const inRange=it=>{if(!range)return true;if(!it.d)return TIMELESS.has(it.src);return +String(it.d).slice(0,4)>=fromYear()};
 const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`};applyCam();
 const mk=o=>{o.t=tidy(strip(o.t));o.c=tidy(strip(o.c||o.t));o.a=strip(o.a||'');o.st=stems([o.t,o.c,o.a,o.x||''].join(' '));o.ts=stems(o.t);BY.set(o.id,o);return o};
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const NICE=[[/pinimg|pinterest/,'Pinterest'],[/cdninstagram|instagram/,'Instagram'],[/twimg|twitter|x\.com/,'X'],[/vimeo/,'Vimeo'],[/youtu/,'YouTube'],[/behance/,'Behance'],[/dribbble/,'Dribbble'],[/squarespace/,'Squarespace site'],[/hearstapps/,'Hearst Magazines'],[/allure/,'Allure'],[/cosmos\.so/,'Cosmos'],[/medium/,'Medium'],[/itsnicethat/,"It's Nice That"],[/dezeen/,'Dezeen'],[/wikimedia|wikipedia/,'Wikipedia']];
-const nice=v=>{v=String(v||'').trim();if(!v)return '';const h=/^https?:/.test(v)?host(v):v;for(const [rx,n] of NICE)if(rx.test(h.toLowerCase()))return n;return h.replace(/^(images?|img|media|cdn|static|assets|s\d+)\./,'')};
+const nice=v=>{v=String(v||'').trim();if(!v)return '';const h=/^https?:/.test(v)?host(v):v;if(/amazonaws|cloudfront|googleusercontent|imgix|wp\.com$|^cdn\.|akamai|fastly|storage\.googleapis|arena-attachments|ggpht/i.test(h))return '';for(const [rx,n] of NICE)if(rx.test(h.toLowerCase()))return n;return h.replace(/^(images?|img|media|cdn|static|assets|s\d+)\./,'')};
 
 /* ---------- dial and door ---------- */
 const DOTS=9,dotRow=$('#dotrow');
@@ -413,21 +419,21 @@ async function associations(q,k){
 }
 
 /* ---------- sources ---------- */
-async function arena(q,n){
+async function arena(q,n,lay){
   const r=await fetchJSON(`https://api.are.na/v2/search?q=${encodeURIComponent(q)}&per=${n}`,8000);
   return (r.blocks||[]).filter(b=>b&&b.image&&/Image|Link|Media|Attachment/.test(b.class||'')).map(b=>{
     const img=b.image||{},s=safeUrl(img.display?.url||img.thumb?.url||img.square?.url),L=safeUrl(img.large?.url||img.display?.url||s);if(!s)return null;
     const src=b.source||{},prov=nice(src.provider?.name||src.url||'');const t=(b.title||b.generated_title||src.title||'Untitled').slice(0,140);
     const text=[t,b.description,src.title,prov].join(' ');if(!clean(text)||GRAPHIC.test(text))return null;
-    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:safeUrl(src.url)||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
+    const vid=b.class==='Media'||/Vimeo|YouTube/.test(prov);return mk({d:(b.created_at||'').slice(0,10),id:'ar'+b.id,k:vid?'film':'image',layer:lay&&classify(text)==='culture'?lay:vid&&classify(text)==='culture'?'campaigns':classify(text),src:'Are.na',t,c:t,x:(b.description||'').slice(0,300),a:(b.user?.full_name?'Saved by '+b.user.full_name:''),orig:prov,l:prov?'Rights: '+prov:'Rights: original owner',u:safeUrl(src.url)||`https://www.are.na/block/${b.id}`,u2:`https://www.are.na/block/${b.id}`,s,L})}).filter(Boolean);
 }
 async function appstore(q,n){
-  const r=await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software&limit=${n}&country=us`);
+  const r=await fetchJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=software,iPadSoftware&limit=${n}&country=us`);
   const T=qterms(q),out=[];
   (r.results||[]).forEach(a=>{const hay=stems([a.trackName,a.sellerName,a.primaryGenreName,(a.description||'').slice(0,400)].join(' '));if(!T.some(t=>hay.has(t)))return;if(!clean(a.trackName+' '+(a.description||'').slice(0,300)))return;
     const base={src:'App Store',a:a.sellerName||'',l:'Rights: '+(a.sellerName||'the developer'),u:safeUrl(a.trackViewUrl)};
     if(a.artworkUrl512)out.push(mk({...base,id:'as'+a.trackId+'i',k:'logo',layer:'identity',t:a.trackName+' app icon',c:a.trackName+' app icon',s:a.artworkUrl512.replace(/\d+x\d+bb/,'256x256bb'),L:a.artworkUrl512,r:1,x:a.primaryGenreName}));
-    (a.screenshotUrls||[]).slice(0,4).forEach((u,i)=>out.push(mk({...base,id:'as'+a.trackId+'s'+i,k:'screen',layer:'product',t:`${a.trackName}, screen ${i+1}`,c:`${a.trackName}, App Store screen ${i+1}`,x:a.primaryGenreName+' '+(a.description||'').slice(0,200),s:u.replace(/\/\d+x\d+bb\./,'/300x600bb.'),L:u.replace(/\/\d+x\d+bb\./,'/640x1280bb.')})))});
+    [...(a.screenshotUrls||[]).slice(0,5),...(a.ipadScreenshotUrls||[]).slice(0,2)].forEach((u,i)=>out.push(mk({...base,id:'as'+a.trackId+'s'+i,k:'screen',layer:'product',t:`${a.trackName}, screen ${i+1}`,c:`${a.trackName}, App Store screen ${i+1}`,x:a.primaryGenreName+' '+(a.description||'').slice(0,200),s:u.replace(/\/\d+x\d+bb\./,'/300x600bb.'),L:u.replace(/\/\d+x\d+bb\./,'/640x1280bb.')})))});
   return out;
 }
 async function openverse(q,n){
@@ -464,7 +470,7 @@ async function hn(q,n){
 }
 const viaW=(u,w)=>u?`https://images.weserv.nl/?url=${encodeURIComponent(u.replace(/^https:\/\//,''))}&w=${w}&output=jpg&q=78`:'';
 const FIRST=/\b(I|I'm|I’m|I've|I’ve|I'd|my|me|we|our)\b/;
-const GROUPLAYER={Research:'research',Campaigns:'campaigns',Agencies:'campaigns',Design:'identity',Publications:'culture'};
+const GROUPLAYER={UI:'product',Research:'research',Campaigns:'campaigns',Agencies:'campaigns',Design:'identity',Publications:'culture'};
 /* nightly index: publications, research, agencies */
 let MAN=null;const SHARD=new Map();
 async function manifest(){if(!MAN)MAN=await fetchJSON('data/manifest.json?v='+new Date().toISOString().slice(0,10),8000);return MAN}
@@ -510,11 +516,30 @@ async function papers(q){
   return (r.results||[]).filter(w=>w.display_name&&clean(w.display_name)).map(w=>{const au=(w.authorships||[]).slice(0,2).map(a=>a.author?.display_name).filter(Boolean).join(', ');const venue=w.primary_location?.source?.display_name||'';
     return mk({id:'oa'+String(w.id).split('/').pop(),k:'article',layer:'research',src:'OpenAlex',orig:venue,t:w.display_name.slice(0,200),c:[au,venue,w.cited_by_count?w.cited_by_count+' citations':''].filter(Boolean).join(' · '),d:w.publication_year?String(w.publication_year):'',a:au,l:'Research paper',u:safeUrl(w.doi)||w.id})});
 }
+
+const ORGISH=/company|brand|retail|app\b|application|service|website|platform|manufacturer|startup|chain|label|magazine|airline|bank|carmaker|automaker|software|e-commerce|marketplace|restaurant|beverage|fashion|cosmetics|network|streaming|telecom/i;
+async function officialSite(q){
+  try{const s=await fetchJSON(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&format=json&origin=*&limit=3&type=item`,5000);
+    const hit=(s.search||[]).find(x=>ORGISH.test(x.description||''));if(!hit)return '';
+    const e=await fetchJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${hit.id}&props=claims&format=json&origin=*`,5000);
+    const c=e.entities?.[hit.id]?.claims?.P856;return c?String(c[0].mainsnak?.datavalue?.value||''):''}catch(e){return ''}
+}
+const shotUrl=(u,mob,r)=>`https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?${mob?'vpw=390&vph=844&w=390&h=844':'w=1280&h=800'}${r?'&r='+r:''}`;
+const shotReady=(u,mob)=>new Promise(res=>{let n=0;const want=mob?390:1280;const tryi=()=>{const im=new Image();im.onload=()=>{if(im.naturalWidth===want)res(im.src);else if(++n<4)setTimeout(tryi,3500);else res('')};im.onerror=()=>res('');im.src=shotUrl(u,mob,n)};tryi()});
+async function sites(q){
+  let urls=[];if(siteUrl)urls.push(siteUrl);
+  else{const w=await officialSite(q);if(w)urls.push(w)}
+  urls=[...new Set(urls.map(u=>/^https?:/.test(u)?u:'https://'+u))].slice(0,1);
+  const out=[];
+  await Promise.all(urls.flatMap(u=>[false,true].map(async mob=>{const src=await shotReady(u,mob);if(!src)return;const dom=host(u);
+    out.push(mk({id:'ws'+hash(u+mob),k:'screen',layer:'product',src:'Live website',orig:dom,t:`${dom} homepage, ${mob?'mobile':'desktop'}`,c:`${dom} homepage as it looks today, ${mob?'on a phone':'on a laptop'}`,d:new Date().toISOString().slice(0,10),l:'Screenshot of the live site, taken by WordPress mShots',u,s:src,L:src,r:mob?390/844:1280/800}))})));
+  return out;
+}
 async function live(q,assoc,k){
   const jobs=[],want=new Set(SOURCES.filter(s=>s.on).map(s=>s.id)),done=new Set();
   const tick=src=>{done.add(src);const el=$('#prog');if(el)el.textContent=`${[...done].filter(x=>want.has(x)).length} of ${want.size} sources answered`};
   const add=(src,p,weight,tag)=>{if(!srcOn(src))return;jobs.push(p.then(r=>{tick(src);return {src,r,weight,tag}}).catch(()=>{tick(src);return {src,r:[],weight,tag}}))};
-  add('arena',arena(q,48),1,q);add('appstore',appstore(q,4),.95,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
+  add('arena',arena(q,48),1,q);add('appstore',appstore(q,8),.95,q);add('arena',arena(q+' ui',24,'product'),.9,q);add('arena',arena(q+' app',16,'product'),.85,q);add('arena',arena(q+' website',16,'product'),.85,q);add('sites',sites(q),1.05,q);add('openverse',openverse(q,24),.85,q);add('commons',commons(q+' logo',4,'identity'),.85,q);add('commons',commons(q+' advertisement',8,'campaigns'),.8,q);
   add('icons',icons(q),1.1,q);add('wikipedia',wikipedia(q),.8,q);add('archive',archive(q,8),.8,q);add('hn',hn(q,12),.75,q);add('index',indexSearch(q,'img'),1,q);add('index',indexSearch(q,'txt'),.8,q);add('reddit',reddit(q,40),.9,q);add('news',news(q),.85,q);add('papers',papers(q),.75,q);add('hn',hnQuotes(q),.7,q);
   assoc.slice(0,k>=6?3:2).forEach(a=>{add('arena',arena(a.t,16),.6*a.w,a.t);add('openverse',openverse(a.t,8),.5*a.w,a.t)});
   const got=[];jobs.forEach(j=>j.then(x=>got.push(x)));
@@ -553,7 +578,7 @@ const isText=it=>it.k==='article'||it.k==='post'||it.k==='quote';
 const tierOf=r=>r<8?'A':r<40?'B':'C';
 const KIND={image:'Image',screen:'App screen',logo:'Logo',film:'Film',article:'Wikipedia',post:'Hacker News'};
 function frameHTML(it,tier){
-  const pin='<button class="pin" type="button" aria-label="Pin to board"><i></i></button>'+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
+  const pin='<button class="pin" type="button" aria-label="Save to board"><i></i></button>'+(it.u?`<a class="go" href="${esc(it.u)}" target="_blank" rel="noopener" title="Open the source${it.orig?': '+esc(it.orig):''}" aria-label="Open the source">↗</a>`:'');
   const meta=`<small>${esc([it.orig&&it.src!=='Openverse'?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · '))}</small>`;
   if(it.k==='quote'){const wd=tier==='A'?300:tier==='B'?230:170;return `${pin}<div class="tx quote" style="width:${wd}px"><div class="in"><span class="k">Quote · ${esc(it.orig||it.src)}</span><p class="qt">“${esc(it.c)}”</p><p class="by">${esc([it.a,it.orig&&it.orig!==it.src?it.orig:it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</p></div></div>`}
   if(isText(it)){const wd=tier==='A'?260:tier==='B'?210:160;return `${pin}<div class="tx" style="width:${wd}px"><div class="in"><span class="k">${esc(LNAME[it.layer])} · ${esc([it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(', '))}</span>${it.th?`<img class="thumb" src="${esc(it.th)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p>${it.c&&it.c!==it.t?`<p>${words(it.c)}</p>`:''}</div></div>`}
@@ -604,7 +629,10 @@ $('#tidy').onclick=()=>{if(mode==='tidy'){mode='orbit';$('#tidy').textContent='L
 
 /* ---------- search ---------- */
 async function search(q,opts={}){
-  q=(q||'').trim().replace(/\s+/g,' ').slice(0,80);if(!q)return;const seq=++searchSeq;query=q;$('#q').value=q;$('#tip').hidden=true;
+  q=(q||'').trim().replace(/\s+/g,' ').slice(0,200);if(!q)return;siteUrl='';
+  const um=q.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+)((?:\.[a-z0-9-]+)+)(\/\S*)?$/i);
+  if(um&&!/\s/.test(q)){siteUrl=/^https?:/i.test(q)?q:'https://'+q;q=um[1].replace(/-/g,' ')}
+  q=q.slice(0,80);const seq=++searchSeq;query=q;$('#q').value=q;$('#tip').hidden=true;
   const hq=q.toLowerCase().replace(/ /g,'-');if(/^[a-z0-9-]+$/.test(hq))history.replaceState(null,'','#'+hq);
   if(mode!=='orbit'){mode='orbit';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';$('#cats').innerHTML=''}
   [...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});if(!opts.home)home(true);
@@ -649,7 +677,7 @@ const slim=it=>{const o={};['id','k','layer','src','orig','t','c','a','l','u','u
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it),q:query};else delete pins[f.it.id];store.set('pins',pins);paintBoard()}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{if(W.has(id))return;const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it)return;const f=makeFrame(it,20,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''})}
 function paintBoard(){const ps=Object.values(pins);$('#pinN').textContent=ps.length;
-  $('#boardList').innerHTML=ps.length?ps.map(p=>{const it=p.it;return `<li><div class="bthumb">${it.hex?`<span style="background:#${esc(it.hex)}"></span>`:it.s?`<img src="${esc(it.s)}" alt="" referrerpolicy="no-referrer">`:'<span class="txt">Aa</span>'}</div><div><b>${esc(it.t)}</b><small>${esc(LNAME[it.layer]||'')} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</small>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Source</a>`:''}</div><button type="button" data-rm="${esc(it.id)}" aria-label="Remove from board">×</button></li>`}).join(''):'<li class="empty">Pin references to collect them here. Hover a frame and click its corner square, or use “Pin to board” in the large view.</li>'}
+  $('#boardList').innerHTML=ps.length?ps.map(p=>{const it=p.it;return `<li><div class="bthumb">${it.hex?`<span style="background:#${esc(it.hex)}"></span>`:it.s?`<img src="${esc(it.s)}" alt="" referrerpolicy="no-referrer">`:'<span class="txt">Aa</span>'}</div><div><b>${esc(it.t)}</b><small>${esc(LNAME[it.layer]||'')} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</small>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Source</a>`:''}</div><button type="button" data-rm="${esc(it.id)}" aria-label="Remove from board">×</button></li>`}).join(''):'<li class="empty">Nothing saved yet. Hover any reference and click the square in its corner, or press S in the large view.</li>'}
 $('#boardList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;const f=W.get(id);if(f)setPin(f,false);else{delete pins[id];store.set('pins',pins);paintBoard()}});
 const boardItems=()=>Object.values(pins).map(p=>p.it);
 const srcLine=it=>[it.t,it.a,it.l,it.orig?`via ${it.orig}`:'',it.src,it.u].filter(Boolean).join(' | ');
@@ -739,19 +767,19 @@ const toggleSound=()=>{};
 let heroF=null;
 function openHero(f){heroF=f;const it=f.it,L=$('#heroL'),M=$('#heroMeta');
   const links=[it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Open the source${it.orig?` (${esc(it.orig)})`:''}</a>`:'',it.u2&&it.u2!==it.u?`<a href="${esc(it.u2)}" target="_blank" rel="noopener">Found on ${esc(it.src)}</a>`:''].join('');
-  const pinB=`<button class="pri" type="button" data-act="pin">${f.pinned?'Remove from board':'Pin to board'}</button>`;
+  const pinB=`<button class="pri" type="button" data-act="pin">${f.pinned?'Remove from board':'Save to board'}</button>`;
   if(it.k==='quote')L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">Quote · ${esc(it.orig||it.src)}</p><p class="qt">“${esc(it.c)}”</p><p style="font-size:14px;color:var(--mute)">${esc([it.a,it.d].filter(Boolean).join(', '))} · on “${esc(it.t)}”</p></div></div>`;
   else if(isText(it))L.innerHTML=`<div id="heroTx"><div class="in"><p style="font-size:13px;color:var(--mute);margin:0 0 10px">${esc(LNAME[it.layer])} · ${esc(it.src)}</p>${it.th?`<img src="${esc(it.th)}" alt="" style="width:100%;max-height:260px;object-fit:cover;border:1px solid var(--line);margin-bottom:14px" referrerpolicy="no-referrer">`:''}<p class="tt">${esc(it.t)}</p><p>${words(it.c)}</p></div></div>`;
   else L.innerHTML=`<div id="heroFig">${it.hex?`<div style="width:min(60vw,520px);aspect-ratio:1.4;background:#${esc(it.hex)};display:grid;place-items:center"><img src="${esc(it.s)}" alt="" style="width:40%;filter:${lum(it.hex)>.6?'none':'invert(1)'}"></div>`:`<img src="${esc(it.L||it.s)}" alt="${esc(it.c)}" referrerpolicy="no-referrer" style="background:#eaecf0 url('${esc(it.s)}') center/cover">`}</div>`;
   const hi=L.querySelector('#heroFig > img');if(hi)hi.addEventListener('error',()=>{if(hi.src!==it.s)hi.src=it.s;else if(it.s0&&hi.src!==it.s0)hi.src=it.s0});
   M.innerHTML=`<p style="font-size:13px;margin:0 0 8px">${esc(LNAME[it.layer])} · ${esc(KIND[it.k]||'Reference')}${it.via?` · <i>found via “${esc(it.via)}”</i>`:''}</p>${isText(it)?'':`<h2>${words(it.c)}</h2>`}${it.a?`<p>${esc(it.a)}</p>`:''}<p>${esc(it.l||'')}</p><div class="acts">${pinB}${links}</div>`;
   const order=[...W.values()].filter(g=>!g.el.hidden).sort((a,b)=>a.rank-b.rank),ix=order.indexOf(f);heroF.order=order;
-  M.insertAdjacentHTML('beforeend',`<div id="heroNav"><button type="button" data-act="prev" aria-label="Previous reference">←</button><button type="button" data-act="next" aria-label="Next reference">→</button><span>${ix+1} of ${order.length} · <kbd>←</kbd> <kbd>→</kbd> to browse · <kbd>P</kbd> to pin</span></div>`);
+  M.insertAdjacentHTML('beforeend',`<div id="heroNav"><button type="button" data-act="prev" aria-label="Previous reference">←</button><button type="button" data-act="next" aria-label="Next reference">→</button><span>${ix+1} of ${order.length} · <kbd>←</kbd> <kbd>→</kbd> to browse · <kbd>S</kbd> to save</span></div>`);
   if(!$('#hero').classList.contains('open')){$('#hero').classList.add('open');$('#hero .x').focus()}
 }
 function heroStep(d){const o=heroF&&heroF.order;if(!o||!o.length)return;const i=o.indexOf(heroF);const n=o[(i+d+o.length)%o.length];if(n)openHero(n)}
 const close=()=>{document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open'));$('#heroL').innerHTML=''};
-$('#hero').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){close();search(w.dataset.w);return}const a=e.target.closest('[data-act]');if(a&&heroF){if(a.dataset.act==='prev'||a.dataset.act==='next'){heroStep(a.dataset.act==='next'?1:-1);return}if(a.dataset.act==='pin'){setPin(heroF,!heroF.pinned);a.textContent=heroF.pinned?'Remove from board':'Pin to board'}return}if(e.target.id==='hero'||e.target.closest('[data-close]'))close()});
+$('#hero').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){close();search(w.dataset.w);return}const a=e.target.closest('[data-act]');if(a&&heroF){if(a.dataset.act==='prev'||a.dataset.act==='next'){heroStep(a.dataset.act==='next'?1:-1);return}if(a.dataset.act==='pin'){setPin(heroF,!heroF.pinned);a.textContent=heroF.pinned?'Remove from board':'Save to board'}return}if(e.target.id==='hero'||e.target.closest('[data-close]'))close()});
 ['about','sources'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target.id===id||e.target.closest('[data-close]'))close()}));
 $('#aboutBtn').onclick=()=>{$('#about').classList.add('open');$('#about .x').focus()};
 function paintSources(){$('#srcList').innerHTML=SOURCES.map(s=>`<label><input type="checkbox" data-s="${s.id}" ${s.on?'checked':''}><b>${esc(s.name)}<small>${esc(s.note)}</small></b><span>${query?s.n+' for “'+esc(query)+'”':''}</span></label>`).join('')}
@@ -761,23 +789,28 @@ const drawer=id=>{const d=$('#'+id),open=!d.classList.contains('open');document.
 $('#boardBtn').onclick=()=>{paintBoard();drawer('board')};$('#sigBtn').onclick=()=>{drawer('signals');if(query&&sigFor!==query)loadSignals(query)};
 document.querySelectorAll('.drawer [data-close]').forEach(b=>b.onclick=()=>b.closest('.drawer').classList.remove('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('open'))}
-  if($('#hero').classList.contains('open')){if((e.key==='p'||e.key==='P')&&heroF){const b=$('#heroMeta [data-act=pin]');setPin(heroF,!heroF.pinned);if(b)b.textContent=heroF.pinned?'Remove from board':'Pin to board';toast(heroF.pinned?`Saved to your board (${Object.keys(pins).length}).`:'Removed from your board.')}if(e.key==='ArrowRight'){e.preventDefault();heroStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();heroStep(-1)}}
+  if($('#hero').classList.contains('open')){if((e.key==='s'||e.key==='S')&&heroF){const b=$('#heroMeta [data-act=pin]');setPin(heroF,!heroF.pinned);if(b)b.textContent=heroF.pinned?'Remove from board':'Save to board';toast(heroF.pinned?`Saved to your board (${Object.keys(pins).length}).`:'Removed from your board.')}if(e.key==='ArrowRight'){e.preventDefault();heroStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();heroStep(-1)}}
   if(e.key==='/'&&document.activeElement!==$('#q')&&!$('.ov.open')){e.preventDefault();home(true);$('#q').focus();$('#q').select()}});
 
 /* ---------- controls ---------- */
 $('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();search($('#q').value)});
 const EXAMPLES=['Liquid Death','loyalty program','onboarding','Glossier','data visualization','rebrand','Duolingo','packaging design','creator partnership','Gen Z beauty','AI assistant','out-of-home'];
+$('#restart').onclick=()=>{searchSeq++;query='';$('#q').value='';[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});pairs=[];drawPairs();
+  layerOn='all';store.set('layer','all');range=0;store.set('range',0);paintWhen();door=1;store.set('door',1);paintDoor();dialV=25;store.set('dial',25);paintDots();
+  mode='orbit';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';$('#rings').innerHTML='';$('#cats').innerHTML='';
+  history.replaceState(null,'',location.pathname);close();document.querySelectorAll('.drawer').forEach(x=>x.classList.remove('open'));sigFor='';$('#sigBody').innerHTML='<p class="sm">Search for a brand or topic to see how much attention it gets, with the source under each chart.</p>';
+  intro();paintLayers();home(true);setTimeout(()=>$('#q').focus(),300);toast(Object.keys(pins).length?'Started over. Your board is kept.':'Started over.')};
 $('#surprise').onclick=()=>search(EXAMPLES[Math.random()*EXAMPLES.length|0]);
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&!h.startsWith('board=')&&h.replace(/-/g,' ')!==query.toLowerCase())search(h.replace(/-/g,' '))});
 
 /* ---------- start ---------- */
+function intro(){const ex=EXAMPLES.slice().sort(()=>Math.random()-.5).slice(0,3);$('#status').innerHTML='Type a brand, a strategy, a category or a website, or try '+ex.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(', ')}
 (async()=>{
   const h=location.hash.slice(1);
   if(h.startsWith('board=')){try{const arr=JSON.parse(await unb64url(h.slice(6)));arr.forEach(p=>{if(p&&p.it&&p.it.id){const it=mk(Object.assign({},p.it));pins[it.id]={x:p.x||0,y:p.y||0,it:slim(it)}}});store.set('pins',pins);toast('Opened a shared board.');history.replaceState(null,'',location.pathname)}catch(e){toast('That board link could not be read.')}}
   restorePins();paintBoard();paintLayers();
   const shown=[...W.values()];if(shown.length){layoutOrbit([]);if(h.startsWith('board='))drawer('board')}
-  const ex=EXAMPLES.slice().sort(()=>Math.random()-.5).slice(0,3);
-  $('#status').innerHTML='Type a brand, a strategy or a category, or try '+ex.map(w=>`<span class="w" data-w="${esc(w)}">${esc(w)}</span>`).join(', ');
+  intro();
   const hq=decodeURIComponent(h);if(hq&&!hq.startsWith('board=')&&/^[a-z0-9-]{2,80}$/.test(hq))search(hq.replace(/-/g,' '));
 })();
 })();
