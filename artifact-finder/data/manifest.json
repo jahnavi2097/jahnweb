@@ -1,115 +1,115 @@
 {
 "updated": "2026-12-12",
-"total": 70097,
-"images": 18767,
+"total": 70587,
+"images": 18924,
 "shards": {
 "2026-12": {
-"img": 2569,
-"txt": 2143
+"img": 2726,
+"txt": 2202
 },
 "2026-11": {
 "img": 2035,
-"txt": 2240
+"txt": 2277
 },
 "2026-10": {
 "img": 1490,
-"txt": 1737
+"txt": 1771
 },
 "2026-09": {
 "img": 1197,
-"txt": 1738
+"txt": 1749
 },
 "2026-08": {
 "img": 1007,
-"txt": 1266
+"txt": 1277
 },
 "2026-07": {
 "img": 956,
-"txt": 1481
+"txt": 1500
 },
 "2026-06": {
 "img": 901,
-"txt": 1813
+"txt": 1826
 },
 "2026-05": {
 "img": 796,
-"txt": 1570
+"txt": 1580
 },
 "2026-04": {
 "img": 811,
-"txt": 1477
+"txt": 1491
 },
 "2026-03": {
 "img": 552,
-"txt": 1549
+"txt": 1560
 },
 "2026-02": {
 "img": 450,
-"txt": 1448
+"txt": 1449
 },
 "2026-01": {
 "img": 349,
-"txt": 1310
+"txt": 1317
 },
 "2025": {
 "img": 2791,
-"txt": 5383
+"txt": 5388
 },
 "2024": {
 "img": 950,
-"txt": 4796
+"txt": 4804
 },
 "2023": {
-"txt": 4544,
+"txt": 4554,
 "img": 402
 },
 "2022": {
-"txt": 4506,
+"txt": 4516,
 "img": 440
 },
 "2021": {
 "img": 240,
-"txt": 4089
+"txt": 4092
 },
 "2020": {
-"txt": 3101,
+"txt": 3106,
 "img": 126
 },
 "2019": {
-"txt": 2968,
+"txt": 2982,
 "img": 99
 },
 "2018": {
-"txt": 624,
+"txt": 632,
 "img": 114
 },
 "2017": {
-"txt": 677,
+"txt": 690,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 296
+"txt": 300
 },
 "2015": {
-"txt": 199,
+"txt": 203,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 166
+"txt": 178
 },
 "2013": {
-"txt": 82,
+"txt": 87,
 "img": 13
 },
 "2012": {
 "img": 26,
-"txt": 42
+"txt": 46
 },
 "2011": {
 "img": 30,
-"txt": 28
+"txt": 29
 },
 "0000": {
 "img": 10,
@@ -172,6 +172,52 @@
 "shots Unsigned",
 "shots.net"
 ],
+"Design": [
+"AIGA Eye on Design",
+"Abduzeedo",
+"BP&O - Branding, Packaging and Opinion",
+"Behance",
+"Behance Help Center",
+"Booooooom",
+"Brandingmag",
+"Colossal",
+"Communication Arts",
+"Creative Bloq",
+"Creative Review",
+"DIELINE",
+"Datawrapper",
+"Design Milk",
+"Design Week",
+"Designboom",
+"Dezeen",
+"FlowingData",
+"Fubiz Media",
+"Identity Designed",
+"Ignant",
+"Information is Beautiful",
+"Inspiration Grid",
+"It's Nice That",
+"Logo Design Love",
+"Mindsparkle Mag",
+"Nielsen Norman Group",
+"PRINT",
+"Packaging Of The World",
+"Packaging of the World",
+"Sidebar",
+"Smashing Magazine",
+"The Brand Identity",
+"The Dieline",
+"The Pudding",
+"Typewolf",
+"UX Collective",
+"UnderConsideration LLC",
+"Wallpaper*",
+"Yanko Design",
+"fontsinuse.com",
+"store.wallpaper.com",
+"wallpaper.com",
+"www.wallpaper.com"
+],
 "Research": [
 "Accenture",
 "AdNews",
@@ -184,6 +230,7 @@
 "Business Insider",
 "BusinessToday Malaysia",
 "CMS Critic",
+"Campaign Brief",
 "Campaign Brief Asia",
 "Campaign UK",
 "Carnegie Mellon University",
@@ -246,6 +293,7 @@
 "Nielsen Trust Center",
 "Performance Marketing World",
 "Pew Research Center",
+"Pulse 2.0",
 "Research Live",
 "Rolling Out",
 "SampleOne",
@@ -268,52 +316,6 @@
 "YouGov",
 "bandt.com.au",
 "eMarketer"
-],
-"Design": [
-"AIGA Eye on Design",
-"Abduzeedo",
-"BP&O - Branding, Packaging and Opinion",
-"Behance",
-"Behance Help Center",
-"Booooooom",
-"Brandingmag",
-"Colossal",
-"Communication Arts",
-"Creative Bloq",
-"Creative Review",
-"DIELINE",
-"Datawrapper",
-"Design Milk",
-"Design Week",
-"Designboom",
-"Dezeen",
-"FlowingData",
-"Fubiz Media",
-"Identity Designed",
-"Ignant",
-"Information is Beautiful",
-"Inspiration Grid",
-"It's Nice That",
-"Logo Design Love",
-"Mindsparkle Mag",
-"Nielsen Norman Group",
-"PRINT",
-"Packaging Of The World",
-"Packaging of the World",
-"Sidebar",
-"Smashing Magazine",
-"The Brand Identity",
-"The Dieline",
-"The Pudding",
-"Typewolf",
-"UX Collective",
-"UnderConsideration LLC",
-"Wallpaper*",
-"Yanko Design",
-"fontsinuse.com",
-"store.wallpaper.com",
-"wallpaper.com",
-"www.wallpaper.com"
 ],
 "Campaigns": [
 "2 News Oklahoma KJRH Tulsa",
@@ -343,7 +345,6 @@
 "AV Magazine",
 "AWISEE",
 "AZ Big Media",
-"Acadian Asset Management",
 "Access All Areas",
 "Accor Group",
 "Ad Age",
@@ -373,6 +374,7 @@
 "Al Jazeera",
 "AlleyWatch",
 "Allwyn UK",
+"Alphr",
 "Alternate Reality Gaming Network",
 "Amazon Web Services (AWS)",
 "American Osteopathic Association | AOA",
@@ -389,6 +391,7 @@
 "Artvoice",
 "Asia Food Journal",
 "Asia Society",
+"Asian Trader",
 "Aston Martin Aramco Formula One Team",
 "Athletech News",
 "Atlantic Coast Conference",
@@ -538,11 +541,13 @@
 "Casting Networks",
 "Cebu Daily News",
 "Central Michigan University",
+"Chain Drug Review",
 "Chain Store Age",
 "Channel 4",
 "Charleston Gazette-Mail",
 "Chief Marketer",
 "Children's Hospital Association",
+"Chino Valley Champion",
 "Chipotle",
 "Chortle",
 "Cisco Blogs",
@@ -595,6 +600,7 @@
 "Customer Experience Dive",
 "Cybernews",
 "Cynopsis",
+"Cyprus Mail",
 "D&AD",
 "D&AD Online Learning",
 "DAMAN Magazine",
@@ -610,6 +616,7 @@
 "Daily Meal",
 "Dan’s Papers",
 "Dao Insights",
+"Darden Report",
 "Davis+Gilbert LLP",
 "Dawn",
 "DayakDaily",
@@ -797,6 +804,7 @@
 "Happi | Household And Personal Products Industry",
 "Happy Gamer",
 "Harper's Bazaar India",
+"Harper's Bazaar Singapore",
 "HarrisX",
 "Harvard Business Review",
 "Haute Living",
@@ -826,7 +834,6 @@
 "Hotelier India",
 "House of Heat°",
 "HousingWire",
-"Houston Public Media",
 "Huawei Central",
 "Hubbis",
 "Huddle Up | Joe Pompliano",
@@ -901,6 +908,7 @@
 "KamCity",
 "Kansas City Roos",
 "Kantar",
+"Keurig Dr Pepper",
 "Kicker 102.5",
 "Kiosk Marketplace",
 "Kitsap Sun",
@@ -1108,6 +1116,7 @@
 "PR Week UK",
 "PRINT Magazine",
 "PRLog",
+"PROFI Werkstatt",
 "PRWeek",
 "PUMA SE",
 "PVH",
@@ -1352,6 +1361,7 @@
 "The American Bazaar",
 "The Apple Post",
 "The Atlanta Journal-Constitution",
+"The Atlantic",
 "The Australian",
 "The Avenue Mail",
 "The B1M",
@@ -1463,6 +1473,7 @@
 "TheDesk.net",
 "TheIndustry.beauty",
 "TheIndustry.fashion",
+"TheNewsMarket",
 "ThePrint",
 "TheTravel",
 "TheWire.in",
@@ -1599,6 +1610,7 @@
 "afaqs! events",
 "aleteia.org",
 "autoevolution",
+"bandt.com.au",
 "blog.google",
 "blog.youtube",
 "bmwblog",
@@ -1715,6 +1727,7 @@
 "yespress.io",
 "Škoda Storyboard",
 "資生堂 企業情報",
+"디자인 나침반",
 "아시아경제"
 ],
 "UI": [
@@ -2122,11 +2135,13 @@
 "Startup Stash",
 "Startup Story",
 "StateScoop",
+"Steady",
 "Storyboard18",
 "Synopsys",
 "THISDAYLIVE",
 "TODAY.com",
 "TV Obsessive",
+"TVREV",
 "TalentSprint",
 "Tata Elxsi",
 "Tearsheet",
@@ -2140,6 +2155,7 @@
 "Techgenyz",
 "Technobezz",
 "Technology Org",
+"Techzine Global",
 "Televisual",
 "Tempo.co English",
 "TestingCatalog AI News",
@@ -2494,6 +2510,7 @@
 "Creative Moment",
 "Creative Salon",
 "Crowell & Moring LLP",
+"Customer Experience Dive",
 "CustomerThink",
 "Daily FT",
 "Daily Mail",
@@ -2854,7 +2871,6 @@
 "Snowflake",
 "Social Life Magazine",
 "Social Media Examiner",
-"Social Media Today",
 "Social Media Today | News",
 "Social Samosa",
 "Solutions Review",
@@ -2917,6 +2933,7 @@
 "The Ken",
 "The Korea Herald",
 "The Korea Times",
+"The Lane Report",
 "The Logic",
 "The Luxury Editor",
 "The Manila Times",
@@ -3804,6 +3821,7 @@
 "JAXA 宇宙科学研究所",
 "JLR Corporate Website",
 "JSTOR Daily",
+"Jacksonville Jaguars",
 "Jamaica Information Service",
 "Jamaicans.com",
 "Jewish Telegraphic Agency",
@@ -3816,6 +3834,7 @@
 "KED Global",
 "KOAT",
 "KQED",
+"KS95 94.5",
 "Kansas City Star",
 "Kansas Reflector",
 "Kantar",
@@ -3998,6 +4017,7 @@
 "National Environmental Satellite, Data, and Information Service (.gov)",
 "National Indigenous Times",
 "National Taxpayers Union",
+"NationalWorld",
 "Nation’s Restaurant News",
 "Nerdist",
 "Net Influencer",
@@ -4149,6 +4169,7 @@
 "Raconteur",
 "Radio Today",
 "Rapid7",
+"Ravens Wire",
 "Raw Story",
 "Reader's Digest",
 "Realscreen",
@@ -4420,7 +4441,6 @@
 "The Pennsylvania State University",
 "The Portland Tribune",
 "The Progressive Aspect",
-"The Quantum Insider",
 "The Real Deal",
 "The Regulatory Review",
 "The Reykjavík Grapevine",
@@ -4506,6 +4526,7 @@
 "UN News",
 "UNICEF",
 "UNILAD",
+"UNITED24 Media",
 "UNRWA",
 "US Forest Service (.gov)",
 "USA Today",
@@ -4600,6 +4621,7 @@
 "Women Love Tech",
 "Woods Hole Oceanographic Institution",
 "World Architecture Community",
+"World Business Outlook",
 "World Economic Forum",
 "World Socialist Web Site",
 "World of Warcraft",
@@ -4633,7 +4655,6 @@
 "blog.google",
 "blue News",
 "bmwblog",
-"crn.com",
 "demandgenreport.com",
 "detpress.com",
 "domain-b.com",
