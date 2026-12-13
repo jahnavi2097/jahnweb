@@ -1,106 +1,106 @@
 {
-"updated": "2026-12-12",
-"total": 70587,
-"images": 18924,
+"updated": "2026-12-13",
+"total": 71001,
+"images": 19042,
 "shards": {
 "2026-12": {
-"img": 2726,
-"txt": 2202
+"img": 2844,
+"txt": 2257
 },
 "2026-11": {
 "img": 2035,
-"txt": 2277
+"txt": 2303
 },
 "2026-10": {
 "img": 1490,
-"txt": 1771
+"txt": 1782
 },
 "2026-09": {
 "img": 1197,
-"txt": 1749
+"txt": 1770
 },
 "2026-08": {
 "img": 1007,
-"txt": 1277
+"txt": 1294
 },
 "2026-07": {
 "img": 956,
-"txt": 1500
+"txt": 1524
 },
 "2026-06": {
 "img": 901,
-"txt": 1826
+"txt": 1834
 },
 "2026-05": {
 "img": 796,
-"txt": 1580
+"txt": 1590
 },
 "2026-04": {
 "img": 811,
-"txt": 1491
+"txt": 1498
 },
 "2026-03": {
 "img": 552,
-"txt": 1560
+"txt": 1569
 },
 "2026-02": {
 "img": 450,
-"txt": 1449
+"txt": 1454
 },
 "2026-01": {
 "img": 349,
-"txt": 1317
+"txt": 1324
 },
 "2025": {
 "img": 2791,
-"txt": 5388
+"txt": 5401
 },
 "2024": {
 "img": 950,
-"txt": 4804
+"txt": 4810
 },
 "2023": {
-"txt": 4554,
+"txt": 4562,
 "img": 402
 },
 "2022": {
-"txt": 4516,
+"txt": 4521,
 "img": 440
 },
 "2021": {
 "img": 240,
-"txt": 4092
+"txt": 4096
 },
 "2020": {
-"txt": 3106,
+"txt": 3111,
 "img": 126
 },
 "2019": {
-"txt": 2982,
+"txt": 2986,
 "img": 99
 },
 "2018": {
-"txt": 632,
+"txt": 643,
 "img": 114
 },
 "2017": {
-"txt": 690,
+"txt": 702,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 300
+"txt": 309
 },
 "2015": {
-"txt": 203,
+"txt": 210,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 178
+"txt": 182
 },
 "2013": {
-"txt": 87,
+"txt": 94,
 "img": 13
 },
 "2012": {
@@ -109,7 +109,7 @@
 },
 "2011": {
 "img": 30,
-"txt": 29
+"txt": 30
 },
 "0000": {
 "img": 10,
@@ -436,6 +436,7 @@
 "Bell Media",
 "BellaNaija",
 "Bergen Record",
+"Berks Weekly",
 "Bernews",
 "BevNET.com",
 "Beverage Industry",
@@ -512,6 +513,7 @@
 "CX Network",
 "CXO Digitalpulse",
 "Caesars Entertainment",
+"Caixin Global",
 "CalMatters",
 "Calgary Herald",
 "California Apparel News",
@@ -635,7 +637,6 @@
 "DesignRush",
 "DesignWanted",
 "Designboom",
-"Designers Today",
 "Detroit Free Press",
 "Dexigner",
 "Dezeen",
@@ -694,6 +695,7 @@
 "Esports Insider",
 "Esquire",
 "EssilorLuxottica",
+"Euronews",
 "Euronews.com",
 "European Sponsorship Association",
 "Event Industry News",
@@ -767,6 +769,7 @@
 "Frontiers",
 "Fruitnet",
 "Full Fact",
+"Furniture Today",
 "Futurism",
 "G2 Learn Hub",
 "GMA Network",
@@ -1047,6 +1050,7 @@
 "NUFFOODS Spectrum ASIA",
 "NYLON",
 "Nairametrics",
+"Nasdaq",
 "National Housing Federation",
 "Nation’s Restaurant News",
 "Nature",
@@ -1091,6 +1095,7 @@
 "ORF Middle East",
 "Observer",
 "Observer Online",
+"Off Road Xtreme",
 "OfficeChai",
 "Old Gold & Black",
 "One Mile at a Time",
@@ -1139,6 +1144,7 @@
 "Passionate In Marketing",
 "Patagonia",
 "Patch",
+"Pax News",
 "PaxEx.Aero",
 "PaymentsJournal",
 "Peloton",
@@ -1189,6 +1195,7 @@
 "Qatar Tribune",
 "Quartz",
 "RADII",
+"RELEVANT Magazine",
 "RETAILBOSS | Substack",
 "RISMedia",
 "RSU by PriceLabs",
@@ -1624,16 +1631,19 @@
 "dzinr",
 "e.l.f. Beauty",
 "eMarketer",
+"ecommercenews.com.au",
 "entrepreneur.com",
 "evo India",
 "finance.biggo.com",
 "foodmarket.com",
 "fox56.com",
+"freeyork",
 "fremantlefc.com.au",
 "futuristsspeakers.com",
 "gildancorp.com",
 "glossy.co",
 "go.sevenfifty.com",
+"gosee.news",
 "graziamagazine.com",
 "https://marketingreport.one/",
 "https://moto-perpetuo.com/",
@@ -1647,6 +1657,7 @@
 "iHeartMedia, Inc.",
 "idealog.co.nz",
 "ifsa.aero",
+"inc.com",
 "insider.co.uk",
 "jewelleryworld.net.au",
 "kbbreview",
@@ -1731,7 +1742,7 @@
 "아시아경제"
 ],
 "UI": [
-"24-7 Press Release",
+"24-7PressRelease.com",
 "2U",
 "9to5Google",
 "9to5Linux",
@@ -2048,7 +2059,6 @@
 "Nieman Journalism Lab",
 "Nigerian NewsDirect",
 "Nokiamob",
-"Nokiapoweruser",
 "Notebookcheck",
 "OS X Daily",
 "OfficeChai",
@@ -2275,6 +2285,7 @@
 "en.ain.ua",
 "eu.36kr.com",
 "explainx.ai",
+"finance.biggo.com",
 "hrsea.economictimes.indiatimes.com",
 "https://microsoft.design/",
 "htxt.africa",
@@ -2450,6 +2461,7 @@
 "Buzzincontent",
 "CBC",
 "CBT News",
+"CEE Legal Matters",
 "CEOWORLD magazine",
 "CG Channel",
 "CIDRAP",
@@ -2591,10 +2603,12 @@
 "Fred Minnick",
 "Frontiers",
 "Future Startup",
+"G2 Learn Hub",
 "GLAAD",
 "GMA Network",
 "GOV.UK",
 "GW Today",
+"Gartner",
 "GeekWire",
 "General Mills",
 "George W. Bush Presidential Center",
@@ -2742,6 +2756,7 @@
 "Motor Illustrated",
 "Motor Trader",
 "Motor1.com",
+"MrWeb",
 "Mumbrella",
 "MyJoyOnline",
 "NIQ",
@@ -3049,6 +3064,7 @@
 "hyundai.news",
 "iClarified",
 "iPhone in Canada",
+"idealog.co.nz",
 "kaohoon international",
 "lesothotribune.co.ls",
 "marketech apac",
@@ -3410,6 +3426,7 @@
 "CommBank",
 "Commercial Observer",
 "Common Edge",
+"Community Impact",
 "Community Impact Newspaper",
 "Competitive Enterprise Institute",
 "CompleteCar.ie",
@@ -3529,6 +3546,7 @@
 "E! News",
 "E&E News by POLITICO",
 "E-Commerce Times",
+"EBU",
 "EDP24",
 "EL PAÍS English",
 "ELLE",
@@ -4219,6 +4237,7 @@
 "SHOUTOUT MIAMI",
 "SILive.com",
 "SKNIS",
+"SMBtech",
 "SMH.com.au",
 "SOCRadar",
 "STAT",
