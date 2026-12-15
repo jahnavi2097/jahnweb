@@ -9,7 +9,7 @@
 <meta property="og:description" content="Type a word. The archive answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cabin+Sketch:wght@700&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 /* artifact-and-fiction 2.0 (always lowercase)
    The object is the hero; the interface is white space, one search field and Wikipedia's own figure frames.
@@ -161,63 +161,68 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #toast{z-index:60}
 
 /* ---------- Webster's leaf ---------- */
-#leaf{position:fixed;left:16px;top:104px;bottom:20px;width:344px;z-index:19;display:flex;flex-direction:column;animation:leafIn .4s cubic-bezier(.2,.8,.2,1)}
+#leaf{position:fixed;left:16px;top:104px;width:284px;max-height:min(460px,calc(100vh - 200px));z-index:19;display:flex;flex-direction:column;animation:leafIn .4s cubic-bezier(.2,.8,.2,1)}
 #leaf[hidden],#leafTab[hidden]{display:none}
 @keyframes leafIn{from{opacity:0;transform:translateX(-14px)}}
 #leaf .lfr{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);padding:4px;box-shadow:0 14px 44px -14px rgba(0,0,0,.2)}
-.lhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 7px 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.lhd button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.lhd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 5px 8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.lhd button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
 .lhd button:hover{background:#f1f2f3;color:var(--ink)}
 .lhd button:focus-visible,#leafTab:focus-visible,.lc:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.lbody{position:relative;flex:1;min-height:0;overflow:auto;background:var(--frame);border:1px solid #eaecf0;padding:0 20px 22px;overscroll-behavior:contain;scrollbar-width:thin}
-.lhead{position:sticky;top:0;z-index:1;background:var(--frame);padding:18px 0 14px;border-bottom:1px solid var(--line)}
-.lw{font:400 54px/.95 var(--serif);margin:0;overflow-wrap:anywhere;letter-spacing:-.01em}
-.lsum{margin:7px 0 16px;font-size:13px;color:var(--mute)}
+.lbody{position:relative;flex:1;min-height:0;overflow:auto;background:var(--frame);border:1px solid #eaecf0;padding:0 14px 16px;overscroll-behavior:contain;scrollbar-width:thin}
+.lhead{position:sticky;top:0;z-index:1;background:var(--frame);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.lw{font:400 34px/.95 var(--serif);margin:0;overflow-wrap:anywhere;letter-spacing:-.01em}
+.lsum{margin:4px 0 10px;font-size:12px;color:var(--mute)}
 .lmap{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .lg{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 auto}
-.lbars{display:flex;align-items:flex-end;gap:2px;height:54px}
+.lbars{display:flex;align-items:flex-end;gap:2px;height:32px}
 .lg small{font-size:11px;color:var(--mute);white-space:nowrap}
-.lc{flex:0 1 14px;min-width:3px;height:var(--h);background:var(--ink);position:relative;border-radius:1px;transition:background .15s}
+.lc{flex:0 1 10px;min-width:3px;height:var(--h);background:var(--ink);position:relative;border-radius:1px;transition:background .15s}
 .lc.ob{background:repeating-linear-gradient(135deg,#a2a9b1 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px #a2a9b1}
 .lc i{position:absolute;left:50%;top:-9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--link)}
 .lc:hover,.lc.on{background:var(--link)}
 .lc.ob:hover,.lc.ob.on{background:repeating-linear-gradient(135deg,var(--link) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--link)}
-.lleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mute)}
+.lleg{display:flex;flex-wrap:wrap;gap:2px 12px;margin:8px 0 0;padding:0;list-style:none;font-size:11px;color:var(--mute)}
 .lleg li{display:flex;align-items:center;gap:6px}
 .lleg i{display:inline-block;flex:none}
 .lleg .k1{width:5px;height:12px;background:var(--ink);border-radius:1px}
 .lleg .k2{width:7px;height:12px;background:repeating-linear-gradient(135deg,#a2a9b1 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px #a2a9b1}
 .lleg .k3{width:5px;height:5px;border-radius:50%;background:var(--link)}
-.le h3{margin:22px 0 2px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.le h3{margin:14px 0 0;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .le ol{list-style:none;margin:0;padding:0}
-.le li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:8px;padding:14px 0;border-bottom:1px solid #eaecf0;transition:background .25s}
+.le li{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:6px;padding:10px 0;border-bottom:1px solid #eaecf0;transition:background .25s}
 .le li.on{background:linear-gradient(90deg,rgba(51,102,204,.07),rgba(51,102,204,0) 80%)}
-.ln{font:italic 400 30px/.9 var(--serif);padding-top:1px}
+.ln{font:italic 400 21px/.95 var(--serif);padding-top:1px}
 .lt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 5px}
 .lt b{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .lt span{font-size:12px;line-height:1.5;padding:0 8px;border-radius:999px;background:#eaecf0;color:var(--mute)}
-.ld{margin:0;font-size:14px;line-height:1.5}
+.ld{margin:0;font-size:13px;line-height:1.45}
 .le li.ob .ld{color:var(--mute)}
-.le blockquote{margin:12px 0 2px;padding:1px 0 1px 14px;border-left:1px solid var(--ink)}
-.le blockquote p{margin:0;font:italic 400 19px/1.28 var(--serif)}
-.le cite{display:block;margin-top:5px;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.le blockquote{margin:8px 0 2px;padding:1px 0 1px 11px;border-left:1px solid var(--ink)}
+.le blockquote p{margin:0;font:italic 400 16px/1.25 var(--serif)}
+.le cite{display:block;margin-top:3px;font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .lp{margin-top:14px}
 .lp h4{margin:0 0 6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .lp dl{margin:0}
-.lp dt{font:italic 400 19px/1.2 var(--serif);margin-top:10px}
-.lp dd{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--ink)}
-.lsrc{margin:20px 0 0;font-size:12px;line-height:1.5;color:var(--mute)}
+.lp dt{font:italic 400 16px/1.2 var(--serif);margin-top:8px}
+.lp dd{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--ink)}
+.lsrc{margin:14px 0 0;font-size:11px;line-height:1.5;color:var(--mute)}
 .lsrc a{color:var(--link)}
 #leafTab{position:fixed;left:16px;top:104px;z-index:19}
+#wbBtn{height:40px;padding:0 18px 0 14px;gap:8px;border:0;border-radius:999px;color:#fbfbf8;background:#2b2e30 radial-gradient(circle at 20% 30%,rgba(255,255,255,.07) 0 1px,transparent 1.5px) 0 0/7px 7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 10px 24px -12px rgba(0,0,0,.45);font:700 19px/1 "Cabin Sketch",var(--serif);letter-spacing:.02em;text-shadow:0 0 1px rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
+#wbBtn:hover{transform:translateY(-1px) rotate(-1deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 14px 28px -12px rgba(0,0,0,.5)}
+#wbBtn svg{width:18px;height:18px;flex:none}
+#wbBtn[aria-expanded=true]{background-color:#202122}
+@media(max-width:640px){#wbBtn{height:36px;padding:0 13px;font-size:16px}#wbBtn svg{display:none}}
 #leafTab b{font:italic 400 17px/1 var(--serif)}
 #leafTab svg{width:14px;height:14px}
-@media(max-width:760px){#leaf{left:8px;right:8px;width:auto;top:66px;bottom:124px}.lw{font-size:42px}#leafTab{top:68px;left:12px}}
+@media(max-width:760px){#leaf{left:12px;width:min(284px,calc(100vw - 24px));top:66px;max-height:min(420px,calc(100vh - 210px))}#leafTab{top:68px;left:12px}}
 
 /* ---------- whiteboard ---------- */
 #wb{position:fixed;left:0;right:0;bottom:0;height:min(68vh,760px);z-index:40;display:flex;flex-direction:column;background:rgba(248,249,250,.94);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-top:1px solid var(--line);box-shadow:0 -28px 70px -40px rgba(0,0,0,.4);transform:translateY(102%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
 #wb.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .wbbar{display:flex;align-items:center;gap:14px;padding:10px 16px 8px;flex:none}
-.wbbar h2{margin:0;font:400 28px/1 var(--serif);white-space:nowrap}
+.wbbar h2{margin:0;font:700 26px/1 "Cabin Sketch",var(--serif);white-space:nowrap}
 .wbtools{display:flex;align-items:center;gap:4px;padding:5px;margin:0 auto;border-radius:999px;background:#fff;border:1px solid #dcdee1;box-shadow:0 10px 30px -18px rgba(0,0,0,.3);overflow-x:auto;scrollbar-width:none;max-width:100%}
 .wbtools::-webkit-scrollbar{display:none}
 .wbtools button{height:34px;padding:0 13px;border-radius:999px;font-size:13px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px}
@@ -326,7 +331,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 <div id="top">
   <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">10</b></button>
   <button class="chip" id="pinsBtn" type="button" aria-label="Show pinned fragments">Pinned <b id="pinN">0</b></button>
-  <button class="chip" id="wbBtn" type="button" aria-expanded="false" aria-controls="wb">Whiteboard</button>
+  <button class="chip" id="wbBtn" type="button" aria-expanded="false" aria-controls="wb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 15.5c2.5-1 4-4.5 6.5-4.5s2 3 4.5 2.5 2.5-4 2.5-6"/><path d="M13.5 3.5l3 3" opacity=".7"/></svg>whiteboard</button>
   <button class="chip" id="aboutBtn" type="button">About<span>&nbsp;this wall</span></button>
 </div>
 <aside id="leaf" aria-label="Webster's dictionary" hidden>
@@ -389,7 +394,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 </div>
 <section id="wb" aria-label="Whiteboard" aria-hidden="true">
   <div class="wbbar">
-    <h2>Whiteboard</h2>
+    <h2>whiteboard</h2>
     <div class="wbtools" role="toolbar" aria-label="Whiteboard tools">
       <button type="button" data-tool="move" aria-pressed="true" title="Select, move and resize">Move</button>
       <button type="button" data-tool="pen" aria-pressed="false" title="Draw with a marker">Marker</button>
@@ -404,6 +409,8 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <span class="sep"></span>
       <button type="button" id="wbUndo" disabled title="Undo (Ctrl or Cmd + Z)">Undo</button>
       <button type="button" id="wbClear" title="Remove everything from the whiteboard">Clear</button>
+      <span class="sep"></span>
+      <button type="button" id="wbJpg" title="Download the whiteboard as a JPG image">Save as JPG</button>
     </div>
     <button type="button" class="wbclose" id="wbClose" aria-label="Close the whiteboard"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><span>Close</span></button>
   </div>
@@ -1010,7 +1017,7 @@ const surf=$('#wbSurf'),inkEl=$('#wbInk'),itemsEl=$('#wbItems');
 const wbId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const wbSave=()=>{itemsEl.querySelectorAll('.wbi').forEach(el=>{const it=wbFind(el.dataset.id);if(it)it.h=el.offsetHeight});clearTimeout(wbSave.h);wbSave.h=setTimeout(()=>store.set('wb',wbS),300);paintWbMeta()};
 const wbSnap=()=>{wbUndo.push(JSON.stringify(wbS));if(wbUndo.length>50)wbUndo.shift();$('#wbUndo').disabled=false};
-const paintWbMeta=()=>{const empty=!wbS.items.length&&!wbS.strokes.length;$('#wbHint').hidden=!empty;$('#wbUndo').disabled=!wbUndo.length;$('#wbClear').disabled=empty};
+const paintWbMeta=()=>{const empty=!wbS.items.length&&!wbS.strokes.length;$('#wbHint').hidden=!empty;$('#wbUndo').disabled=!wbUndo.length;$('#wbClear').disabled=empty;if(!$('#wbJpg').dataset.busy)$('#wbJpg').disabled=empty};
 function wbFit(){const st=$('#wbStage').getBoundingClientRect();if(!st.width)return;const pad=innerWidth<760?10:24,s=Math.min((st.width-pad*2)/BW,(st.height-pad*2)/BH);surf.style.transform=`translate(${Math.round((st.width-BW*s)/2)}px,${Math.round((st.height-BH*s)/2)}px) scale(${s})`;surf.dataset.s=s}
 const wbPt=e=>{const r=surf.getBoundingClientRect(),s=+surf.dataset.s||1;return {x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s}};
 const pathD=p=>{if(p.length<2)return `M${p[0][0]} ${p[0][1]}h.1`;let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){d+=`Q${p[i][0]} ${p[i][1]} ${(p[i][0]+p[i+1][0])/2} ${(p[i][1]+p[i+1][1])/2}`}const l=p[p.length-1];return d+`L${l[0]} ${l[1]}`};
@@ -1080,7 +1087,7 @@ surf.addEventListener('pointerdown',e=>{
     const ce=e.target.closest('[contenteditable]');if(ce&&wbSel===it.id)return;
     e.preventDefault();if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();
     wbAct={type:'move',it,el:ie,sx:p.x,sy:p.y,ox:it.x,oy:it.y,moved:false,ce};surf.setPointerCapture(e.pointerId);return}
-  if(wbTool==='text'){e.preventDefault();const o=wbPlace({type:'text',x:Math.round(p.x-8),y:Math.round(p.y-30),w:520,c:wbInk,t:''});setTimeout(()=>focusEnd(itemsEl.querySelector(`[data-id="${o.id}"] .wbt`)),0);return}
+  if(wbTool==='text'){e.preventDefault();const o=wbPlace({type:'text',x:Math.round(Math.max(20,Math.min(p.x-8,BW-540))),y:Math.round(Math.max(10,Math.min(p.y-30,BH-70))),w:520,c:wbInk,t:''});const te=itemsEl.querySelector(`[data-id="${o.id}"] .wbt`);focusEnd(te);setTimeout(()=>{if(document.activeElement!==te)focusEnd(te)},0);return}
   wbSelect(null);if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();
 });
 surf.addEventListener('pointermove',e=>{if(!wbAct)return;const p=wbPt(e);
@@ -1120,6 +1127,14 @@ function wbOver(e,f){const g=$('#wbGhost'),inside=wbInside(e);$('#wbStage').clas
 function wbDropAt(e,f){const inside=wbInside(e);$('#wbGhost').style.display='none';$('#wbGhost').dataset.id='';$('#wbStage').classList.remove('drop');if(!inside)return false;
   const p=wbPt(e);setTool('move');wbAddFrag(f.it,Math.max(60,Math.min(BW-60,p.x)),Math.max(60,Math.min(BH-60,p.y)));toast('Added to the whiteboard.');return true}
 setTool('move');paintWbMeta();
+const WB_PH='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGN49eYDAAWKAsd3eQxwAAAAAElFTkSuQmCC';
+$('#wbJpg').onclick=async()=>{const b=$('#wbJpg');if(b.dataset.busy)return;b.dataset.busy='1';b.disabled=true;b.textContent='Saving…';
+  wbSelect(null);toggleTray(false);if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();
+  try{const h=await import('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm');
+    const url=await h.toJpeg(surf,{quality:.92,backgroundColor:'#ffffff',width:BW,height:BH,pixelRatio:2,cacheBust:false,imagePlaceholder:WB_PH,style:{transform:'none',left:'0',top:'0',boxShadow:'none'},filter:n=>!(n.classList&&(n.classList.contains('wbx')||n.classList.contains('wbr')))&&n.id!=='wbHint'});
+    const a=document.createElement('a');a.href=url;a.download=`whiteboard-${new Date().toISOString().slice(0,10)}.jpg`;document.body.appendChild(a);a.click();a.remove();toast('Saved as a JPG.')}
+  catch(e){toast('The image could not be made. Try again in a moment.',3400)}
+  finally{delete b.dataset.busy;b.textContent='Save as JPG';paintWbMeta()}};
 
 /* ---------- start ---------- */
 $('#srcN').textContent=SOURCES.filter(x=>x.on).length;
