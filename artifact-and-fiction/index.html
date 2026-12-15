@@ -209,11 +209,19 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .lsrc{margin:14px 0 0;font-size:11px;line-height:1.5;color:var(--mute)}
 .lsrc a{color:var(--link)}
 #leafTab{position:fixed;left:16px;top:104px;z-index:19}
-#wbBtn{padding:0 16px 0 13px;gap:7px;color:#2e2f31;font:400 21px/1 "Patrick Hand",var(--serif);letter-spacing:.01em;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+#dock #wbBtn{height:38px;padding:0 16px 0 13px;display:inline-flex;align-items:center;gap:7px;border:1px solid #c8ccd1;background:#fff;color:#2e2f31;font:400 21px/1 "Patrick Hand",var(--serif);letter-spacing:.01em;box-shadow:0 4px 12px -8px rgba(0,0,0,.3)}
+#dock #wbBtn:hover{border-color:#72777d;background:#fff}
+#dock #wbBtn[aria-expanded=true]{border-color:var(--ink)}
 #wbBtn .t,#wbBtn svg{filter:url(#charcoal)}
 #wbBtn svg{width:17px;height:17px;flex:none}
-#wbBtn[aria-expanded=true]{border-color:#72777d}
-@media(max-width:640px){#wbBtn{font-size:18px;padding:0 12px}#wbBtn svg{display:none}#top #wbBtn .t{display:inline}}
+@media(max-width:640px){#dock #wbBtn{order:-1;font-size:19px;padding:0 13px}#dock #wbBtn svg{display:none}}
+#wbSaveMenu{position:fixed;z-index:46;min-width:230px;background:#fff;border:1px solid var(--line);padding:4px;box-shadow:0 18px 44px -18px rgba(0,0,0,.28);animation:fade .15s ease}
+#wbSaveMenu[hidden]{display:none}
+#wbSaveMenu .in{background:var(--frame);border:1px solid #eaecf0;padding:4px;display:grid;gap:2px}
+#wbSaveMenu button{display:grid;gap:2px;text-align:left;padding:9px 12px;border-radius:2px;font-size:13px}
+#wbSaveMenu button:hover,#wbSaveMenu button:focus-visible{background:#fff;outline:0;box-shadow:inset 0 0 0 1px #c8ccd1}
+#wbSaveMenu small{font-size:12px;color:var(--mute)}
+.wbtools #wbSave svg{width:10px;height:10px}
 #leafTab b{font:italic 400 17px/1 var(--serif)}
 #leafTab svg{width:14px;height:14px}
 @media(max-width:760px){#leaf{left:12px;width:min(284px,calc(100vw - 24px));top:66px;max-height:min(420px,calc(100vh - 210px))}#leafTab{top:68px;left:12px}}
@@ -247,6 +255,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #wbHint[hidden]{display:none}
 .wbi{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 50%}
 .wbi.sel{outline:2px dashed var(--link);outline-offset:8px}
+.wbi.ease{transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
 .wbx,.wbr{display:none;position:absolute;z-index:3;background:#fff;border-radius:50%}
 .wbx{right:-26px;top:-26px;width:40px;height:40px;border:1px solid #c8ccd1;font-size:24px;line-height:1;place-items:center;color:var(--ink);box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
 .wbr{right:-16px;bottom:-16px;width:26px;height:26px;border:2.5px solid var(--link);cursor:nwse-resize}
@@ -331,7 +340,6 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 <div id="top">
   <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">10</b></button>
   <button class="chip" id="pinsBtn" type="button" aria-label="Show pinned fragments">Pinned <b id="pinN">0</b></button>
-  <button class="chip" id="wbBtn" type="button" aria-expanded="false" aria-controls="wb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 15.5c2.5-1 4-4.5 6.5-4.5s2 3 4.5 2.5 2.5-4 2.5-6"/><path d="M13.5 3.5l3 3" opacity=".7"/></svg><span class="t">whiteboard</span></button>
   <button class="chip" id="aboutBtn" type="button">About<span>&nbsp;this wall</span></button>
 </div>
 <aside id="leaf" aria-label="Webster's dictionary" hidden>
@@ -347,6 +355,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <button id="surprise" type="button" title="Search a random word from the archive">Surprise me</button>
   <button id="borges" type="button" title="Regroup the wall into new, slightly absurd categories">Shuffle the categories</button>
   <button id="tidy" type="button" title="Line everything up in rows, most relevant first">Line up</button>
+  <button id="wbBtn" type="button" aria-expanded="false" aria-controls="wb" title="Open the whiteboard to collect, draw and write"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 15.5c2.5-1 4-4.5 6.5-4.5s2 3 4.5 2.5 2.5-4 2.5-6"/><path d="M13.5 3.5l3 3" opacity=".7"/></svg><span class="t">whiteboard</span></button>
   <span class="sep"></span>
   <button class="ic" id="zo" type="button" aria-label="Zoom out">−</button>
   <button class="ic" id="zi" type="button" aria-label="Zoom in">+</button>
@@ -407,10 +416,12 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <button type="button" data-tool="erase" aria-pressed="false" title="Rub out marker lines">Eraser</button>
       <button type="button" id="wbStk" aria-pressed="false" title="Archive marks, doodles, paper scraps and emoji">Stickers</button>
       <span class="sep"></span>
+      <button type="button" id="wbTidy" title="Arrange everything on the whiteboard in neat rows">Line up</button>
+      <span class="sep"></span>
       <button type="button" id="wbUndo" disabled title="Undo (Ctrl or Cmd + Z)">Undo</button>
       <button type="button" id="wbClear" title="Remove everything from the whiteboard">Clear</button>
       <span class="sep"></span>
-      <button type="button" id="wbJpg" title="Download the whiteboard as a JPG image">Save as JPG</button>
+      <button type="button" id="wbSave" aria-haspopup="menu" aria-expanded="false" aria-controls="wbSaveMenu" title="Download the whiteboard as an image">Save <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
     </div>
     <button type="button" class="wbclose" id="wbClose" aria-label="Close the whiteboard"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><span>Close</span></button>
   </div>
@@ -423,6 +434,10 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <div id="wbTray" hidden><div class="in"></div></div>
   </div>
 </section>
+<div id="wbSaveMenu" role="menu" aria-label="Save the whiteboard" hidden><div class="in">
+  <button type="button" role="menuitem" data-fmt="jpg"><span>Save as JPG</span><small>Smaller file, good for sharing</small></button>
+  <button type="button" role="menuitem" data-fmt="png"><span>Save as PNG</span><small>Sharpest quality</small></button>
+</div></div>
 <div id="wbGhost" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="charcoal" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feComponentTransfer in="n" result="g"><feFuncA type="discrete" tableValues="1 1 0.75 1 0.85"/></feComponentTransfer><feComposite in="d" in2="g" operator="in"/></filter></svg>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1018,7 +1033,7 @@ const surf=$('#wbSurf'),inkEl=$('#wbInk'),itemsEl=$('#wbItems');
 const wbId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const wbSave=()=>{itemsEl.querySelectorAll('.wbi').forEach(el=>{const it=wbFind(el.dataset.id);if(it)it.h=el.offsetHeight});clearTimeout(wbSave.h);wbSave.h=setTimeout(()=>store.set('wb',wbS),300);paintWbMeta()};
 const wbSnap=()=>{wbUndo.push(JSON.stringify(wbS));if(wbUndo.length>50)wbUndo.shift();$('#wbUndo').disabled=false};
-const paintWbMeta=()=>{const empty=!wbS.items.length&&!wbS.strokes.length;$('#wbHint').hidden=!empty;$('#wbUndo').disabled=!wbUndo.length;$('#wbClear').disabled=empty;if(!$('#wbJpg').dataset.busy)$('#wbJpg').disabled=empty};
+const paintWbMeta=()=>{const empty=!wbS.items.length&&!wbS.strokes.length;$('#wbHint').hidden=!empty;$('#wbUndo').disabled=!wbUndo.length;$('#wbClear').disabled=empty;$('#wbTidy').disabled=!wbS.items.length;if(!$('#wbSave').dataset.busy)$('#wbSave').disabled=empty};
 function wbFit(){const st=$('#wbStage').getBoundingClientRect();if(!st.width)return;const pad=innerWidth<760?10:24,s=Math.min((st.width-pad*2)/BW,(st.height-pad*2)/BH);surf.style.transform=`translate(${Math.round((st.width-BW*s)/2)}px,${Math.round((st.height-BH*s)/2)}px) scale(${s})`;surf.dataset.s=s}
 const wbPt=e=>{const r=surf.getBoundingClientRect(),s=+surf.dataset.s||1;return {x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s}};
 const pathD=p=>{if(p.length<2)return `M${p[0][0]} ${p[0][1]}h.1`;let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){d+=`Q${p[i][0]} ${p[i][1]} ${(p[i][0]+p[i+1][0])/2} ${(p[i][1]+p[i+1][1])/2}`}const l=p[p.length-1];return d+`L${l[0]} ${l[1]}`};
@@ -1057,8 +1072,22 @@ $('.wbtools').addEventListener('click',e=>{const b=e.target.closest('button');if
   else if(b.id==='wbThick'){wbThick=!wbThick;b.setAttribute('aria-pressed',String(wbThick));b.title=wbThick?'Thick marker':'Fine marker';b.querySelector('i').style.height=wbThick?'7px':'2.5px';if(wbTool!=='pen')setTool('pen')}
   else if(b.id==='wbStk')toggleTray();
   else if(b.id==='wbUndo')wbDoUndo();
+  else if(b.id==='wbTidy')wbLineUp();
   else if(b.id==='wbClear'){if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='Clear everything?';clearTimeout(b.h);b.h=setTimeout(()=>{b.classList.remove('warn');b.textContent='Clear'},3000);return}
     clearTimeout(b.h);b.classList.remove('warn');b.textContent='Clear';wbSnap();wbS={strokes:[],items:[]};wbSel=null;wbRender();drawInk();wbSave();toast('Whiteboard cleared. Undo brings it back.')}});
+function wbLineUp(){if(!wbS.items.length)return;wbSnap();wbSelect(null);
+  const order={frag:0,text:1,st:2,emoji:3},its=wbS.items.slice().sort((a,b)=>(order[a.type]-order[b.type])||(a.type==='st'&&b.type==='st'?(STK[a.s]?.g||'').localeCompare(STK[b.s]?.g||''):0)||(a.z-b.z));
+  const els=new Map([...itemsEl.querySelectorAll('.wbi')].map(el=>[el.dataset.id,el]));
+  its.forEach(it=>{const el=els.get(it.id);if(el){el.style.transform='none'}});
+  const hOf=it=>{const el=els.get(it.id);return el?el.offsetHeight:it.w*.7};
+  const M=60,G=36;let k=1,rows;
+  for(let tries=0;tries<12;tries++){rows=[];let x=M,row=[],rh=0,y=M;
+    its.forEach(it=>{const w=Math.round(it.w*k),h=hOf(it)*k;if(row.length&&x+w>BW-M){rows.push({row,rh,y});y+=rh+G;x=M;row=[];rh=0}row.push({it,x,w});x+=w+G;rh=Math.max(rh,h)});
+    if(row.length)rows.push({row,rh,y});const last=rows[rows.length-1];if(last.y+last.rh<=BH-M||k<.35)break;k*=.88}
+  rows.forEach(({row,rh,y})=>{const used=row[row.length-1].x+row[row.length-1].w-M,off=Math.round((BW-2*M-used)/2);
+    row.forEach(({it,x,w})=>{it.x=x+off;it.w=w;it.r=0;const h=hOf(it)*k;it.y=Math.round(y+(rh-h)/2)})});
+  its.forEach((it,i)=>{it.z=i+1;const el=els.get(it.id);if(!el)return;el.classList.add('ease');el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=it.w+'px';el.style.zIndex=it.z;el.style.transform='rotate(0deg)';if(it.type==='emoji')el.firstElementChild.style.fontSize=Math.round(it.w*.86)+'px'});
+  wbZ=its.length;setTimeout(()=>{itemsEl.querySelectorAll('.wbi.ease').forEach(el=>el.classList.remove('ease'));wbSave()},600);toast('Lined up. Undo puts everything back.')}
 function wbDoUndo(){const p=wbUndo.pop();if(!p)return;wbS=JSON.parse(p);wbSel=null;wbRender();drawInk();store.set('wb',wbS);paintWbMeta()}
 
 /* sticker tray */
@@ -1110,7 +1139,7 @@ itemsEl.addEventListener('focusout',e=>{const ie=e.target.closest('.wbi');if(!ie
 /* open and close */
 const wbIsOpen=()=>$('#wb').classList.contains('open');
 function wbOpen(on){$('#wb').classList.toggle('open',on);$('#wbBtn').setAttribute('aria-expanded',String(on));$('#wb').setAttribute('aria-hidden',String(!on));
-  if(on){wbRender();drawInk();requestAnimationFrame(wbFit);setTimeout(wbFit,520)}else{toggleTray(false);wbSelect(null)}}
+  if(on){wbRender();drawInk();requestAnimationFrame(wbFit);setTimeout(wbFit,520)}else{toggleTray(false);wbSelect(null);saveMenuOpen(false)}}
 $('#wbBtn').onclick=()=>wbOpen(!wbIsOpen());$('#wbClose').onclick=()=>{wbOpen(false);$('#wbBtn').focus()};
 new ResizeObserver(()=>{if(wbIsOpen())wbFit()}).observe($('#wbStage'));
 addEventListener('keydown',e=>{if(!wbIsOpen()||$('.ov.open'))return;const t=e.target,editing=t&&t.isContentEditable||t===$('#q');
@@ -1129,13 +1158,21 @@ function wbDropAt(e,f){const inside=wbInside(e);$('#wbGhost').style.display='non
   const p=wbPt(e);setTool('move');wbAddFrag(f.it,Math.max(60,Math.min(BW-60,p.x)),Math.max(60,Math.min(BH-60,p.y)));toast('Added to the whiteboard.');return true}
 setTool('move');paintWbMeta();
 const WB_PH='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGN49eYDAAWKAsd3eQxwAAAAAElFTkSuQmCC';
-$('#wbJpg').onclick=async()=>{const b=$('#wbJpg');if(b.dataset.busy)return;b.dataset.busy='1';b.disabled=true;b.textContent='Saving…';
+const saveBtn=$('#wbSave'),saveMenu=$('#wbSaveMenu');
+function saveMenuOpen(on){saveMenu.hidden=!on;saveBtn.setAttribute('aria-expanded',String(on));if(on){const r=saveBtn.getBoundingClientRect();saveMenu.style.left=Math.max(8,Math.min(innerWidth-saveMenu.offsetWidth-8,r.right-saveMenu.offsetWidth))+'px';saveMenu.style.top=(r.bottom+8)+'px';saveMenu.querySelector('button').focus()}}
+saveBtn.onclick=e=>{e.stopPropagation();saveMenuOpen(saveMenu.hidden)};
+document.addEventListener('pointerdown',e=>{if(!saveMenu.hidden&&!e.target.closest('#wbSaveMenu,#wbSave'))saveMenuOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!saveMenu.hidden){e.stopImmediatePropagation();saveMenuOpen(false);saveBtn.focus()}},true);
+saveMenu.addEventListener('click',e=>{const m=e.target.closest('[data-fmt]');if(m){saveMenuOpen(false);wbExport(m.dataset.fmt)}});
+async function wbExport(fmt){const b=saveBtn;if(b.dataset.busy)return;b.dataset.busy='1';b.disabled=true;const html=b.innerHTML;b.textContent='Saving…';
   wbSelect(null);toggleTray(false);if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();
   try{const h=await import('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/+esm');
-    const url=await h.toJpeg(surf,{quality:.92,backgroundColor:'#ffffff',width:BW,height:BH,pixelRatio:2,cacheBust:false,imagePlaceholder:WB_PH,style:{transform:'none',left:'0',top:'0',boxShadow:'none'},filter:n=>!(n.classList&&(n.classList.contains('wbx')||n.classList.contains('wbr')))&&n.id!=='wbHint'});
-    const a=document.createElement('a');a.href=url;a.download=`whiteboard-${new Date().toISOString().slice(0,10)}.jpg`;document.body.appendChild(a);a.click();a.remove();toast('Saved as a JPG.')}
+    const o={backgroundColor:'#ffffff',width:BW,height:BH,pixelRatio:2,cacheBust:false,imagePlaceholder:WB_PH,style:{transform:'none',left:'0',top:'0',boxShadow:'none'},filter:n=>!(n.classList&&(n.classList.contains('wbx')||n.classList.contains('wbr')))&&n.id!=='wbHint'};
+    const url=fmt==='png'?await h.toPng(surf,o):await h.toJpeg(surf,Object.assign({quality:.92},o));
+    const a=document.createElement('a');a.href=url;a.download=`whiteboard-${new Date().toISOString().slice(0,10)}.${fmt}`;document.body.appendChild(a);a.click();a.remove();toast(`Saved as a ${fmt.toUpperCase()}.`)}
   catch(e){toast('The image could not be made. Try again in a moment.',3400)}
-  finally{delete b.dataset.busy;b.textContent='Save as JPG';paintWbMeta()}};
+  finally{delete b.dataset.busy;b.innerHTML=html;paintWbMeta()}}
+
 
 /* ---------- start ---------- */
 $('#srcN').textContent=SOURCES.filter(x=>x.on).length;
