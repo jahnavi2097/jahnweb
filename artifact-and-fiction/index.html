@@ -9,7 +9,7 @@
 <meta property="og:description" content="Type a word. The archive answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Cabin+Sketch:wght@700&display=swap" rel="stylesheet" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 /* artifact-and-fiction 2.0 (always lowercase)
    The object is the hero; the interface is white space, one search field and Wikipedia's own figure frames.
@@ -209,11 +209,11 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .lsrc{margin:14px 0 0;font-size:11px;line-height:1.5;color:var(--mute)}
 .lsrc a{color:var(--link)}
 #leafTab{position:fixed;left:16px;top:104px;z-index:19}
-#wbBtn{height:40px;padding:0 18px 0 14px;gap:8px;border:0;border-radius:999px;color:#fbfbf8;background:#2b2e30 radial-gradient(circle at 20% 30%,rgba(255,255,255,.07) 0 1px,transparent 1.5px) 0 0/7px 7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 10px 24px -12px rgba(0,0,0,.45);font:700 19px/1 "Cabin Sketch",var(--serif);letter-spacing:.02em;text-shadow:0 0 1px rgba(255,255,255,.5);transition:transform .15s,box-shadow .15s}
-#wbBtn:hover{transform:translateY(-1px) rotate(-1deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 14px 28px -12px rgba(0,0,0,.5)}
-#wbBtn svg{width:18px;height:18px;flex:none}
-#wbBtn[aria-expanded=true]{background-color:#202122}
-@media(max-width:640px){#wbBtn{height:36px;padding:0 13px;font-size:16px}#wbBtn svg{display:none}}
+#wbBtn{padding:0 16px 0 13px;gap:7px;color:#2e2f31;font:600 24px/1 "Caveat",var(--serif);letter-spacing:.01em;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+#wbBtn .t,#wbBtn svg{filter:url(#charcoal)}
+#wbBtn svg{width:17px;height:17px;flex:none}
+#wbBtn[aria-expanded=true]{border-color:#72777d}
+@media(max-width:640px){#wbBtn{font-size:20px;padding:0 12px}#wbBtn svg{display:none}#top #wbBtn .t{display:inline}}
 #leafTab b{font:italic 400 17px/1 var(--serif)}
 #leafTab svg{width:14px;height:14px}
 @media(max-width:760px){#leaf{left:12px;width:min(284px,calc(100vw - 24px));top:66px;max-height:min(420px,calc(100vh - 210px))}#leafTab{top:68px;left:12px}}
@@ -222,7 +222,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #wb{position:fixed;left:0;right:0;bottom:0;height:min(68vh,760px);z-index:40;display:flex;flex-direction:column;background:rgba(248,249,250,.94);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-top:1px solid var(--line);box-shadow:0 -28px 70px -40px rgba(0,0,0,.4);transform:translateY(102%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
 #wb.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .wbbar{display:flex;align-items:center;gap:14px;padding:10px 16px 8px;flex:none}
-.wbbar h2{margin:0;font:700 26px/1 "Cabin Sketch",var(--serif);white-space:nowrap}
+.wbbar h2{margin:0;font:600 32px/1 "Caveat",var(--serif);color:#2e2f31;white-space:nowrap;filter:url(#charcoal)}
 .wbtools{display:flex;align-items:center;gap:4px;padding:5px;margin:0 auto;border-radius:999px;background:#fff;border:1px solid #dcdee1;box-shadow:0 10px 30px -18px rgba(0,0,0,.3);overflow-x:auto;scrollbar-width:none;max-width:100%}
 .wbtools::-webkit-scrollbar{display:none}
 .wbtools button{height:34px;padding:0 13px;border-radius:999px;font-size:13px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px}
@@ -331,7 +331,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 <div id="top">
   <button class="chip" id="srcBtn" type="button">Sources <b id="srcN">10</b></button>
   <button class="chip" id="pinsBtn" type="button" aria-label="Show pinned fragments">Pinned <b id="pinN">0</b></button>
-  <button class="chip" id="wbBtn" type="button" aria-expanded="false" aria-controls="wb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 15.5c2.5-1 4-4.5 6.5-4.5s2 3 4.5 2.5 2.5-4 2.5-6"/><path d="M13.5 3.5l3 3" opacity=".7"/></svg>whiteboard</button>
+  <button class="chip" id="wbBtn" type="button" aria-expanded="false" aria-controls="wb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 15.5c2.5-1 4-4.5 6.5-4.5s2 3 4.5 2.5 2.5-4 2.5-6"/><path d="M13.5 3.5l3 3" opacity=".7"/></svg><span class="t">whiteboard</span></button>
   <button class="chip" id="aboutBtn" type="button">About<span>&nbsp;this wall</span></button>
 </div>
 <aside id="leaf" aria-label="Webster's dictionary" hidden>
@@ -424,6 +424,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   </div>
 </section>
 <div id="wbGhost" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="charcoal" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feComponentTransfer in="n" result="g"><feFuncA type="discrete" tableValues="1 1 0.75 1 0.85"/></feComponentTransfer><feComposite in="d" in2="g" operator="in"/></filter></svg>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
