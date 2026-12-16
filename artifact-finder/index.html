@@ -178,6 +178,15 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #toast.on{opacity:1}
 
 /* artifact-finder additions */
+.grp.ins{background:#fff;border:1.5px solid var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+.grp.ins .ik{margin:14px 0 0 44px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.grp.ins .gh{padding-top:2px;align-items:flex-start}
+.grp.ins .gt{font-size:32px;line-height:1.12;max-width:520px}
+.grp.ins .iso{margin:6px 20px 0 46px;font-size:15px;line-height:1.45;color:#54595d;outline:0;border-radius:4px;padding:2px 4px;cursor:text;white-space:pre-wrap}
+.grp.ins .iso:focus{background:#fff;box-shadow:0 0 0 2px var(--link)}
+.grp.ins .ift{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);pointer-events:none}
+.grp.ins .icopy{pointer-events:auto;height:32px;padding:0 14px;border-radius:999px;border:1px solid #c8ccd1;background:#fff;font-size:12.5px;color:var(--ink)}
+.grp.ins .icopy:hover{border-color:var(--ink)}
 #sigBody .sg-head{padding:2px 0 14px;border-bottom:1px solid #eaecf0;margin-bottom:14px}
 #sigBody .sg-head h3{margin:0;font:400 34px/1.05 var(--serif)}
 #sigBody .sg-head p{margin:6px 0 12px;font-size:13px;color:var(--mute)}
@@ -348,6 +357,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <span class="sep"></span>
   <button id="addGroup" type="button" title="Add a named box to group saved references">+ Group</button>
   <button id="addNote" type="button" title="Add a text note">+ Note</button>
+  <button id="addIns" type="button" title="A claim, with the references that prove it">+ Insight</button>
   <button id="lensBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lensMenu" title="Sort your board by a framework">Lens</button>
   <button id="boardOnly" type="button" title="Hide everything you haven't saved">Board only</button>
   <span class="sep"></span>
@@ -414,6 +424,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <li>Drag any reference to where you want it. It stays there and is saved to your board.</li>
       <li>Add group makes a named box. Drag references into it; drag the box by its title to move everything inside. Drag the corner to resize it.</li>
       <li>Add note puts free text anywhere. Board only hides everything you haven’t saved.</li>
+      <li>+ Insight adds a card for one claim and its so-what. Drag saved references into it as evidence; Copy for slides copies the claim, the so-what and every source.</li>
       <li>Lens sorts your board by a framework, such as the 4Cs, brand prism or then, now, next. Each slot shows its question, and empty slots show where evidence is missing, with a search to fill them. References that fit nowhere wait in “Not sorted yet”.</li>
       <li>Shuffle scatters the rest of the wall at random, to help you spot connections.</li>
       <li>From the board, Copy as image pastes it into Slides, Keynote, PowerPoint, Miro or Figma; Copy for Figma keeps every part editable. Download it as JPG, PNG, PDF (with a page of sources) or SVG.</li>
@@ -1136,7 +1147,8 @@ function chartBars(title,sub,pts,src){const mx=Math.max(...pts.map(x=>x.v))||1;r
 const slim=it=>{const o={};['id','k','layer','src','orig','t','c','c2','pos','yr','a','l','u','u2','s','L','s0','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it),q:query};else delete pins[f.it.id];store.set('pins',pins);paintBoard()}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{if(W.has(id))return;const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it)return;const f=makeFrame(it,20,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''})}
-function paintBoard(){const gOf=p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?g.title:''};const ps=Object.values(pins).sort((a,b)=>gOf(a).localeCompare(gOf(b)));$('#pinN').textContent=ps.length;let lastG=null;
+function paintInsights(){groups.filter(g=>g.kind==='insight').forEach(g=>{const el=GEL.get(g.id);if(!el)return;const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y)),src=new Set(ev.map(p=>p.it.src||host(p.it.u||'')).filter(Boolean));const c=el.querySelector('.icount');if(c)c.textContent=ev.length?`Evidence: ${ev.length} ${ev.length===1?'reference':'references'} from ${src.size} ${src.size===1?'source':'sources'}`:'Drag saved references into this card as evidence'})}
+function paintBoard(){if(typeof paintInsights==='function')paintInsights();const gOf=p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?g.title:''};const ps=Object.values(pins).sort((a,b)=>gOf(a).localeCompare(gOf(b)));$('#pinN').textContent=ps.length;let lastG=null;
   $('#boardList').innerHTML=ps.length?ps.map(p=>{const it=p.it,gn=gOf(p),head=gn!==lastG&&(gn||lastG!==null)?`<li class="gl">${esc(gn||'Not in a group')}</li>`:'';lastG=gn;return `${head}<li><div class="bthumb">${it.hex?`<span style="background:#${esc(it.hex)}"></span>`:it.s?`<img src="${esc(it.s)}" alt="" referrerpolicy="no-referrer">`:'<span class="txt">Aa</span>'}</div><div><b>${esc(it.t)}</b><small>${esc(LNAME[it.layer]||'')} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</small>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Source</a>`:''}</div><button type="button" data-rm="${esc(it.id)}" aria-label="Remove from board">×</button></li>`}).join(''):'<li class="empty">Nothing saved yet. Hover any reference and click the square in its corner, or press S in the large view.</li>'}
 $('#boardList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;const f=W.get(id);if(f)setPin(f,false);else{delete pins[id];store.set('pins',pins);paintBoard()}});
 const boardItems=()=>Object.values(pins).map(p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?{...p.it,group:g.title}:p.it});
@@ -1202,6 +1214,7 @@ function editable(el,get,set,max){el.textContent=get();el.addEventListener('inpu
 function drawGroup(g){let el=GEL.get(g.id);
   if(!el){el=document.createElement('div');el.className='grp';el.dataset.gid=g.id;
     el.innerHTML=`<div class="gh"><span class="grip" title="Drag to move the group and everything in it">⠿</span><span class="gt" contenteditable="true" spellcheck="false" aria-label="Group name"></span><button class="gx" type="button" aria-label="Delete this group">×</button></div><div class="rs" title="Drag to resize"></div>`;
+    if(g.kind==='insight'){el.classList.add('ins');const k=document.createElement('p');k.className='ik';k.textContent='Insight';el.prepend(k);el.querySelector('.gt').setAttribute('aria-label','The claim');const so=document.createElement('p');so.className='iso';so.contentEditable='true';so.spellcheck=true;so.setAttribute('aria-label','So what');el.querySelector('.gh').after(so);editable(so,()=>g.so||'',v=>g.so=v,400);const ft=document.createElement('div');ft.className='ift';ft.innerHTML='<span class="icount"></span><button type="button" class="icopy" title="Copy the claim, the so-what and every source, ready to paste into slides">Copy for slides</button>';el.append(ft)}
     if(g.hint){const q=document.createElement('p');q.className='gq';q.textContent=g.hint;if(g.find){const b=document.createElement('button');b.type='button';b.className='gfind';b.dataset.q=g.find;b.title='Search for references that fit this slot';b.innerHTML=`Find more: <i>${esc(g.find)}</i>`;q.append(' ',b)}el.querySelector('.gh').after(q)}world.insertBefore(el,$('#search'));GEL.set(g.id,el);const t=el.querySelector('.gt');editable(t,()=>g.title,v=>g.title=v,80);t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.blur()}})}
   el.style.transform=`translate(${g.x}px,${g.y}px)`;el.style.width=g.w+'px';el.style.height=g.h+'px'}
 function drawNote(n){let el=NEL.get(n.id);
@@ -1243,7 +1256,7 @@ async function boardSVG(){
   const imgs=await Promise.all(fs.map(f=>isText(f.it)?'':asDataURL(f.it)));
   const out=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W2}" height="${H2}" viewBox="0 0 ${W2} ${H2}">`,`<rect width="${W2}" height="${H2}" fill="#ffffff"/>`];
   const SANS='Helvetica, Arial, sans-serif',SERIF='Instrument Serif, Georgia, serif';
-  groups.forEach(g=>{out.push(`<g id="${xe('Group: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#f6f7f8" stroke="#c8ccd1"/><text x="${X(g.x)+20}" y="${Y(g.y)+40}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(g.title)}</text></g>`)});
+  groups.forEach(g=>{if(g.kind==='insight'){const cl=wrap(g.title,Math.floor((g.w-40)/14),3),so=wrap(g.so&&!/^So what: what should we do/.test(g.so)?g.so:'',Math.floor((g.w-40)/8),3);out.push(`<g id="${xe('Insight: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#ffffff" stroke="#202122" stroke-width="1.5"/><text x="${X(g.x)+20}" y="${Y(g.y)+30}" font-family="${SANS}" font-size="12" letter-spacing="2" fill="#72777d">INSIGHT</text>${cl.map((l,i)=>`<text x="${X(g.x)+20}" y="${Y(g.y)+64+i*32}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(l)}</text>`).join('')}${so.map((l,i)=>`<text x="${X(g.x)+20}" y="${Y(g.y)+72+cl.length*32+i*20}" font-family="${SANS}" font-size="15" fill="#54595d">${xe(l)}</text>`).join('')}</g>`);return}out.push(`<g id="${xe('Group: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#f6f7f8" stroke="#c8ccd1"/><text x="${X(g.x)+20}" y="${Y(g.y)+40}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(g.title)}</text></g>`)});
   fs.forEach((f,i)=>{const it=f.it,x=X(f.x-f.w/2),y=Y(f.y-f.h/2),w=Math.round(f.w);const fit=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;const short=it.u?(host(it.u)+new URL(it.u).pathname).replace(/\/$/,'').slice(0,48):'',src=[it.orig&&it.orig!==it.src?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · ')+(short?'  ·  '+short:'');
     const g=[`<g id="${xe((it.t||'Reference').slice(0,60))}">`];
     if(isText(it)){const lines=wrap(it.k==='quote'?'“'+it.c+'”':it.t,Math.floor((w-28)/9.5),it.k==='quote'?8:4),body=it.k==='quote'?[]:wrap(it.c&&it.c!==it.t?it.c:'',Math.floor((w-28)/6.6),5);const h=Math.max(f.h,70+lines.length*24+body.length*18);
@@ -1451,6 +1464,10 @@ function paintLensMenu(){const cur=store.get('lens','');
 function lensMenu(on){const m=$('#lensMenu');on=on??m.hidden;m.hidden=!on;$('#lensBtn').setAttribute('aria-expanded',String(on));
   if(on){paintLensMenu();const r=$('#lensBtn').getBoundingClientRect();m.style.left=Math.max(12,Math.min(innerWidth-m.offsetWidth-12,r.left+r.width/2-m.offsetWidth/2))+'px';m.style.bottom=(innerHeight-r.top+12)+'px';const f=m.querySelector('button');f&&f.focus()}}
 $('#lensBtn').onclick=e=>{e.stopPropagation();lensMenu()};
+function addInsight(){const sp=freeSpot(640,480),g={id:uid(),x:sp.x,y:sp.y,w:640,h:480,title:'Write the claim in one sentence',so:'So what: what should we do because of it?',kind:'insight'};groups.push(g);saveCanvas();drawGroup(g);const t=GEL.get(g.id).querySelector('.gt');t.focus();document.getSelection().selectAllChildren(t);toast('Write the claim, then drag your evidence into the card.',3400)}
+$('#addIns').onclick=addInsight;
+const insText=g=>{const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y));return [g.title,g.so&&!/^So what: what should we do/.test(g.so)?g.so:'',ev.length?'Evidence:':'',...ev.map(p=>`- ${p.it.t}${p.it.src?` (${[p.it.orig,p.it.src,p.it.d?String(p.it.d).slice(0,4):''].filter(Boolean).join(', ')})`:''}${p.it.u?`: ${p.it.u}`:''}`)].filter(Boolean).join('\n')};
+world.addEventListener('pointerdown',async e=>{const b=e.target.closest('.icopy');if(!b)return;e.stopPropagation();e.preventDefault();const g=groups.find(x=>x.id===b.closest('.grp').dataset.gid);if(!g)return;try{await navigator.clipboard.writeText(insText(g));toast('Copied: the claim, the so-what and every source.')}catch(err){toast('Copying was blocked by the browser.')}},true);
 world.addEventListener('pointerdown',e=>{const b=e.target.closest('.gfind');if(!b)return;e.stopPropagation();e.preventDefault();setBoardOnly(false);search(b.dataset.q);toast('Save what fits, then drag it into the slot.',3200)},true);
 $('#lensMenu').addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(b){lensMenu(false);applyLens(b.dataset.lens);return}if(e.target.closest('#lensOff')){lensMenu(false);clearLens()}});
 document.addEventListener('pointerdown',e=>{if(!$('#lensMenu').hidden&&!e.target.closest('#lensMenu,#lensBtn'))lensMenu(false)});
