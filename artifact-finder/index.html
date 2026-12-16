@@ -449,7 +449,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <button class="chip" id="boardBtn" type="button">Board <b id="pinN">0</b></button>
   <i class="brk" aria-hidden="true"></i>
   <button class="chip" id="sigBtn" type="button" title="News, numbers, ads and attention for your search, every item sourced">Signals</button>
-  <button class="chip" id="worldBtn" type="button" title="A vision, mood board, palette and type for the brand you searched">Brand world</button>
+  <button class="chip" id="worldBtn" type="button" title="A vision, mood board, palette and type for the brand you searched">Brand World</button>
 </div>
 <nav id="dock" aria-label="Wall controls">
   <button id="restart" type="button" title="Clear the search and filters. Your board is kept.">Start over</button>
@@ -490,8 +490,8 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <div class="body" id="sigBody"><p class="sm">Search for a brand or topic to see how much attention it gets, with the source under each chart.</p></div>
 </aside>
 
-<div class="ov" id="bworld" role="dialog" aria-modal="true" aria-label="Brand world">
-  <button class="x" type="button" data-close aria-label="Close the brand world">×</button>
+<div class="ov" id="bworld" role="dialog" aria-modal="true" aria-label="Brand World">
+  <button class="x" type="button" data-close aria-label="Close Brand World">×</button>
   <div id="worldBox"></div>
 </div>
 <div class="ov" id="hero" role="dialog" aria-modal="true" aria-label="Reference">
@@ -529,10 +529,10 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <li>Shuffle scatters the rest of the wall at random, to help you spot connections.</li>
       <li>From the board, Copy as image pastes it into Slides, Keynote, PowerPoint, Miro or Figma; Copy for Figma keeps every part editable. Download it as JPG, PNG, PDF (with a page of sources) or SVG.</li>
     </ul>
-    <h3>Signals and Brand world</h3>
+    <h3>Signals and Brand World</h3>
     <ul>
       <li>Signals lists recent news about the brand you searched, newest first, each with a so-what and a link to the source.</li>
-      <li>Brand world writes a starting vision for the brand and picks five inspirations to borrow from: an art movement, a designer, a brand, a place and era, and one unexpected craft. It adds a mood board, a palette, two free Google Fonts, a tone and words to use. Click the vision to edit it, Another take for a new mix, or Copy as brief to paste it with sources.</li>
+      <li>Brand World writes a starting vision for the brand and picks five inspirations to borrow from: an art movement, a designer, a brand, a place and era, and one unexpected craft. It adds a mood board, a palette, two free Google Fonts, a tone and words to use. Click the vision to edit it, Another take for a new mix, or Copy as brief to paste it with sources.</li>
     </ul>
     <h3>Time</h3>
     <p>The row under the search field limits results to a period: any time, this year, or the past 2, 5 or 10 years. Logos, app screens and Wikipedia articles are treated as current. Anything else without a date is hidden while a period is set, and the status line says how many.</p>
@@ -1574,7 +1574,7 @@ function lensMenu(on){const m=$('#lensMenu');on=on??m.hidden;m.hidden=!on;$('#le
   if(on){paintLensMenu();const r=$('#lensBtn').getBoundingClientRect();m.style.left=Math.max(12,Math.min(innerWidth-m.offsetWidth-12,r.left+r.width/2-m.offsetWidth/2))+'px';m.style.bottom=(innerHeight-r.top+12)+'px';const f=m.querySelector('button');f&&f.focus()}}
 $('#lensBtn').onclick=e=>{e.stopPropagation();lensMenu()};
 
-/* ---------- Brand world: an intentional vision and mood board for any brand ---------- */
+/* ---------- Brand World: an intentional vision and mood board for any brand ---------- */
 // [name, kind, era, origin, tags, categories, palette, display font, text font, what to take, words, image query]
 // kind: movement | designer | brand | place | wild (crafts, print, film and architecture). No political movements or figures.
 const WRAW=[
@@ -1779,7 +1779,7 @@ function worldHTML(S){const {P,picks,qs,pal,vision,imgs}=S,[m,,b,pl]=picks,fd=m.
   const pairs=qs.map(t=>{const [a,z]=WPAIR[t].split(', ');return `<li><b>${esc(a)}</b><span>${esc(z||'')}</span></li>`}).join('');
   return `<div class="wbar">${pal.map((c,i)=>`<i style="background:${c};flex:${WROLE[i][1]}"></i>`).join('')}</div>
   <nav class="wnav"><b style="${FD}">${esc(P.B)}</b><div class="wlinks">${nav.map(([id,t])=>`<a href="#w-${id}" data-go="w-${id}">${t}</a>`).join('')}</div><div class="wacts"><button type="button" data-w="again">Another take</button><button type="button" data-w="copy">Copy as brief</button></div></nav>
-  <header class="wcover"><p class="wk">Brand world</p><h2 style="${FD}">${esc(P.B)}</h2><p class="wess">${esc(essence)}</p>
+  <header class="wcover"><p class="wk">Brand World</p><h2 style="${FD}">${esc(P.B)}</h2><p class="wess">${esc(essence)}</p>
     <ul class="wmeta"><li><span class="wk">Inspired by</span>${picks.map(x=>esc(x.n)).join(', ')}</li><li><span class="wk">Type</span>${esc(fd)} and ${esc(ft)}</li><li><span class="wk">Colour</span><span class="wdots">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</span></li></ul></header>
   ${sec('01','vision','The vision',`<div class="wvis" contenteditable="true" spellcheck="true" aria-label="The vision, editable">${vision.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`,`Written from ${esc(P.B)}’s Wikipedia entry and the references on the wall. Click the text to edit it.`)}
   ${sec('02','insp','Inspirations',`<ol class="wrows">${picks.map(row).join('')}</ol>`,`Five sources picked from a library of ${WLIB.length}, matched to ${esc(P.B)}’s category, character and origin. Another take never repeats a pick for this brand.`)}
@@ -1794,10 +1794,10 @@ function worldHTML(S){const {P,picks,qs,pal,vision,imgs}=S,[m,,b,pl]=picks,fd=m.
     <figure><div class="wsocial" style="background:${pal[1]};color:${wink(pal[1])}"><b style="${FD}">${esc(WPAIR[qs[0]].split(', ')[0])}.</b><small style="${FT}">${esc(P.B)}</small></div><figcaption>Social post</figcaption></figure>
     <figure><div class="wlabel" style="background:#fff;color:#141414;${FT}"><i style="background:${pal[2]}"></i><b style="${FD};color:${dark}">${esc(P.B)}</b><ul>${vocab.slice(0,4).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><small>${esc(m.n)} × ${esc(pl.n)}</small></div><figcaption>Label</figcaption></figure></div>`,'Quick sketches that test the palette, type and voice together. They show direction, not finished design.')}`}
 async function openWorld(again){
-  const q=query;if(!q){toast('Search for a brand first, then open its brand world.',3200);return}
+  const q=query;if(!q){toast('Search for a brand first, then open its Brand World.',3200);return}
   $('#bworld').classList.add('open');const box=$('#worldBox');
   if(!again&&worldFor===q&&worldState){return}
-  worldFor=q;worldSeed=again?worldSeed+1:0;box.innerHTML=`<p class="wload">Building a brand world for “${esc(q)}”…</p>`;
+  worldFor=q;worldSeed=again?worldSeed+1:0;box.innerHTML=`<p class="wload">Building a Brand World for “${esc(q)}”…</p>`;
   for(let i=0;i<24&&![...W.values()].some(f=>!f.drift);i++)await new Promise(r=>setTimeout(r,400));
   const P=await brandProfile(q);if(worldFor!==q)return;const picks=pickWorld(P,worldSeed),qs=worldQualities(P,picks),pal=worldPalette(picks),vision=worldVision(P,picks,qs);
   loadFonts([...new Set([picks[0].fd,picks[3].ft||picks[2].ft])]);
@@ -1805,13 +1805,13 @@ async function openWorld(again){
   const imgs=await worldImages(P,picks);if(worldFor!==q||worldState.picks!==picks)return;worldState.imgs=imgs;
   const v=box.querySelector('.wvis')?.innerHTML,y=box.scrollTop;box.innerHTML=worldHTML(worldState);if(v)box.querySelector('.wvis').innerHTML=v;box.scrollTop=y}
 const worldBrief=()=>{const S=worldState;if(!S)return '';const vis=[...$('#worldBox .wvis')?.querySelectorAll('p')||[]].map(p=>p.textContent.trim()).filter(Boolean).join('\n\n')||S.vision.join('\n\n');
-  return [`Brand world: ${S.P.B}`,'',vis,'','Inspirations:',...S.picks.map(x=>`- ${WK[x.k]}: ${x.n} (${x.e}). Why: ${x.why} Take: ${x.take}.`),'','Tone:',...S.qs.map(t=>`- ${WPAIR[t]}`),'',`Colour: ${S.pal.map((c,i)=>`${WROLE[i][0]} ${c.toUpperCase()} (${WROLE[i][1]}%)`).join(', ')}`,`Type: ${S.picks[0].fd} for headlines, ${S.picks[3].ft||S.picks[2].ft} for text (Google Fonts)`,`Words: ${[...new Set(S.picks.flatMap(x=>x.w))].slice(0,12).join(', ')}`,'','Mood board sources:',...S.imgs.map(it=>`- ${it.t||'Image'} (${[it.orig,it.src].filter(Boolean).join(', ')}): ${it.u||''}`)].join('\n')};
+  return [`Brand World: ${S.P.B}`,'',vis,'','Inspirations:',...S.picks.map(x=>`- ${WK[x.k]}: ${x.n} (${x.e}). Why: ${x.why} Take: ${x.take}.`),'','Tone:',...S.qs.map(t=>`- ${WPAIR[t]}`),'',`Colour: ${S.pal.map((c,i)=>`${WROLE[i][0]} ${c.toUpperCase()} (${WROLE[i][1]}%)`).join(', ')}`,`Type: ${S.picks[0].fd} for headlines, ${S.picks[3].ft||S.picks[2].ft} for text (Google Fonts)`,`Words: ${[...new Set(S.picks.flatMap(x=>x.w))].slice(0,12).join(', ')}`,'','Mood board sources:',...S.imgs.map(it=>`- ${it.t||'Image'} (${[it.orig,it.src].filter(Boolean).join(', ')}): ${it.u||''}`)].join('\n')};
 $('#worldBtn').onclick=()=>openWorld(false);
 $('#worldBox').addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG')return;const f=im.closest('.wmood figure');if(f)f.remove();else im.remove()},true);
 $('#worldBox').addEventListener('click',async e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const t=document.getElementById(g.dataset.go),box=$('#worldBox');box.scrollTo({top:t.offsetTop-64,behavior:'smooth'});return}const b=e.target.closest('[data-w]');const h=e.target.closest('[data-hex]');
   if(h){try{await navigator.clipboard.writeText(h.dataset.hex.toUpperCase());toast(`Copied ${h.dataset.hex.toUpperCase()}.`)}catch(err){}return}
   if(!b)return;if(b.dataset.w==='again')openWorld(true);
-  else if(b.dataset.w==='copy'){try{await navigator.clipboard.writeText(worldBrief());toast('Copied the brand world as a brief, with sources.')}catch(err){toast('Copying was blocked by the browser.')}}
+  else if(b.dataset.w==='copy'){try{await navigator.clipboard.writeText(worldBrief());toast('Copied the Brand World as a brief, with sources.')}catch(err){toast('Copying was blocked by the browser.')}}
 });
 
 function addInsight(){const sp=freeSpot(580,400),g={id:uid(),x:sp.x,y:sp.y,w:580,h:400,title:'Write the claim in one sentence',so:'',kind:'insight'};groups.push(g);saveCanvas();drawGroup(g);const t=GEL.get(g.id).querySelector('.gt');t.focus();document.getSelection().selectAllChildren(t);toast('Write the claim, then drag your evidence into the card.',3400)}
