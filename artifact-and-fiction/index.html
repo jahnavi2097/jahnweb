@@ -936,7 +936,7 @@ $('#surprise').onclick=()=>{const pick=Math.random()<.5?ITEMS.filter(x=>x.k==='d
 $('#restart').onclick=()=>{searchSeq++;query='';$('#q').value='';stopAudio();close();hideLeaf();
   mode='orbit';$('#tidy').classList.remove('on');$('#tidy').textContent='Line up';$('#borges').textContent='Shuffle the categories';
   pairs=[];drawPairs();$('#rings').innerHTML='';$('#cats').innerHTML='';
-  dialV=25;store.set('dial',25);paintDots();door=1;store.set('door',1);paintDoor();
+  dialV=75;store.set('dial',75);paintDots();door=1;store.set('door',1);paintDoor();
   history.replaceState(null,'',location.pathname);intro();home(true);setTimeout(()=>$('#q').focus(),300);
   toast(Object.keys(pins).length||wbS.items.length||wbS.strokes.length?'Started over. Your pins and whiteboard are kept.':'Started over.')};
 $('#mark').onclick=()=>$('#restart').click();$('#mark').title='Start over';
