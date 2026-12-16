@@ -1,119 +1,119 @@
 {
-"updated": "2026-12-15",
-"total": 71483,
-"images": 19470,
+"updated": "2026-12-16",
+"total": 72475,
+"images": 19932,
 "shards": {
 "2026-12": {
-"img": 3276,
-"txt": 2304
+"img": 3739,
+"txt": 2521
 },
 "2026-11": {
-"img": 2029,
-"txt": 2305
+"img": 2028,
+"txt": 2342
 },
 "2026-10": {
 "img": 1490,
-"txt": 1782
+"txt": 1825
 },
 "2026-09": {
 "img": 1197,
-"txt": 1770
+"txt": 1778
 },
 "2026-08": {
 "img": 1007,
-"txt": 1294
+"txt": 1306
 },
 "2026-07": {
 "img": 956,
-"txt": 1524
+"txt": 1540
 },
 "2026-06": {
 "img": 901,
-"txt": 1834
+"txt": 1844
 },
 "2026-05": {
 "img": 796,
-"txt": 1590
+"txt": 1606
 },
 "2026-04": {
 "img": 811,
-"txt": 1498
+"txt": 1510
 },
 "2026-03": {
 "img": 552,
-"txt": 1569
+"txt": 1580
 },
 "2026-02": {
 "img": 450,
-"txt": 1454
+"txt": 1465
 },
 "2026-01": {
 "img": 349,
-"txt": 1324
+"txt": 1333
 },
 "2025": {
 "img": 2791,
-"txt": 5401
+"txt": 5413
 },
 "2024": {
 "img": 950,
-"txt": 4810
+"txt": 4820
 },
 "2023": {
-"txt": 4562,
+"txt": 4567,
 "img": 402
 },
 "2022": {
-"txt": 4521,
+"txt": 4525,
 "img": 440
 },
 "2021": {
 "img": 240,
-"txt": 4096
+"txt": 4103
 },
 "2020": {
-"txt": 3111,
+"txt": 3120,
 "img": 126
 },
 "2019": {
-"txt": 2986,
+"txt": 3000,
 "img": 99
 },
 "2018": {
-"txt": 643,
+"txt": 658,
 "img": 114
 },
 "2017": {
-"txt": 702,
+"txt": 720,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 309
+"txt": 314
 },
 "2015": {
-"txt": 210,
+"txt": 217,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 182
+"txt": 189
 },
 "2013": {
-"txt": 94,
+"txt": 100,
 "img": 13
 },
 "2012": {
 "img": 26,
-"txt": 46
+"txt": 50
 },
 "2011": {
 "img": 30,
-"txt": 30
+"txt": 32
 },
 "0000": {
 "img": 12,
-"txt": 62
+"txt": 65
 }
 },
 "sources": {
@@ -162,6 +162,7 @@
 "The Business of Fashion",
 "The Drum",
 "The Drum Labs",
+"The Studio by Creative Boom",
 "The Verge",
 "Vogue",
 "WWD",
@@ -289,6 +290,7 @@
 "Appliance Retailer",
 "Arab News",
 "Arise News",
+"Ars Technica",
 "Artvoice",
 "Asia Food Journal",
 "Asia Society",
@@ -370,6 +372,7 @@
 "Breaking Travel News",
 "Brewbound",
 "Britannica",
+"British Beauty Council",
 "British Vogue",
 "Broadband TV News",
 "Broncos Wire",
@@ -389,6 +392,7 @@
 "Business Standard",
 "Business Today",
 "Business Travel Executive",
+"Business Traveller",
 "Business Wire",
 "Business Wire India",
 "BusinessCloud",
@@ -426,6 +430,7 @@
 "Campaign Brief Asia",
 "Campaign Brief NZ",
 "Campaign Brief WA",
+"Campaign India",
 "Campaign Indonesia",
 "Campaign Middle East",
 "Campaign UK",
@@ -470,7 +475,6 @@
 "Conference & Meetings World",
 "Connacht Tribune",
 "Construction News",
-"Construction Outlook",
 "Consultancy.asia",
 "Consultancy.eu",
 "Consultancy.uk",
@@ -596,7 +600,6 @@
 "Esports Insider",
 "Esquire",
 "EssilorLuxottica",
-"Euronews",
 "Euronews.com",
 "European Sponsorship Association",
 "Event Industry News",
@@ -636,7 +639,6 @@
 "Financial IT",
 "FirstShowing.net",
 "Firstpost",
-"Flaunt Magazine",
 "Flight Hacks",
 "Food & Beverage Magazine",
 "Food & Wine",
@@ -648,6 +650,7 @@
 "Food Ingredients First",
 "Food On Demand",
 "Food and Drink Technology",
+"FoodNavigator.com",
 "FoodTechBiz",
 "Forbes",
 "Forbes India",
@@ -745,10 +748,10 @@
 "Hustle Belt",
 "Hypebae",
 "Hypebeast",
-"IFAB MEDIA",
 "IGA",
 "IKEA",
 "IMPACT Magazine",
+"INSITE OOH Media Platform",
 "IT Brief Australia",
 "IT Channel Oxygen",
 "Illinois Public Media",
@@ -880,6 +883,7 @@
 "Marketing.ie",
 "Marketing4eCommerce",
 "Marks & Spencer",
+"Mashable",
 "Mashed",
 "Mass Market Retailers",
 "Matador Network",
@@ -920,6 +924,7 @@
 "Modern Luxury",
 "Modern Retail",
 "Money Crashers",
+"MoneyWise.com",
 "Moneycontrol.com",
 "Monroe News",
 "Montreal Alouettes",
@@ -1249,11 +1254,13 @@
 "Taste of Country",
 "Tatler Asia",
 "Tbreak UAE",
+"Tea & Coffee Trade Journal",
 "Tech Edition",
 "Tech Times",
 "Tech Xplore",
 "Tech.eu",
 "TechAfrica News",
+"TechBullion",
 "TechCrunch",
 "TechSpot",
 "Techarenan News",
@@ -1300,6 +1307,7 @@
 "The Drum",
 "The EV Report",
 "The Economic Times",
+"The Economist",
 "The Edge Malaysia",
 "The Express Tribune",
 "The Fashion Law",
@@ -1440,6 +1448,7 @@
 "VICE",
 "VISTA.Today",
 "VML",
+"Valley News Live",
 "Vanderbilt Commodores",
 "Vanguard News",
 "Vanity Fair",
@@ -1570,12 +1579,12 @@
 "members.asicentral.com",
 "mg Magazine",
 "mobilenewscwp.co.uk",
-"moneywise.com",
 "myTalk 107.1",
 "nationaljeweler.com",
 "nbcuniversal media",
 "news.acer.com",
 "news.logitech.com",
+"newswire.com",
 "nss magazine",
 "nss sports",
 "oregonbusiness.com",
@@ -1595,6 +1604,7 @@
 "the Electrical Distributor magazine",
 "the packman",
 "the-spin-off.com",
+"thecurrent.com",
 "thehustle.co",
 "thekeyword.co",
 "thisisyungmea.com",
@@ -1638,6 +1648,7 @@
 "www.wideopenspaces.com",
 "yespress.io",
 "Škoda Storyboard",
+"شبكة تواصل الإخبارية",
 "資生堂 企業情報",
 "디자인 나침반",
 "아시아경제"
@@ -1673,6 +1684,7 @@
 "Android Police",
 "Anthropic",
 "AnyMind Group",
+"Apex News Exclusive",
 "Appinventiv",
 "Apple",
 "Apple Developer",
@@ -1885,8 +1897,9 @@
 "KDnuggets",
 "Kingy AI",
 "Know Your Mobile",
-"Knowledge@Wharton",
+"Knowledge at Wharton",
 "Korea JoongAng Daily",
+"LA Weekly",
 "LBB - Little Black Book",
 "LEADERSHIP Newspapers",
 "LPU",
@@ -2182,11 +2195,11 @@
 "blog.google",
 "cases.media",
 "devmio",
+"digital terminal",
 "eBay Inc.",
 "en.ain.ua",
 "eu.36kr.com",
 "explainx.ai",
-"finance.biggo.com",
 "hrsea.economictimes.indiatimes.com",
 "https://microsoft.design/",
 "htxt.africa",
@@ -2230,6 +2243,20 @@
 "디자인 나침반",
 "아시아경제",
 "헤럴드경제"
+],
+"Culture": [
+"Ben Evans",
+"Blackbird Spyplane",
+"Culture Study",
+"Dazed",
+"Eater",
+"Embedded",
+"Garbage Day",
+"Platformer",
+"Stratechery",
+"Trends.vc",
+"Vox Culture",
+"i-D"
 ],
 "Research": [
 "Accenture",
@@ -2330,20 +2357,6 @@
 "bandt.com.au",
 "eMarketer"
 ],
-"Culture": [
-"Ben Evans",
-"Blackbird Spyplane",
-"Culture Study",
-"Dazed",
-"Eater",
-"Embedded",
-"Garbage Day",
-"Platformer",
-"Stratechery",
-"Trends.vc",
-"Vox Culture",
-"i-D"
-],
 "Strategy": [
 "24/7 Wall St.",
 "99signals",
@@ -2376,6 +2389,7 @@
 "Allianz.com",
 "AltBollywood.com",
 "Amazon Web Services (AWS)",
+"American Banker",
 "Amra & Elma",
 "Andreessen Horowitz",
 "Andreessen Horowitz Jobs",
@@ -2423,6 +2437,7 @@
 "Boing Boing",
 "Bold Journey Magazine",
 "Boston Consulting Group",
+"Boston University",
 "Botswana Gazette",
 "Brand Communicator",
 "Brand Finance",
@@ -2562,7 +2577,7 @@
 "EY",
 "Edelman",
 "Edelman Canada",
-"EdgeProp.sg",
+"EdgeProp Singapore",
 "Ellen MacArthur Foundation",
 "Employee Happiness Daily",
 "Endpoints News",
@@ -2586,6 +2601,7 @@
 "Fast Company",
 "Fast Retailing Co",
 "Fibre2Fashion",
+"Fierce Healthcare",
 "Fierce Pharma",
 "FoneArena.com",
 "Food & Wine",
@@ -2886,6 +2902,7 @@
 "Snowflake",
 "Social Life Magazine",
 "Social Media Examiner",
+"Social Media Today",
 "Social Media Today | News",
 "Social Samosa",
 "Solutions Review",
@@ -2962,6 +2979,7 @@
 "The New York Times",
 "The Observer",
 "The Public Opinion",
+"The Quantum Insider",
 "The Scotsman",
 "The Siasat Daily",
 "The Spirits Business",
@@ -3031,6 +3049,7 @@
 "World Economic Forum",
 "World Screen",
 "XimiTime",
+"Yahoo",
 "Yahoo Finance",
 "Yahoo Finance UK",
 "YesICannes",
@@ -3051,6 +3070,7 @@
 "blog.google",
 "bmwblog",
 "citybiz",
+"dailynews.lk",
 "diginomica",
 "digital terminal",
 "ecommercenews.co.nz",
@@ -3065,11 +3085,13 @@
 "iClarified",
 "iPhone in Canada",
 "idealog.co.nz",
+"italien.news",
 "kaohoon international",
 "lesothotribune.co.ls",
 "marketech apac",
 "marketingreport.one",
 "markets.businessinsider.com",
+"markt-kom.com",
 "media-marketing.com",
 "news.thepublishpress.com",
 "newswire.com",
@@ -3108,6 +3130,7 @@
 "電通報",
 "더글로벌기빙뉴스",
 "디자인 나침반",
+"파이낸셜뉴스",
 "헤럴드경제"
 ],
 "Agencies": [
@@ -3122,6 +3145,7 @@
 "365 Retail",
 "6abc Philadelphia",
 "6sqft",
+"7NEWS",
 "961 News",
 "9to5Mac",
 "A to Z Sports",
@@ -3163,6 +3187,7 @@
 "AdExchanger",
 "AdNews",
 "AdWorld.ie",
+"Adafruit",
 "Adda247",
 "Adgully",
 "Adland.tv",
@@ -3293,7 +3318,6 @@
 "Blockonomi",
 "Blocks & Files",
 "Bloody Disgusting",
-"Bloomberg",
 "Bloomberg.com",
 "Boing Boing",
 "Boise Dev",
@@ -3357,6 +3381,7 @@
 "CIO Dive",
 "CLADmag",
 "CMAJ.ca",
+"CMSWire",
 "CNA",
 "CNBC",
 "CNN",
@@ -3374,6 +3399,7 @@
 "Campaign Brief NZ",
 "Campaign Brief WA",
 "Campaign Canada",
+"Campaign India",
 "Campaign Indonesia",
 "Campaign Middle East",
 "Campaign UK",
@@ -3426,7 +3452,6 @@
 "CommBank",
 "Commercial Observer",
 "Common Edge",
-"Community Impact",
 "Community Impact Newspaper",
 "Competitive Enterprise Institute",
 "CompleteCar.ie",
@@ -3494,6 +3519,7 @@
 "Daily Tribune",
 "Daily Trust",
 "Dailyo",
+"Dairy Foods Magazine",
 "Darden Report",
 "DataReportal – Global Digital Insights",
 "Dawn",
@@ -3565,6 +3591,7 @@
 "Edify Edmonton",
 "Edward Russell | Substack",
 "Egypt Independent",
+"Egyptian Gazette",
 "Eia-international.org",
 "El Paso Times",
 "Electric Literature",
@@ -3684,7 +3711,6 @@
 "Global Citizen",
 "Global Coffee Report",
 "Global Cosmetics News",
-"Global Dating Insights",
 "Global Finance Magazine",
 "Global Grind",
 "Global Market Insights",
@@ -3737,6 +3763,7 @@
 "Heavy.com",
 "HelloBeautiful",
 "Her World Singapore",
+"Herald.Wales",
 "Herald.co.zw",
 "Herts Live",
 "Highsnobiety",
@@ -3993,6 +4020,7 @@
 "MoparInsiders",
 "More About Advertising",
 "Morningstar",
+"Mother Jones",
 "Mothers Against Drunk Driving",
 "Motor1.com",
 "MotorTrend",
@@ -4019,6 +4047,7 @@
 "NBC News",
 "NBC Sports Philadelphia",
 "NDTV",
+"NDTV Profit",
 "NJ.com",
 "NJBIZ",
 "NOAA (.gov)",
@@ -4177,6 +4206,7 @@
 "Punto! Central Luzon",
 "Qatar Tribune",
 "Qatar news agency",
+"Quad/Graphics",
 "Quest Diagnostics Newsroom",
 "Quiver Quantitative",
 "R Street Institute",
@@ -4507,6 +4537,7 @@
 "TheWrap",
 "Think Business",
 "Third Sector",
+"This is the Coast",
 "Thought Catalog",
 "Thrillist",
 "Thrive Global",
@@ -4580,6 +4611,7 @@
 "Variety Australia",
 "VegNews.com",
 "VentureBeat",
+"Vercel",
 "Verge Magazine",
 "Vertical Mag",
 "Vicarious Magazine",
@@ -4671,6 +4703,7 @@
 "allkpop",
 "autoevolution",
 "bandt.com.au",
+"bfsi.economictimes.indiatimes.com",
 "blog.google",
 "blue News",
 "bmwblog",
@@ -4680,11 +4713,13 @@
 "dscene magazine",
 "e-architect",
 "eeNews Europe",
+"eunewsletter.eu",
 "evo India",
 "fashion headline",
 "fenaco",
 "franchisetimes.com",
 "guampdn.com",
+"heavy.com",
 "hensoldt",
 "herb.co",
 "hrtoday.in",

@@ -1,40 +1,35 @@
 {
  "Publications: Adweek": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 65
  },
  "Publications: Ad Age": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 53
  },
  "Publications: The Drum": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 62
  },
  "Publications: Campaign": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 43
  },
  "Publications: Marketing Dive": {
   "items": 10,
-  "new": 6
+  "new": 3
  },
  "Publications: Marketing Week": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 60
  },
  "Publications: Digiday": {
   "items": 15,
-  "new": 6
+  "new": 7
  },
  "Publications: Modern Retail": {
   "items": 10,
-  "new": 2
+  "new": 3
  },
  "Publications: Glossy": {
   "items": 20,
@@ -42,26 +37,23 @@
  },
  "Publications: Muse by Clio": {
   "items": 100,
-  "new": 4
+  "new": 3
  },
  "Publications: Little Black Book": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 44
  },
  "Publications: Ads of the World": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 81
  },
  "Publications: PR Week": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 37
  },
  "Publications: Fast Company": {
-  "items": 19,
-  "new": 19
+  "items": 20,
+  "new": 20
  },
  "Publications: The Verge": {
   "items": 10,
@@ -69,24 +61,23 @@
  },
  "Publications: TechCrunch": {
   "items": 20,
-  "new": 15
+  "new": 20
  },
  "Publications: Wired": {
-  "items": 50,
-  "new": 12
+  "items": 49,
+  "new": 27
  },
  "Publications: Nieman Lab": {
   "items": 29,
-  "new": 29
+  "new": 20
  },
  "Publications: Highsnobiety": {
-  "items": 5,
-  "new": 0
+  "items": 9,
+  "new": 9
  },
  "Publications: Hypebeast": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 70
  },
  "Publications: Retail Dive": {
   "items": 10,
@@ -97,49 +88,44 @@
   "new": 5
  },
  "Publications: Shots": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 35
  },
  "Publications: Creative Boom": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 42
  },
  "Publications: Dieline": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 48
  },
  "Publications: Business of Fashion": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 55
  },
  "Publications: Vogue Business": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 78,
+  "new": 61
  },
  "Publications: Guardian Media": {
   "items": 20,
-  "new": 9
+  "new": 8
  },
  "Publications: Guardian Advertising": {
   "items": 20,
-  "new": 0
+  "new": 1
  },
  "Publications: NYT Business": {
-  "items": 48,
-  "new": 18
+  "items": 49,
+  "new": 16
  },
  "Publications: NYT Style": {
-  "items": 35,
-  "new": 2
+  "items": 32,
+  "new": 4
  },
  "Publications: BBC Business": {
-  "items": 55,
-  "new": 15
+  "items": 53,
+  "new": 14
  },
  "Publications: AdExchanger": {
   "items": 10,
@@ -147,11 +133,11 @@
  },
  "Publications: Marketing Brew": {
   "items": 40,
-  "new": 2
+  "new": 1
  },
  "Publications: Retail Brew": {
   "items": 40,
-  "new": 1
+  "new": 2
  },
  "Publications: WWD": {
   "items": 10,
@@ -159,11 +145,11 @@
  },
  "Publications: Fashionista": {
   "items": 50,
-  "new": 3
+  "new": 7
  },
  "Publications: Inc": {
-  "items": 40,
-  "new": 40
+  "items": 36,
+  "new": 36
  },
  "Publications: Sifted": {
   "items": 24,
@@ -171,68 +157,59 @@
  },
  "Publications: Rest of World": {
   "items": 12,
-  "new": 1
+  "new": 0
  },
  "Design: Dezeen": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 53
  },
  "Design: It's Nice That": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 48
  },
  "Design: Creative Review": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 74
  },
  "Design: Creative Bloq": {
   "items": 25,
-  "new": 10
+  "new": 9
  },
  "Design: Design Week": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 6
  },
  "Design: Brand New": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 50
  },
  "Design: BP&O": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 10
  },
  "Design: AIGA Eye on Design": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 32
  },
  "Design: Fonts In Use": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 49
  },
  "Design: Designboom": {
   "items": 10,
-  "new": 7
+  "new": 10
  },
  "Design: Colossal": {
-  "items": 9,
-  "new": 3
+  "items": 10,
+  "new": 2
  },
  "Design: The Brand Identity": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 40
  },
  "Design: Abduzeedo": {
-  "items": 0,
-  "new": 0
+  "items": 50,
+  "new": 12
  },
  "Design: Sidebar": {
   "items": 20,
@@ -240,11 +217,11 @@
  },
  "Design: Smashing Magazine": {
   "items": 40,
-  "new": 0
+  "new": 1
  },
  "Design: UX Collective": {
   "items": 10,
-  "new": 4
+  "new": 3
  },
  "Design: Nielsen Norman Group": {
   "items": 20,
@@ -256,35 +233,31 @@
  },
  "Design: FlowingData": {
   "items": 10,
-  "new": 2
+  "new": 1
  },
  "Design: The Pudding": {
   "items": 20,
   "new": 0
  },
  "Design: Datawrapper blog": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 37
  },
  "Design: Wallpaper*": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 40
  },
  "Design: Communication Arts": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 59
  },
  "Design: Behance features": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 61
  },
  "Design: Mindsparkle Mag": {
   "items": 15,
-  "new": 0
+  "new": 1
  },
  "Design: Logo Design Love": {
   "items": 10,
@@ -300,7 +273,7 @@
  },
  "Design: Design Milk": {
   "items": 12,
-  "new": 0
+  "new": 3
  },
  "Design: Yanko Design": {
   "items": 16,
@@ -308,179 +281,151 @@
  },
  "Design: Booooooom": {
   "items": 7,
-  "new": 1
+  "new": 0
  },
  "Design: Ignant": {
   "items": 15,
   "new": 0
  },
  "Design: PRINT": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 403: Forbidden"
+  "items": 40,
+  "new": 3
  },
  "Design: Brandingmag": {
   "items": 20,
   "new": 0
  },
  "Design: The Dieline": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 0
  },
  "Design: Packaging of the World": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 50
  },
  "Design: Fubiz": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 61
  },
  "Design: Inspiration Grid": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 65
  },
  "Research: Brandwatch": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 18
  },
  "Research: Forrester": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 50
  },
  "Research: Kantar": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 43
  },
  "Research: Nielsen": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 48
  },
  "Research: Pew Research Center": {
   "items": 100,
-  "new": 2
+  "new": 0
  },
  "Research: GWI": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 21
  },
  "Research: eMarketer": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 67
  },
  "Research: McKinsey": {
   "items": 50,
-  "new": 7
+  "new": 3
  },
  "Research: Harvard Business Review": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 46
  },
  "Research: Think with Google": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 18
  },
  "Research: Sprout Social": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 43
  },
  "Research: Hootsuite": {
   "items": 10,
-  "new": 3
+  "new": 2
  },
  "Research: Later": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 26
  },
  "Research: YouGov": {
   "items": 197,
-  "new": 0
+  "new": 2
  },
  "Research: Ipsos": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 49
  },
  "Research: Mintel": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 42
  },
  "Research: Morning Consult": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 24
  },
  "Research: Deloitte Insights": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 66
  },
  "Research: Edelman": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 47
  },
  "Research: Trend Hunter": {
   "items": 30,
   "new": 30
  },
  "Research: Contagious": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 42
  },
  "Research: WARC": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 45
  },
  "Research: Gartner": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 45
  },
  "Research: Spotify Advertising": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 32
  },
  "Research: Meta for Business": {
   "items": 10,
   "new": 0
  },
  "Research: WGSN": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 50
  },
  "Research: Accenture Song": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 48,
+  "new": 3
  },
  "Research: Meltwater": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 31
  },
  "Research: Statista": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 36
  },
  "Agencies: AKQA": {
   "items": 0,
@@ -491,9 +436,8 @@
   "new": 0
  },
  "Agencies: Droga5": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 8
  },
  "Agencies: Mother": {
   "items": 0,
@@ -512,29 +456,24 @@
   "new": 0
  },
  "Agencies: Jones Knowles Ritchie": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 12
  },
  "Agencies: Wolff Olins": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 9
  },
  "Agencies: Koto": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 62,
+  "new": 2
  },
  "Agencies: DesignStudio": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 98,
+  "new": 22
  },
  "Agencies: Landor": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 3
  },
  "Agencies: Ogilvy": {
   "items": 15,
@@ -549,9 +488,8 @@
   "new": 0
  },
  "Agencies: Gut": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 82,
+  "new": 21
  },
  "Agencies: VML": {
   "items": 1,
@@ -570,131 +508,108 @@
   "new": 0
  },
  "Agencies: Huge": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 15
  },
  "Agencies: Instrument": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 33
  },
  "Agencies: Work & Co": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 37,
+  "new": 3
  },
  "Agencies: Superunion": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 97,
+  "new": 6
  },
  "Agencies: Kantar BrandZ": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 22
  },
  "Agencies: Forrester report": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 23
  },
  "Agencies: Brandwatch report": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 51,
+  "new": 3
  },
  "Agencies: Cannes Lions winners": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 59
  },
  "Agencies: D&AD": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 7
  },
  "Agencies: Webby Awards": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 24
  },
  "Agencies: adam&eveDDB": {
   "items": 5,
   "new": 0
  },
  "Campaigns: Brand campaigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 31
  },
  "Campaigns: Social campaigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 8
  },
  "Campaigns: TikTok campaigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 8
  },
  "Campaigns: Rebrands": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 10
  },
  "Campaigns: Out-of-home": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 24
  },
  "Campaigns: Experiential": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 7
  },
  "Campaigns: Loyalty programs": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 10
  },
  "Campaigns: Creator partnerships": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 10
  },
  "Campaigns: Super Bowl ads": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 47
  },
  "Campaigns: AI campaigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 15
  },
  "Campaigns: Packaging": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 7
  },
  "Campaigns: Product launches": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 76,
+  "new": 15
  },
  "Campaigns: Cannes Lions": {
   "items": 15,
   "new": 0
  },
  "Campaigns: The One Club": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 61
  },
  "Campaigns: Webby Awards": {
   "items": 15,
-  "new": 1
+  "new": 2
  },
  "Campaigns: Ad Age": {
   "items": 15,
@@ -718,7 +633,7 @@
  },
  "Campaigns: Apple": {
   "items": 15,
-  "new": 0
+  "new": 4
  },
  "Campaigns: Nike": {
   "items": 15,
@@ -730,7 +645,7 @@
  },
  "Campaigns: Duolingo": {
   "items": 15,
-  "new": 2
+  "new": 1
  },
  "Campaigns: Heinz": {
   "items": 15,
@@ -754,7 +669,7 @@
  },
  "Campaigns: Patagonia": {
   "items": 15,
-  "new": 1
+  "new": 0
  },
  "Campaigns: Glossier": {
   "items": 14,
@@ -766,15 +681,15 @@
  },
  "Campaigns: Campaign Brief": {
   "items": 30,
-  "new": 22
+  "new": 13
  },
  "Campaigns: Mumbrella": {
-  "items": 20,
-  "new": 20
+  "items": 19,
+  "new": 13
  },
  "Campaigns: Branding in Asia": {
   "items": 16,
-  "new": 12
+  "new": 10
  },
  "Campaigns: Vimeo Staff Picks": {
   "items": 10,
@@ -786,67 +701,56 @@
   "error": "ParseError: syntax error: line 1, column 0"
  },
  "Campaigns: Campaign Asia": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 76
  },
  "Campaigns: AdForum": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 25
  },
  "Campaigns: Clio Awards": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 60
  },
  "Campaigns: D&AD work": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 69
  },
  "Campaigns: Creative Salon": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 68
  },
  "Campaigns: afaqs": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 73
  },
  "Campaigns: Inspiration Room": {
   "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "new": 0
  },
  "Campaigns: Ads of the World": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 0
  },
  "Campaigns: Social campaigns 2": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 6
  },
  "Campaigns: Influencer campaigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 9
  },
  "Campaigns: Viral campaigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 3
  },
  "Campaigns: Campaigns of the World": {
   "items": 15,
-  "new": 0
+  "new": 1
  },
  "Campaigns: Adland": {
   "items": 50,
-  "new": 2
+  "new": 0
  },
  "UI: Siteinspire": {
   "items": 48,
@@ -854,7 +758,7 @@
  },
  "UI: Behance": {
   "items": 36,
-  "new": 3
+  "new": 6
  },
  "UI: One Page Love": {
   "items": 10,
@@ -862,7 +766,7 @@
  },
  "UI: Minimal Gallery": {
   "items": 10,
-  "new": 3
+  "new": 2
  },
  "UI: Land-book": {
   "items": 50,
@@ -874,31 +778,31 @@
  },
  "UI: Muzli": {
   "items": 10,
-  "new": 1
+  "new": 7
  },
  "UI: UX Planet": {
   "items": 10,
-  "new": 2
+  "new": 1
  },
  "UI: Webflow": {
   "items": 100,
   "new": 0
  },
  "UI: Figma": {
-  "items": 787,
-  "new": 1
+  "items": 790,
+  "new": 3
  },
  "UI: Codrops": {
   "items": 10,
-  "new": 2
+  "new": 1
  },
  "UI: Product Hunt": {
   "items": 50,
-  "new": 27
+  "new": 34
  },
  "UI: Apple Developer": {
-  "items": 147,
-  "new": 2
+  "items": 148,
+  "new": 1
  },
  "UI: Material Design": {
   "items": 112,
@@ -906,107 +810,97 @@
  },
  "UI: Lenny's Newsletter": {
   "items": 20,
-  "new": 1
+  "new": 2
  },
  "UI: UX Movement": {
   "items": 5,
   "new": 0
  },
  "UI: Awwwards": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 59
  },
  "UI: Mobbin": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 74
  },
  "UI: Page Flows": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 54
  },
  "UI: Lapa Ninja": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 57
  },
  "UI: CSS Design Awards": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 46
  },
  "UI: Built for Mars": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 93,
+  "new": 3
  },
  "UI: Growth.Design": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 80,
+  "new": 4
  },
  "UI: Dribbble": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 44
  },
  "UI: App redesigns": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 74,
+  "new": 7
  },
  "UI: Onboarding UX": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 51,
+  "new": 3
  },
  "UI: Design systems": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 57,
+  "new": 4
  },
  "UI: AI interfaces": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 1
  },
  "Culture: Garbage Day": {
   "items": 19,
-  "new": 1
- },
- "Culture: Culture Study": {
-  "items": 20,
   "new": 0
  },
+ "Culture: Culture Study": {
+  "items": 0,
+  "new": 0,
+  "error": "HTTPError: HTTP Error 403: Forbidden"
+ },
  "Culture: Embedded": {
-  "items": 20,
-  "new": 1
+  "items": 0,
+  "new": 0,
+  "error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "Culture: Blackbird Spyplane": {
   "items": 20,
-  "new": 0
+  "new": 1
  },
  "Culture: Trends.vc": {
   "items": 10,
-  "new": 0
+  "new": 1
  },
  "Culture: Vox Culture": {
   "items": 10,
   "new": 0
  },
  "Culture: Dazed": {
-  "items": 15,
-  "new": 8
+  "items": 14,
+  "new": 6
  },
  "Culture: i-D": {
   "items": 10,
-  "new": 1
+  "new": 0
  },
  "Culture: Eater": {
   "items": 10,
-  "new": 3
+  "new": 1
  },
  "Culture: Stratechery": {
   "items": 10,
@@ -1014,7 +908,7 @@
  },
  "Culture: Platformer": {
   "items": 15,
-  "new": 0
+  "new": 1
  },
  "Culture: Ben Evans": {
   "items": 20,
@@ -1033,141 +927,117 @@
   "new": 0
  },
  "Strategy: Mark Ritson": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 3
  },
  "Strategy: Sweathead": {
-  "items": 20,
-  "new": 0
+  "items": 0,
+  "new": 0,
+  "error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "Strategy: The Marketing Millennials": {
-  "items": 1,
-  "new": 0
+  "items": 0,
+  "new": 0,
+  "error": "HTTPError: HTTP Error 403: Forbidden"
  },
  "Strategy: Wunderman Thompson Intelligence": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 54,
+  "new": 14
  },
  "Strategy: Interbrand": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 8
  },
  "Strategy: IPA effectiveness": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 50,
+  "new": 17
  },
  "Strategy: System1": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 99,
+  "new": 17
  },
  "Strategy: Ehrenberg-Bass": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 58,
+  "new": 10
  },
  "Strategy: Havas Meaningful Brands": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 28,
+  "new": 8
  },
  "Strategy: Edelman Trust": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 29
  },
  "Strategy: Dentsu": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 73,
+  "new": 7
  },
  "Strategy: Deloitte Digital": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 44
  },
  "Strategy: BCG brand": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 56
  },
  "Strategy: Bain consumer": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 51
  },
  "Strategy: Think with Google": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 0
  },
  "Strategy: WARC": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 0
  },
  "Strategy: LinkedIn B2B Institute": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 25,
+  "new": 7
  },
  "Strategy: Brand strategy": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 53,
+  "new": 6
  },
  "Strategy: Strategy frameworks": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 74,
+  "new": 10
  },
  "Strategy: BCG": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 56
  },
  "Strategy: Bain": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 43
  },
  "Strategy: strategy+business": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 26
  },
  "Strategy: a16z": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 37
  },
  "Strategy: Accenture Song": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 10
  },
  "Strategy: Marketing Examples": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 30
  },
  "Strategy: Faris Yakob": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 10,
+  "new": 0
  },
  "Strategy: Kantar": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 0
  },
  "Strategy: McKinsey marketing": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  "items": 100,
+  "new": 51
  }
 }
