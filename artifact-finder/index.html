@@ -202,6 +202,13 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #sigBody .sg-sw b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
 #sigBody .sg-more{margin:14px 0 0}
 #sigBody .sg-note{margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+#sigBody .sg-ads{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sigBody .sg-ads a{display:grid;gap:3px;height:100%;padding:12px;border:1px solid #c8ccd1;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s}
+#sigBody .sg-ads a:hover{border-color:var(--ink)}
+#sigBody .sg-ads b{font:400 18px/1.15 var(--serif)}
+#sigBody .sg-ads b::after{content:' ↗';font-family:var(--sans);font-size:12px;color:var(--mute)}
+#sigBody .sg-ads span{font-size:12px;line-height:1.4;color:var(--mute)}
+#sigBody .sg-pay{background:#fde8e8;color:#b32424}
 #sigBody .sg-nums{list-style:none;margin:6px 0 0;padding:0}
 #sigBody .sg-nums li{padding:10px 0;border-bottom:1px solid #eaecf0}
 #sigBody .sg-nums p{margin:0;font-size:13.5px;line-height:1.45}
@@ -1030,7 +1037,7 @@ function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} hid
   const srcs=new Set(lr.filter(x=>x.r.length&&x.tag===query).map(x=>x.src)).size,ni=r.out.length-r.matches;
   let s=r.matches?`${r.matches} ${r.matches===1?'reference':'references'} from ${srcs} ${srcs===1?'source':'sources'}${ni?`, ${ni} distant relatives in the outer ring`:''}`:(ni?`No direct references, but ${ni} distant relatives came`:'Nothing found yet. Try a brand name, a strategy like “loyalty program”, or set Matches to Related.');
   if(door&&assoc.length)s+=(BRAND?`<br>Other brands’ work in the outer ring, via: `:`<br>Relatives found through: `)+assoc.slice(0,8).map(a=>`<span class="w" data-w="${esc(a.t)}">${esc(a.t)}</span>`).join(', ');
-  s=s.replace(/^([^<]*)/,m=>m+rangeNote);const eq=encodeURIComponent(query);s+=`<span class="more">Look further: <a href="https://www.google.com/search?tbm=isch&q=${eq}" target="_blank" rel="noopener">Google Images</a> · <a href="https://www.pinterest.com/search/pins/?q=${eq}" target="_blank" rel="noopener">Pinterest</a> · <a href="https://www.behance.net/search/projects?search=${eq}" target="_blank" rel="noopener">Behance</a> · <a href="https://dribbble.com/search/${eq}" target="_blank" rel="noopener">Dribbble</a> · <a href="https://www.adsoftheworld.com/search?q=${eq}" target="_blank" rel="noopener">Ads of the World</a></span>`;if(!Object.keys(pins).length)s+='<span class="hint">Drag a reference to keep it · click to open it · ↗ opens the source</span>';$('#status').innerHTML=s;
+  s=s.replace(/^([^<]*)/,m=>m+rangeNote);const eq=encodeURIComponent(query);s+=`<span class="more">Look further: <a href="https://www.google.com/search?tbm=isch&q=${eq}" target="_blank" rel="noopener">Google Images</a> · <a href="https://www.pinterest.com/search/pins/?q=${eq}" target="_blank" rel="noopener">Pinterest</a> · <a href="https://www.behance.net/search/projects?search=${eq}" target="_blank" rel="noopener">Behance</a> · <a href="https://dribbble.com/search/${eq}" target="_blank" rel="noopener">Dribbble</a> · <a href="https://www.adsoftheworld.com/search?q=${eq}" target="_blank" rel="noopener">Ads of the World</a> · <a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=${eq}&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">Meta ads</a> · <a href="https://www.linkedin.com/ad-library/search?accountOwner=${eq}" target="_blank" rel="noopener">LinkedIn ads</a></span>`;if(!Object.keys(pins).length)s+='<span class="hint">Drag a reference to keep it · click to open it · ↗ opens the source</span>';$('#status').innerHTML=s;
 }
 
 /* ---------- signals (charts) ---------- */
@@ -1059,7 +1066,7 @@ async function sigArticles(q){
   const gq=encodeURIComponent(/\s/.test(q)?`"${q}"`:q);
   const [a,b,g,bs,rd]=await Promise.allSettled([indexSearch(q,'txt'),indexSearch(q,'img'),fetchJSON(`https://api.gdeltproject.org/api/v2/doc/doc?query=${gq}%20sourcelang:english&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=3months`,9000),fetchJSON(`https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(q)}&limit=100&sort=latest&lang=en`,8000),fetchJSON(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&sort=new&limit=60&type=link&raw_json=1`,8000)]);
   const out=[];
-  [a,b].forEach(r=>{if(r.status==='fulfilled')r.value.forEach(it=>{if(it.u&&it.d){const x=it.k==='article'?String(it.c||''):'';out.push({t:it.t,x:normTitle(x).startsWith(normTitle(it.t).slice(0,40))?'':x,u:it.u,d:String(it.d).slice(0,10),p:it.src||host(it.u)})}})});
+  [a,b].forEach(r=>{if(r.status==='fulfilled')r.value.forEach(it=>{if(it.u&&it.d){const x=it.k==='article'?String(it.c||''):'';out.push({pay:PAYWALL.test(it.src||''),t:it.t,x:normTitle(x).startsWith(normTitle(it.t).slice(0,40))?'':x,u:it.u,d:String(it.d).slice(0,10),p:it.src||host(it.u)})}})});
   if(g.status==='fulfilled')(g.value.articles||[]).forEach(x=>{if(!x.url||!x.seendate)return;out.push({t:x.title,x:'',u:x.url,d:`${x.seendate.slice(0,4)}-${x.seendate.slice(4,6)}-${x.seendate.slice(6,8)}`,p:nice(x.domain)||x.domain})});
   const SHOP=/(^|\.)(amazon|ebay|etsy|walmart|target|ulta|sephora|aliexpress|temu|shein|poshmark|depop|mercari)\.|quiz|coupon|promo-?code|discount/i,JOB=/(remoteok|remotearmy|weworkremotely|greenhouse\.io|lever\.co|workable|indeed|glassdoor|ziprecruiter|builtin|wellfound|linkedin\.com\/jobs|jobs\.|careers\.)/i;
   const ext=(t,u,d,text)=>{if(!u||!t||!/^https:/.test(u))return;let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){return}if(/(bsky\.app|reddit\.com|redd\.it|imgur|youtu|tiktok|instagram|x\.com|twitter|boxd\.it|letterboxd|spotify|goodreads)/.test(h)||SHOP.test(h+u))return;const job=JOB.test(h+u);out.push({t,x:'',u,d,p:nice(h)||h,job,rel:text})};
@@ -1068,6 +1075,7 @@ async function sigArticles(q){
   const seen=new Set();
   return out.filter(o=>o.t&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&clean(o.t+' '+o.x)&&!GRAPHIC.test(o.t)&&(o.rel&&!o.job?rel(o.t):rel(o.t+' '+o.x+' '+(o.rel||'')))&&safeUrl(o.u))
     .filter(o=>{const k=normTitle(o.t),k2=o.u.split(/[?#]/)[0];if(seen.has(k)||seen.has(k2))return false;seen.add(k);seen.add(k2);return true}).sort((a,b)=>b.d.localeCompare(a.d))}
+const PAYWALL=/^(WARC|Contagious|Mintel|Business of Fashion|Vogue Business|eMarketer|Statista|Forrester|Gartner|WGSN|Marketing Week|The Information|Financial Times|Wall Street Journal|Bloomberg|Harvard Business Review|Kantar|Nielsen)$/i;
 const sigNum=a=>{const m=(a.t+' '+a.x).match(NUMRX);return m?m[0].trim():''};
 const sigSentence=a=>{const parts=(a.t+'. '+a.x).split(/(?<=[.!?])\s+/);return (parts.find(p=>NUMRX.test(p))||'').trim()};
 let sigState=null;
@@ -1091,10 +1099,11 @@ async function loadSignals(q){
         const full=pts.slice(0,-1),last=full.at(-1),base=full.slice(-13,-1);if(last&&base.length>=6){const avg=base.reduce((n,p)=>n+p.v,0)/base.length,ch=Math.round((last.v-avg)/avg*100);pvChip=`<li><b>${ch>0?'+':''}${ch}%</b><span>Wikipedia reading last month, against its 12-month average</span></li>`}}}}catch(e){}
   const B=sigBrand(q,title);
   const artsP=sigArticles(q).catch(()=>[]);
+  const siteP=title?fetchJSON(`https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=${encodeURIComponent(title)}&props=claims&format=json&origin=*`,6000).then(r=>{const e=Object.values(r.entities||{})[0];const v=e?.claims?.P856?.[0]?.mainsnak?.datavalue?.value;return v?new URL(v).hostname.replace(/^www\./,''):''}).catch(()=>''):Promise.resolve('');
   try{const y=new Date().getFullYear(),yrs=[];for(let i=7;i>=0;i--)yrs.push(y-i);
     const counts=await Promise.all(yrs.map(async yr=>{const a=Date.UTC(yr,0,1)/1000,b=Date.UTC(yr+1,0,1)/1000;const r=await fetchJSON(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=0&numericFilters=created_at_i>=${a},created_at_i<${b}`);return {l:yr===y?yr+' so far':String(yr),v:r.nbHits||0}}));
     if(counts.some(c=>c.v))hnChart=chartBars(`Tech conversation: “${q}” on Hacker News`,'Stories mentioning it per year',counts,'Source: Hacker News via the Algolia search API')}catch(e){}
-  const arts=await artsP;if(sigFor!==q)return;
+  const arts=await artsP,site=await siteP;if(sigFor!==q)return;
   sigState={q,B,arts,n:12};
   const now=Date.now(),d90=arts.filter(a=>now-Date.parse(a.d)<=92*864e5).length,pubs={},types={};
   arts.slice(0,40).forEach(a=>{pubs[a.p]=(pubs[a.p]||0)+1;const n=sigType(a.t+' '+a.x,a.job).n;if(n!=='Coverage')types[n]=(types[n]||0)+1});
@@ -1102,9 +1111,17 @@ async function loadSignals(q){
   const glance=`<ul class="sg-glance"><li><b>${d90}</b><span>${d90===1?'article':'articles'} in the last three months</span></li>${topPub?(qterms(q).every(t=>stems(topPub[0]).has(t))?`<li><b>${esc(B)}’s own channels</b><span>publish the most (${topPub[1]} of the latest ${Math.min(40,arts.length)})</span></li>`:`<li><b>${esc(topPub[0])}</b><span>covers ${esc(B)} most (${topPub[1]} of the latest ${Math.min(40,arts.length)})</span></li>`):''}${topType?`<li><b>${esc(topType[0])}</b><span>is the most common kind of news</span></li>`:''}${pvChip}</ul>`;
   const nums=arts.map(a=>({a,s:sigSentence(a)})).filter(o=>o.s&&o.s.length<260).slice(0,6);
   const numHTML=nums.length?`<h3 class="sg-sec">Numbers in the news</h3><ul class="sg-nums">${nums.map(({a,s})=>`<li><p>${esc(s)}</p><a href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${esc(a.p)}, ${esc(sigDate(a.d))}</a></li>`).join('')}</ul>`:'';
+  const eq=encodeURIComponent(B),ads=[
+    ['Meta Ad Library',`https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=${eq}&search_type=keyword_unordered&media_type=all`,'Every ad running now on Facebook and Instagram'],
+    ['TikTok Creative Center',`https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&keyword=${eq}`,'Top-performing TikTok ads that advertisers allow to be shown'],
+    ['Google Ads Transparency Center',site?`https://adstransparency.google.com/?region=anywhere&domain=${encodeURIComponent(site)}`:'https://adstransparency.google.com/?region=anywhere',site?`Search, YouTube and display ads pointing to ${site}`:'Search, YouTube and display ads; search for the brand there'],
+    ['LinkedIn Ad Library',`https://www.linkedin.com/ad-library/search?accountOwner=${eq}`,'Ads the company runs on LinkedIn']];
+  const adHTML=`<h3 class="sg-sec">Their ads right now</h3><p class="sg-note">Each platform’s own public library, opened on ${esc(B)}. Free, no login for most.</p><ul class="sg-ads">${ads.map(([n,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>`;
+  const pay=arts.filter(a=>a.pay).slice(0,8);
+  const payHTML=pay.length?`<h3 class="sg-sec">Behind the paywall</h3><p class="sg-note">Headlines from subscription sources. The link opens the original; if your agency subscribes, you can read it in full there.</p>${pay.map(a=>`<article class="sg-card"><div class="sg-meta"><span class="sg-type sg-pay">Subscription</span><time datetime="${esc(a.d)}">${esc(sigDate(a.d))}</time><span>${esc(a.p)}</span></div><a class="sg-t" href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${esc(a.t)}</a>${a.x?`<p class="sg-x">${esc(a.x.slice(0,220))}${a.x.length>220?'…':''}</p>`:''}</article>`).join('')}`:'';
   box.innerHTML=`<div class="sg-head"><h3>${esc(B)}</h3><p>Newest first. Every item links to its source.</p><div class="sg-acts"><button type="button" id="sgCopy">Copy as bullets</button><button type="button" id="sgClaude">Copy prompt for Claude</button></div></div>${glance}`+
     (arts.length?`<h3 class="sg-sec">Latest signals</h3><div id="sgList">${sigList()}</div><p class="sg-note">The so-what lines come from the kind of news each item is, so treat them as a starting point. Copy prompt for Claude asks Claude to write sharper ones from the same sources.</p>`:`<p class="sm">No recent articles found for “${esc(q)}”. Try the brand’s full name.</p>`)+
-    numHTML+(pvChart||hnChart?`<h3 class="sg-sec">Attention over time</h3>${pvChart}${hnChart}`:'');
+    adHTML+payHTML+numHTML+(pvChart||hnChart?`<h3 class="sg-sec">Attention over time</h3>${pvChart}${hnChart}`:'');
 }
 $('#sigBody').addEventListener('click',async e=>{
   if(e.target.closest('#sgMore')){sigState.n+=10;$('#sgList').innerHTML=sigList();return}
