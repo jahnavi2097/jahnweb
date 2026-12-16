@@ -1062,11 +1062,11 @@ async function sigArticles(q){
   [a,b].forEach(r=>{if(r.status==='fulfilled')r.value.forEach(it=>{if(it.u&&it.d){const x=it.k==='article'?String(it.c||''):'';out.push({t:it.t,x:normTitle(x).startsWith(normTitle(it.t).slice(0,40))?'':x,u:it.u,d:String(it.d).slice(0,10),p:it.src||host(it.u)})}})});
   if(g.status==='fulfilled')(g.value.articles||[]).forEach(x=>{if(!x.url||!x.seendate)return;out.push({t:x.title,x:'',u:x.url,d:`${x.seendate.slice(0,4)}-${x.seendate.slice(4,6)}-${x.seendate.slice(6,8)}`,p:nice(x.domain)||x.domain})});
   const SHOP=/(^|\.)(amazon|ebay|etsy|walmart|target|ulta|sephora|aliexpress|temu|shein|poshmark|depop|mercari)\.|quiz|coupon|promo-?code|discount/i,JOB=/(remoteok|remotearmy|weworkremotely|greenhouse\.io|lever\.co|workable|indeed|glassdoor|ziprecruiter|builtin|wellfound|linkedin\.com\/jobs|jobs\.|careers\.)/i;
-  const ext=(t,u,d,text)=>{if(!u||!t||!/^https:/.test(u))return;let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){return}if(/(bsky\.app|reddit\.com|redd\.it|imgur|youtu|tiktok|instagram|x\.com|twitter)/.test(h)||SHOP.test(h+u))return;const job=JOB.test(h+u);out.push({t,x:'',u,d,p:nice(h)||h,job,rel:text})};
+  const ext=(t,u,d,text)=>{if(!u||!t||!/^https:/.test(u))return;let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){return}if(/(bsky\.app|reddit\.com|redd\.it|imgur|youtu|tiktok|instagram|x\.com|twitter|boxd\.it|letterboxd|spotify|goodreads)/.test(h)||SHOP.test(h+u))return;const job=JOB.test(h+u);out.push({t,x:'',u,d,p:nice(h)||h,job,rel:text})};
   if(bs.status==='fulfilled')(bs.value.posts||[]).forEach(pp=>{const e=pp.embed?.external||pp.embed?.media?.external;if(e)ext(e.title,e.uri,String(pp.record?.createdAt||'').slice(0,10),(pp.record?.text||'')+' '+(e.description||''))});
   if(rd.status==='fulfilled')(rd.value.data?.children||[]).forEach(({data:pp})=>{if(!pp||pp.over_18||pp.is_self)return;ext(pp.title,pp.url_overridden_by_dest||pp.url,new Date(pp.created_utc*1000).toISOString().slice(0,10),pp.title)});
   const seen=new Set();
-  return out.filter(o=>o.t&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&clean(o.t+' '+o.x)&&!GRAPHIC.test(o.t)&&rel(o.t+' '+o.x+' '+(o.rel||''))&&safeUrl(o.u))
+  return out.filter(o=>o.t&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&clean(o.t+' '+o.x)&&!GRAPHIC.test(o.t)&&(o.rel&&!o.job?rel(o.t):rel(o.t+' '+o.x+' '+(o.rel||'')))&&safeUrl(o.u))
     .filter(o=>{const k=normTitle(o.t),k2=o.u.split(/[?#]/)[0];if(seen.has(k)||seen.has(k2))return false;seen.add(k);seen.add(k2);return true}).sort((a,b)=>b.d.localeCompare(a.d))}
 const sigNum=a=>{const m=(a.t+' '+a.x).match(NUMRX);return m?m[0].trim():''};
 const sigSentence=a=>{const parts=(a.t+'. '+a.x).split(/(?<=[.!?])\s+/);return (parts.find(p=>NUMRX.test(p))||'').trim()};
