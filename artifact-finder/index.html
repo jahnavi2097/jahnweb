@@ -178,6 +178,21 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #toast.on{opacity:1}
 
 /* artifact-finder additions */
+.grp .gq{margin:2px 16px 0 42px;font-size:14px;color:var(--mute)}
+.grp .gfind{font-size:13px;color:var(--link);padding:0 2px;border-radius:3px}
+.grp .gfind:hover{text-decoration:underline}
+.grp .gfind i{font-style:normal;font-weight:500}
+#lensMenu{position:fixed;z-index:45;width:340px;max-height:min(560px,calc(100vh - 120px));overflow:auto;background:#fff;border:1px solid var(--line);padding:4px;box-shadow:0 24px 50px -20px rgba(0,0,0,.3);animation:fade .15s ease}
+#lensMenu[hidden]{display:none}
+#lensMenu .lm-h{margin:0;padding:12px 14px 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#lensList{display:grid;gap:1px;background:var(--frame);border:1px solid #eaecf0;padding:4px}
+#lensList button{display:grid;gap:2px;text-align:left;padding:9px 12px;border-radius:2px}
+#lensList button b{font:400 19px/1.15 var(--serif)}
+#lensList button small{font-size:12.5px;color:var(--mute)}
+#lensList button:hover,#lensList button:focus-visible{background:#fff;outline:0;box-shadow:inset 0 0 0 1px #c8ccd1}
+#lensList button[aria-current=true]{background:#fff;box-shadow:inset 3px 0 0 var(--ink)}
+#lensOff{width:100%;text-align:left;padding:11px 14px;font-size:13px;color:var(--mute)}
+#lensOff:hover{color:var(--ink)}
 .cpy{position:absolute;right:20px;top:-6px;width:22px;height:22px;z-index:3;opacity:0;transition:opacity .15s;display:grid;place-items:center;background:#fff;border:1px solid #202122;box-shadow:1px 1px 0 #202122;color:var(--ink)}
 .cpy:hover{background:var(--ink);color:#fff}
 .fr:hover .cpy,.fr:focus-within .cpy{opacity:1}
@@ -293,6 +308,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <span class="sep"></span>
   <button id="addGroup" type="button" title="Add a named box to group saved references">+ Group</button>
   <button id="addNote" type="button" title="Add a text note">+ Note</button>
+  <button id="lensBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lensMenu" title="Sort your board by a framework">Lens</button>
   <button id="boardOnly" type="button" title="Hide everything you haven't saved">Board only</button>
   <span class="sep"></span>
   <button class="ic" id="zo" type="button" aria-label="Zoom out">−</button>
@@ -301,6 +317,11 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <span hidden><button id="surprise" type="button"></button><button id="shuffle" type="button"></button><button id="groups" type="button"></button><button id="tidy" type="button"></button></span>
 </nav>
 
+<div id="lensMenu" role="menu" aria-label="Sort your board by a framework" hidden>
+  <p class="lm-h">Sort your board by a framework</p>
+  <div id="lensList"></div>
+  <button type="button" id="lensOff" hidden>Remove the lens</button>
+</div>
 <aside class="drawer" id="board" aria-label="Your board">
   <header><h2>Board</h2><button type="button" data-close aria-label="Close the board">×</button></header>
   <div class="body"><ul id="boardList"></ul></div>
@@ -1069,7 +1090,7 @@ function editable(el,get,set,max){el.textContent=get();el.addEventListener('inpu
 function drawGroup(g){let el=GEL.get(g.id);
   if(!el){el=document.createElement('div');el.className='grp';el.dataset.gid=g.id;
     el.innerHTML=`<div class="gh"><span class="grip" title="Drag to move the group and everything in it">⠿</span><span class="gt" contenteditable="true" spellcheck="false" aria-label="Group name"></span><button class="gx" type="button" aria-label="Delete this group">×</button></div><div class="rs" title="Drag to resize"></div>`;
-    world.insertBefore(el,$('#search'));GEL.set(g.id,el);const t=el.querySelector('.gt');editable(t,()=>g.title,v=>g.title=v,80);t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.blur()}})}
+    if(g.hint){const q=document.createElement('p');q.className='gq';q.textContent=g.hint;if(g.find){const b=document.createElement('button');b.type='button';b.className='gfind';b.dataset.q=g.find;b.title='Search for references that fit this slot';b.innerHTML=`Find more: <i>${esc(g.find)}</i>`;q.append(' ',b)}el.querySelector('.gh').after(q)}world.insertBefore(el,$('#search'));GEL.set(g.id,el);const t=el.querySelector('.gt');editable(t,()=>g.title,v=>g.title=v,80);t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.blur()}})}
   el.style.transform=`translate(${g.x}px,${g.y}px)`;el.style.width=g.w+'px';el.style.height=g.h+'px'}
 function drawNote(n){let el=NEL.get(n.id);
   if(!el){el=document.createElement('div');el.className='note';el.dataset.nid=n.id;
@@ -1226,7 +1247,88 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelect
 $('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();search($('#q').value)});
 const EXAMPLES=['Liquid Death','loyalty program','onboarding','Glossier','data visualization','rebrand','Duolingo','packaging design','creator partnership','Gen Z beauty','AI assistant','out-of-home'];
 $('#mark').onclick=()=>$('#restart').click();$('#mark').title='Start over';
-$('#addGroup').onclick=addGroup;$('#addNote').onclick=addNote;$('#boardOnly').onclick=()=>setBoardOnly(!boardOnly);
+$('#addGroup').onclick=addGroup;$('#addNote').onclick=addNote;
+
+/* ---------- lenses: sort the board by a framework ---------- */
+const NOWY=new Date().getFullYear();
+const yrOf=it=>+(it.yr||yearOf(it.d||'')||0);
+const ltxt=it=>[it.t,it.c,it.c2,it.src,it.orig].filter(Boolean).join(' ');
+const LENSES=[
+ {id:'4cs',name:'4Cs',line:'Company, customer, channels and tech, context',slots:[
+   {f:'campaign',t:'Company',q:'What is the brand saying and making?',L:['identity','campaigns'],rx:/\b(brand|logo|identity|rebrand|campaign|launch\w*|announc\w*|company|founder|ceo)\b/i},
+   {f:'reviews',t:'Customer',q:'What matters to the people it serves?',L:['voices','research'],rx:/\b(customers?|consumers?|people|users?|audience|gen ?z|millennials?|survey|reviews?|community|fans?)\b/i},
+   {f:'app',t:'Channels and tech',q:'Where and how does it reach them?',L:['product','tech'],rx:/\b(app|website|platform|social|tiktok|instagram|youtube|store|retail|e-?commerce|checkout|ai|digital|channels?|media)\b/i},
+   {f:'trends',t:'Context',q:'What is changing around it?',L:['culture','dataviz'],rx:/\b(trends?|culture|market|economy|industry|regulat\w*|forecast|shift|rise|future|climate)\b/i}]},
+ {id:'questions',name:'Lens cards',line:'Four questions, then how to approach it',note:'How should we approach it?',slots:[
+   {f:'market report',t:'Industry landscape',q:'What is the state of the category?',L:['research','dataviz'],rx:/\b(market|industry|category|sector|growth|share|forecast|report)\b/i},
+   {f:'customers',t:'Audience',q:'What matters to users?',L:['voices'],rx:/\b(customers?|consumers?|users?|people|audience|gen ?z|survey|reviews?)\b/i},
+   {f:'award',t:'Best practice',q:'What makes best in class?',L:['product'],rx:/\b(awards?|winners?|cannes|d&ad|webby|best|grand prix|case study)\b/i},
+   {f:'competitors',t:'Competitive audit',q:'How are competitors reaching their audience?',L:['identity','campaigns'],rx:/\b(competitors?|rivals?|versus|campaigns?|ads?|adverts?|launch\w*)\b/i}]},
+ {id:'codes',name:'Codes',line:'Residual, dominant, emergent',slots:[
+   {f:'vintage',t:'Residual',q:'What is fading or nostalgic?',fn:it=>{const y=yrOf(it);return (y&&y<NOWY-10?3:0)+(/\b(heritage|vintage|retro|archive|classic|nostalgi\w*)\b/i.test(ltxt(it))?2:0)}},
+   {f:'campaign',t:'Dominant',q:'What does everyone do now?',fn:it=>{const y=yrOf(it);return y&&y>=NOWY-10&&y<NOWY-1?2:0}},
+   {f:'future',t:'Emergent',q:'What is just arriving?',fn:it=>{const y=yrOf(it);return (y>=NOWY-1?2:0)+(/\b(new|first|emerging|future|next|prototype|experiment\w*)\b/i.test(ltxt(it))?1:0)}}]},
+ {id:'territories',name:'Territories',line:'Three creative directions to name and fill',empty:true,slots:[
+   {t:'Territory one',q:'Name it, then drag references in'},{t:'Territory two',q:'Name it, then drag references in'},{t:'Territory three',q:'Name it, then drag references in'}]},
+ {id:'prism',name:'Brand prism',line:'Kapferer’s six facets of brand identity',slots:[
+   {f:'packaging',t:'Physique',q:'What does it look and feel like?',L:['identity'],rx:/\b(logo|colou?rs?|pack\w*|products?|shape|typefaces?|fonts?)\b/i},
+   {f:'campaign',t:'Personality',q:'If it were a person, who would it be?',L:['campaigns'],rx:/\b(voice|tone|character|playful|bold|witty|campaigns?|ads?)\b/i},
+   {f:'history',t:'Culture',q:'What values and origins does it carry?',L:['culture'],rx:/\b(heritage|values?|origins?|history|culture|craft|art)\b/i},
+   {f:'loyalty',t:'Relationship',q:'How does it treat people?',L:['product'],rx:/\b(service|loyalty|member\w*|community|support|rewards?|club)\b/i},
+   {f:'customers',t:'Reflection',q:'Who does it show as its customer?',L:['voices'],rx:/\b(customers?|consumers?|audience|people|fans?|users?)\b/i},
+   {f:'lifestyle',t:'Self-image',q:'How do customers see themselves?',rx:/\b(feel\w*|aspir\w*|lifestyle|self|confiden\w*|belong\w*)\b/i}]},
+ {id:'maturity',name:'Brand maturity',line:'Logo, story, experience, culture',slots:[
+   {f:'logo',t:'Logo',q:'Marks, colours and type',L:['identity']},
+   {f:'campaign',t:'Story',q:'Campaigns and messages',L:['campaigns']},
+   {f:'app',t:'Experience',q:'Products, services and screens',L:['product','tech']},
+   {f:'community',t:'Culture',q:'Where it lives in people’s lives',L:['culture','voices']}]},
+ {id:'jtbd',name:'Jobs to be done',line:'Functional, emotional, social',slots:[
+   {f:'app',t:'Functional',q:'What task gets done?',L:['product','tech'],rx:/\b(fast|easy|save|track|manage|pay|book|order|find|tools?|features?|how to)\b/i},
+   {f:'campaign',t:'Emotional',q:'How should it feel?',rx:/\b(feel\w*|calm|joy|confiden\w*|safe|trust|delight|stress|anxi\w*|love|fun)\b/i},
+   {f:'community',t:'Social',q:'How does it make people look to others?',L:['culture','voices'],rx:/\b(status|share|community|friends?|belong\w*|social)\b/i}]},
+ {id:'time',name:'Then, now, next',line:'The archive, today, early signals',slots:[
+   {f:'vintage',t:'Then',q:'Older than five years',fn:it=>{const y=yrOf(it);return y&&y<NOWY-5?3:0}},
+   {f:'campaign',t:'Now',q:'The last five years',fn:it=>{const y=yrOf(it);return y>=NOWY-5&&y<NOWY?2:0}},
+   {f:'future',t:'Next',q:'This year and early signals',fn:it=>{const y=yrOf(it);return (y>=NOWY?2:0)+(/\b(future|next|emerging|prototype|concept)\b/i.test(ltxt(it))?1:0)}}]},
+ {id:'states',name:'Component states',line:'Empty, loading, error, success',slots:[
+   {f:'empty state',t:'Empty',q:'Nothing here yet',rx:/\b(empty|zero|no results|blank|first run|onboarding)\b/i},
+   {f:'loading screen',t:'Loading',q:'Waiting and progress',rx:/\b(loading|skeleton|progress|spinner|waiting)\b/i},
+   {f:'error message',t:'Error',q:'When something goes wrong',rx:/\b(errors?|404|fail\w*|warning|alerts?)\b/i},
+   {f:'confirmation screen',t:'Success',q:'Done and confirmed',rx:/\b(success\w*|confirm\w*|done|complete\w*|thank you|receipts?)\b/i}]}
+];
+const slotScore=(s,it)=>(s.L&&s.L.includes(it.layer)?2:0)+(s.rx&&s.rx.test(ltxt(it))?1:0)+(s.fn?s.fn(it):0);
+function clearLens(quiet){const had=groups.some(g=>g.lens)||notes.some(n=>n.lens);
+  groups.filter(g=>g.lens).forEach(g=>{const el=GEL.get(g.id);if(el)el.remove();GEL.delete(g.id)});groups=groups.filter(g=>!g.lens);
+  notes.filter(n=>n.lens).forEach(n=>{const el=NEL.get(n.id);if(el)el.remove();NEL.delete(n.id)});notes=notes.filter(n=>!n.lens);
+  store.set('lens','');saveCanvas();paintLensMenu();if(had&&!quiet)toast('Lens removed. Your references stay where they are.')}
+function applyLens(id){const L=LENSES.find(l=>l.id===id);if(!L)return;clearLens(true);
+  const fs=[...W.values()].filter(f=>f.pinned),bins=L.slots.map(()=>[]),loose=[];
+  if(!L.empty)fs.forEach(f=>{let best=-1,bs=0;L.slots.forEach((s,i)=>{const v=slotScore(s,f.it);if(v>bs){bs=v;best=i}});(best<0?loose:bins[best]).push(f)});
+  const base=(()=>{const c={};Object.values(pins).forEach(p=>{if(p.q)c[p.q]=(c[p.q]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||query||''})();
+  const slots=L.slots.map((s,i)=>({t:s.t,q:s.q,fs:bins[i],find:s.f&&base?`${base} ${s.f}`:''}));if(loose.length)slots.push({t:'Not sorted yet',q:'Drag each one into the slot where it fits',fs:loose});
+  const SW=660,GAP=64,PAD=24,TOP=96,cols=slots.length<=4?slots.length:3;
+  slots.forEach(s=>{let x=PAD,y=TOP,rowH=0;s.pos=[];s.fs.forEach(f=>{if(x>PAD&&x+f.w>SW-PAD){x=PAD;y+=rowH+20;rowH=0}s.pos.push({f,x:x+f.w/2,y:y+f.h/2});x+=f.w+20;rowH=Math.max(rowH,f.h)});s.h=Math.max(L.empty?620:440,y+rowH+PAD)});
+  const rows=[];for(let i=0;i<slots.length;i+=cols)rows.push(slots.slice(i,i+cols));
+  const totalW=cols*SW+(cols-1)*GAP,totalH=rows.reduce((h,r)=>h+Math.max(...r.map(s=>s.h)),0)+(rows.length-1)*GAP+(L.note?120:0),c=viewCenter();
+  let y0=Math.round(c.y-totalH/2);const x0=Math.round(c.x-totalW/2);
+  rows.forEach(r=>{const rh=Math.max(...r.map(s=>s.h));r.forEach((s,j)=>{const g={id:uid(),x:x0+j*(SW+GAP),y:y0,w:SW,h:rh,title:s.t,hint:s.q,find:s.find,lens:L.id};groups.push(g);drawGroup(g);
+      s.pos.forEach(p=>{place(p.f,g.x+p.x,g.y+p.y);if(pins[p.f.it.id]){pins[p.f.it.id].x=p.f.x;pins[p.f.it.id].y=p.f.y}})});y0+=rh+GAP});
+  if(L.note){const n={id:uid(),x:x0,y:y0,text:L.note,lens:L.id};notes.push(n);drawNote(n)}
+  store.set('pins',pins);store.set('lens',L.id);saveCanvas();if(pairs.length){pairs=[];drawPairs()}paintLensMenu();setBoardOnly(true);
+  const sorted=fs.length-loose.length;
+  toast(!fs.length?`${L.name} is ready. Save references, then drag them into the slots.`:L.empty?`${L.name} is ready. Drag your references into the lanes and name each one.`:`${L.name}: ${sorted} of ${fs.length} references sorted${loose.length?`, ${loose.length} need a place`:''}.`,3600)}
+function paintLensMenu(){const cur=store.get('lens','');
+  $('#lensList').innerHTML=LENSES.map(l=>`<button type="button" role="menuitem" data-lens="${l.id}"${l.id===cur?' aria-current="true"':''}><b>${esc(l.name)}</b><small>${esc(l.line)}</small></button>`).join('');
+  $('#lensOff').hidden=!groups.some(g=>g.lens);$('#lensBtn').classList.toggle('on',!!cur&&groups.some(g=>g.lens))}
+function lensMenu(on){const m=$('#lensMenu');on=on??m.hidden;m.hidden=!on;$('#lensBtn').setAttribute('aria-expanded',String(on));
+  if(on){paintLensMenu();const r=$('#lensBtn').getBoundingClientRect();m.style.left=Math.max(12,Math.min(innerWidth-m.offsetWidth-12,r.left+r.width/2-m.offsetWidth/2))+'px';m.style.bottom=(innerHeight-r.top+12)+'px';const f=m.querySelector('button');f&&f.focus()}}
+$('#lensBtn').onclick=e=>{e.stopPropagation();lensMenu()};
+world.addEventListener('pointerdown',e=>{const b=e.target.closest('.gfind');if(!b)return;e.stopPropagation();e.preventDefault();setBoardOnly(false);search(b.dataset.q);toast('Save what fits, then drag it into the slot.',3200)},true);
+$('#lensMenu').addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(b){lensMenu(false);applyLens(b.dataset.lens);return}if(e.target.closest('#lensOff')){lensMenu(false);clearLens()}});
+document.addEventListener('pointerdown',e=>{if(!$('#lensMenu').hidden&&!e.target.closest('#lensMenu,#lensBtn'))lensMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lensMenu').hidden){e.stopImmediatePropagation();lensMenu(false);$('#lensBtn').focus()}},true);
+paintLensMenu();
+$('#boardOnly').onclick=()=>setBoardOnly(!boardOnly);
 $('#shuffle').onclick=()=>{const vis=[...W.values()].filter(f=>!f.el.hidden&&!f.pinned);if(!vis.length){toast('Search first, then shuffle.');return}if(boardOnly)setBoardOnly(false);mode='shuffle';$('#groups').textContent='Group by layer';$('#tidy').textContent='Line up';layoutShuffle(vis)};
 $('#restart').onclick=()=>{setBoardOnly(false);searchSeq++;query='';$('#q').value='';[...W.values()].forEach(f=>{if(!f.pinned)removeFrame(f)});pairs=[];drawPairs();
   layerOn='all';store.set('layer','all');range=0;store.set('range',0);paintWhen();door=1;store.set('door',1);paintDoor();dialV=25;store.set('dial',25);paintDots();
