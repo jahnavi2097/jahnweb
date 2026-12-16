@@ -1123,9 +1123,9 @@ function setBoardOnly(on){boardOnly=on;document.body.classList.toggle('boardonly
 const xe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 function wrap(text,chars,maxLines){const words=String(text||'').split(/\s+/),lines=[];let cur='';for(const w of words){if((cur+' '+w).trim().length>chars){if(cur)lines.push(cur);cur=w}else cur=(cur+' '+w).trim();if(lines.length>=maxLines)break}if(cur&&lines.length<maxLines)lines.push(cur);if(lines.length===maxLines&&words.join(' ').length>lines.join(' ').length)lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…';return lines}
 async function asDataURL(it){
-  try{let url;if(it.hex)url=it.s;else url=viaW(it.s0||(/weserv/.test(it.s||'')?decodeURIComponent((it.s.match(/url=([^&]+)/)||[])[1]||''):it.L||it.s),700);
-    if(!url)return '';if(!/^https:/.test(url))url='https://'+url;
-    const r=await fetch(url,{mode:'cors'});if(!r.ok)return '';const b=await r.blob();if(b.size>4e6)return '';return await blobToData(b)}catch(e){return ''}
+  const tryUrl=async url=>{try{if(!url)return '';if(!/^https:/.test(url))url='https://'+url;const r=await fetch(url,{mode:'cors'});if(!r.ok)return '';const b=await r.blob();if(!/^image\//.test(b.type)||b.size>4e6)return '';return await blobToData(b)}catch(e){return ''}};
+  if(it.hex)return tryUrl(it.s);
+  return await tryUrl(it.s)||await tryUrl(viaW(it.s0||(/weserv/.test(it.s||'')?decodeURIComponent((it.s.match(/url=([^&]+)/)||[])[1]||''):it.L||it.s),700))||await tryUrl(it.s0)||''
 }
 async function boardSVG(){
   const fs=[...W.values()].filter(f=>f.pinned);if(!fs.length&&!groups.length&&!notes.length)return null;
