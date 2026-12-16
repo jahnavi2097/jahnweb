@@ -1050,30 +1050,34 @@ const SIGT=[
  ['Data',/\b(survey|report|study|research|data|index|poll)\b/i,'A number to quote. Check the sample and the source before it goes on a slide.'],
  ['Culture',/\b(viral|tiktok|trends?|trending|fans?|community|memes?|celebrit\w*|gen ?z)\b/i,'Attention from people rather than paid media: a moment {B} can build on or lose.']
 ];
-const sigType=t=>{for(const [n,rx,w] of SIGT)if(rx.test(t))return {n,w};return {n:'Coverage',w:'No single event here: read it for how the press describes {B}. The words it repeats are the reputation {B} has to work with.'}};
+const sigType=(t,job)=>{if(job)return {n:'Hiring',w:'Where {B} is hiring shows what it is building next. Read the role for the capability it is adding.'};for(const [n,rx,w] of SIGT)if(rx.test(t))return {n,w};return {n:'Coverage',w:'No single event here: read it for how the press describes {B}. The words it repeats are the reputation {B} has to work with.'}};
 const NUMRX=/(?:[$£€]\s?\d[\d,.]*\s?(?:million|billion|trillion|bn|m|k)?\b|\b\d[\d,.]*\s?(?:%|percent|per cent)|\b\d[\d,.]*\s?(?:million|billion|trillion|bn)\b|\b\d+(?:\.\d+)?x\b)/i;
 const sigDate=d=>{const t=Date.parse(d);return isNaN(t)?d:new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const sigBrand=(q,title)=>title&&qterms(q).every(t=>stems(title).has(t))?title.replace(/\s*\(.*\)$/,''):q.replace(/\b\w/g,c=>c.toUpperCase());
 async function sigArticles(q){
   const T=qterms(q),rel=t=>{const s=stems(t);return T.every(x=>s.has(x))};
   const gq=encodeURIComponent(/\s/.test(q)?`"${q}"`:q);
-  const [a,b,g]=await Promise.allSettled([indexSearch(q,'txt'),indexSearch(q,'img'),fetchJSON(`https://api.gdeltproject.org/api/v2/doc/doc?query=${gq}%20sourcelang:english&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=3months`,9000)]);
+  const [a,b,g,bs,rd]=await Promise.allSettled([indexSearch(q,'txt'),indexSearch(q,'img'),fetchJSON(`https://api.gdeltproject.org/api/v2/doc/doc?query=${gq}%20sourcelang:english&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=3months`,9000),fetchJSON(`https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent(q)}&limit=100&sort=latest&lang=en`,8000),fetchJSON(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&sort=new&limit=60&type=link&raw_json=1`,8000)]);
   const out=[];
   [a,b].forEach(r=>{if(r.status==='fulfilled')r.value.forEach(it=>{if(it.u&&it.d){const x=it.k==='article'?String(it.c||''):'';out.push({t:it.t,x:normTitle(x).startsWith(normTitle(it.t).slice(0,40))?'':x,u:it.u,d:String(it.d).slice(0,10),p:it.src||host(it.u)})}})});
   if(g.status==='fulfilled')(g.value.articles||[]).forEach(x=>{if(!x.url||!x.seendate)return;out.push({t:x.title,x:'',u:x.url,d:`${x.seendate.slice(0,4)}-${x.seendate.slice(4,6)}-${x.seendate.slice(6,8)}`,p:nice(x.domain)||x.domain})});
+  const SHOP=/(^|\.)(amazon|ebay|etsy|walmart|target|ulta|sephora|aliexpress|temu|shein|poshmark|depop|mercari)\.|quiz|coupon|promo-?code|discount/i,JOB=/(remoteok|remotearmy|weworkremotely|greenhouse\.io|lever\.co|workable|indeed|glassdoor|ziprecruiter|builtin|wellfound|linkedin\.com\/jobs|jobs\.|careers\.)/i;
+  const ext=(t,u,d,text)=>{if(!u||!t||!/^https:/.test(u))return;let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){return}if(/(bsky\.app|reddit\.com|redd\.it|imgur|youtu|tiktok|instagram|x\.com|twitter)/.test(h)||SHOP.test(h+u))return;const job=JOB.test(h+u);out.push({t,x:'',u,d,p:nice(h)||h,job,rel:text})};
+  if(bs.status==='fulfilled')(bs.value.posts||[]).forEach(pp=>{const e=pp.embed?.external||pp.embed?.media?.external;if(e)ext(e.title,e.uri,String(pp.record?.createdAt||'').slice(0,10),(pp.record?.text||'')+' '+(e.description||''))});
+  if(rd.status==='fulfilled')(rd.value.data?.children||[]).forEach(({data:pp})=>{if(!pp||pp.over_18||pp.is_self)return;ext(pp.title,pp.url_overridden_by_dest||pp.url,new Date(pp.created_utc*1000).toISOString().slice(0,10),pp.title)});
   const seen=new Set();
-  return out.filter(o=>o.t&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&clean(o.t+' '+o.x)&&!GRAPHIC.test(o.t)&&rel(o.t+' '+o.x)&&safeUrl(o.u))
-    .filter(o=>{const k=normTitle(o.t);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.d.localeCompare(a.d))}
+  return out.filter(o=>o.t&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&clean(o.t+' '+o.x)&&!GRAPHIC.test(o.t)&&rel(o.t+' '+o.x+' '+(o.rel||''))&&safeUrl(o.u))
+    .filter(o=>{const k=normTitle(o.t),k2=o.u.split(/[?#]/)[0];if(seen.has(k)||seen.has(k2))return false;seen.add(k);seen.add(k2);return true}).sort((a,b)=>b.d.localeCompare(a.d))}
 const sigNum=a=>{const m=(a.t+' '+a.x).match(NUMRX);return m?m[0].trim():''};
 const sigSentence=a=>{const parts=(a.t+'. '+a.x).split(/(?<=[.!?])\s+/);return (parts.find(p=>NUMRX.test(p))||'').trim()};
 let sigState=null;
-function sigCard(a,B){const ty=sigType(a.t+' '+a.x),n=sigNum(a);
+function sigCard(a,B){const ty=sigType(a.t+' '+a.x,a.job),n=sigNum(a);
   return `<article class="sg-card"><div class="sg-meta"><span class="sg-type">${esc(ty.n)}</span><time datetime="${esc(a.d)}">${esc(sigDate(a.d))}</time><span>${esc(a.p)}</span></div><a class="sg-t" href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${esc(a.t)}</a>${n?`<p class="sg-num">${esc(n)}</p>`:''}${a.x?`<p class="sg-x">${esc(a.x.slice(0,180))}${a.x.length>180?'…':''}</p>`:''}<p class="sg-sw"><b>So what</b>${esc(ty.w.replace(/\{B\}/g,B))}</p></article>`}
 function sigList(){const s=sigState;if(!s)return '';const now=Date.now(),age=a=>(now-Date.parse(a.d))/864e5,shown=s.arts.slice(0,s.n);
   const bands=[['This month',a=>age(a)<=31],['The last three months',a=>age(a)>31&&age(a)<=92],['This year and earlier',a=>age(a)>92]];
   return bands.map(([h,f])=>{const xs=shown.filter(f);return xs.length?`<h4 class="sg-h">${h}</h4>${xs.map(a=>sigCard(a,s.B)).join('')}`:''}).join('')+(s.arts.length>s.n?`<button type="button" class="sg-more" id="sgMore">Show ${Math.min(10,s.arts.length-s.n)} more</button>`:'')}
 function sigText(claude){const s=sigState;if(!s)return '';const lines=[`Signals: ${s.B}, ${sigDate(new Date().toISOString())}`,''];
-  s.arts.slice(0,s.n).forEach(a=>{const ty=sigType(a.t+' '+a.x),n=sigNum(a);lines.push(`- ${ty.n}: ${a.t} (${a.p}, ${sigDate(a.d)})${n?` Key number: ${n}.`:''}`,`  So what: ${ty.w.replace(/\{B\}/g,s.B)}`,`  Source: ${a.u}`)});
+  s.arts.slice(0,s.n).forEach(a=>{const ty=sigType(a.t+' '+a.x,a.job),n=sigNum(a);lines.push(`- ${ty.n}: ${a.t} (${a.p}, ${sigDate(a.d)})${n?` Key number: ${n}.`:''}`,`  So what: ${ty.w.replace(/\{B\}/g,s.B)}`,`  Source: ${a.u}`)});
   if(claude)return `You are a brand strategist writing a weekly Signals digest about ${s.B} for a strategy team and its clients.\n\nBelow are recent news items about ${s.B}, newest first, each with its source. For each item, write one sharp "so what" in plain English: what it means for ${s.B}'s brand, customers or competitors, and what a strategist should do with it. Do not restate the headline. Then write the three most important implications across all the items, each tied to the items that support it. Keep every source link.\n\n${lines.slice(2).join('\n')}`;
   return lines.join('\n')}
 async function loadSignals(q){
@@ -1093,7 +1097,7 @@ async function loadSignals(q){
   const arts=await artsP;if(sigFor!==q)return;
   sigState={q,B,arts,n:12};
   const now=Date.now(),d90=arts.filter(a=>now-Date.parse(a.d)<=92*864e5).length,pubs={},types={};
-  arts.slice(0,40).forEach(a=>{pubs[a.p]=(pubs[a.p]||0)+1;const n=sigType(a.t+' '+a.x).n;if(n!=='Coverage')types[n]=(types[n]||0)+1});
+  arts.slice(0,40).forEach(a=>{pubs[a.p]=(pubs[a.p]||0)+1;const n=sigType(a.t+' '+a.x,a.job).n;if(n!=='Coverage')types[n]=(types[n]||0)+1});
   const topPub=Object.entries(pubs).sort((a,b)=>b[1]-a[1])[0],topType=Object.entries(types).sort((a,b)=>b[1]-a[1])[0];
   const glance=`<ul class="sg-glance"><li><b>${d90}</b><span>${d90===1?'article':'articles'} in the last three months</span></li>${topPub?(qterms(q).every(t=>stems(topPub[0]).has(t))?`<li><b>${esc(B)}’s own channels</b><span>publish the most (${topPub[1]} of the latest ${Math.min(40,arts.length)})</span></li>`:`<li><b>${esc(topPub[0])}</b><span>covers ${esc(B)} most (${topPub[1]} of the latest ${Math.min(40,arts.length)})</span></li>`):''}${topType?`<li><b>${esc(topType[0])}</b><span>is the most common kind of news</span></li>`:''}${pvChip}</ul>`;
   const nums=arts.map(a=>({a,s:sigSentence(a)})).filter(o=>o.s&&o.s.length<260).slice(0,6);
