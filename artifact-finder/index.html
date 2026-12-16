@@ -178,6 +178,35 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #toast.on{opacity:1}
 
 /* artifact-finder additions */
+#sigBody .sg-head{padding:2px 0 14px;border-bottom:1px solid #eaecf0;margin-bottom:14px}
+#sigBody .sg-head h3{margin:0;font:400 34px/1.05 var(--serif)}
+#sigBody .sg-head p{margin:6px 0 12px;font-size:13px;color:var(--mute)}
+#sigBody .sg-acts{display:flex;gap:6px;flex-wrap:wrap}
+#sigBody .sg-acts button,#sigBody .sg-more{height:34px;padding:0 14px;border-radius:999px;border:1px solid #c8ccd1;background:#fff;font-size:13px}
+#sigBody .sg-acts button:hover,#sigBody .sg-more:hover{border-color:#72777d}
+#sigBody .sg-glance{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sigBody .sg-glance li:last-child:nth-child(odd){grid-column:1/-1}
+#sigBody .sg-glance li{background:var(--frame);border:1px solid #eaecf0;padding:10px 12px;display:grid;gap:3px}
+#sigBody .sg-glance b{font:400 24px/1.05 var(--serif);overflow-wrap:anywhere}
+#sigBody .sg-glance span{font-size:12px;line-height:1.35;color:var(--mute)}
+#sigBody .sg-sec{margin:24px 0 4px;font:400 24px/1.1 var(--serif)}
+#sigBody .sg-h{margin:16px 0 0;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#sigBody .sg-card{padding:14px 0;border-bottom:1px solid #eaecf0}
+#sigBody .sg-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--mute)}
+#sigBody .sg-type{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:#eaecf0;border-radius:999px;padding:2px 8px}
+#sigBody .sg-t{display:block;margin:7px 0 0;font:400 19px/1.22 var(--serif);color:var(--ink);text-decoration:none}
+#sigBody .sg-t:hover{color:var(--link);text-decoration:underline}
+#sigBody .sg-num{display:inline-block;margin:8px 0 0;font:400 22px/1 var(--serif);color:var(--link)}
+#sigBody .sg-x{margin:6px 0 0;font-size:13px;line-height:1.45;color:#54595d}
+#sigBody .sg-sw{margin:10px 0 0;padding:8px 10px 8px 12px;border-left:2px solid var(--ink);background:var(--frame);font-size:13px;line-height:1.45}
+#sigBody .sg-sw b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+#sigBody .sg-more{margin:14px 0 0}
+#sigBody .sg-note{margin:12px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+#sigBody .sg-nums{list-style:none;margin:6px 0 0;padding:0}
+#sigBody .sg-nums li{padding:10px 0;border-bottom:1px solid #eaecf0}
+#sigBody .sg-nums p{margin:0;font-size:13.5px;line-height:1.45}
+#sigBody .sg-nums a{font-size:12px;color:var(--link)}
+
 .grp .gq{margin:2px 16px 0 42px;font-size:14px;color:var(--mute)}
 .grp .gfind{font-size:13px;color:var(--link);padding:0 2px;border-radius:3px}
 .grp .gfind:hover{text-decoration:underline}
@@ -1006,20 +1035,77 @@ function status(r,assoc,lr){const rangeNote=range&&r.hidden?` · ${r.hidden} hid
 
 /* ---------- signals (charts) ---------- */
 let sigFor='';
+/* ---------- Signals: sourced news, newest first, each with a so-what ---------- */
+const SIGT=[
+ ['Cutbacks',/\b(layoffs?|lays off|job cuts|cuts? jobs|closes|closing|closures?|shut(s|ting)? down|bankrupt\w*|restructur\w*|downsiz\w*)\b/i,'Retreat leaves room: competitors and partners may move into the space {B} is giving up.'],
+ ['Legal',/\b(lawsuits?|sues|sued|settle\w*|ftc|regulators?|fined|fines?|bans?|banned|recalls?|recalled|investigation|probe)\b/i,'A risk to trust. Watch how {B} talks about it, and whether competitors use the moment.'],
+ ['Leadership',/\b(ceo|cmo|chief \w+ officer|appoint\w*|names new|new (ceo|cmo|president|chief)|hires?|steps? down|resign\w*)\b/i,'New leaders bring new priorities. Expect changes to brand, product or agency choices within the year.'],
+ ['Money',/\b(earnings|revenue|profits?|quarterly|funding|raises?|valuation|ipo|acquir\w*|acquisitions?|stake|investors?|sales (rose|fell|grew|jumped|dropped))\b/i,'Money moves set priorities. {B}’s next year of marketing will follow where this points.'],
+ ['Partnership',/\b(partner\w*|collab\w*|teams? up|teamed up|joins forces|tie-?up|licens\w*)\b/i,'{B} is borrowing another brand’s audience and credibility, a clue to where it expects growth.'],
+ ['Rebrand',/\b(rebrand\w*|revamp\w*|refresh\w*|new look|new logo|brand identity|redesign\w*)\b/i,'{B} is changing how it looks and sounds. Rivals will now be judged against it, and so will every one of {B}’s own touchpoints.'],
+ ['Launch',/\b(launch\w*|unveil\w*|introduc\w*|debut\w*|new (line|product|collection|range|app|service|flavou?r|formula)|releases?|drops?)\b/i,'{B} is stretching what it sells. Check whether this changes what {B} is known for, and how rivals answer.'],
+ ['Expansion',/\b(opens?|opening|expan\w*|stores?|retail\w*|wholesale|enters?|arrives? in|international|global)\b/i,'{B} is meeting customers in new places; what works there will shape its look and its offer.'],
+ ['Campaign',/\b(campaign|ads?|advert\w*|commercial|creative|agency|tagline|super bowl|influencers?|ambassador)\b/i,'Shows the story {B} wants told now. Set it beside competitors’ messages to find the space no one holds.'],
+ ['AI and tech',/\b(ai|artificial intelligence|genai|chatbots?|agents?|apps?|digital|platform)\b/i,'Technology as brand story: check whether it changes the customer’s experience or only the headline.'],
+ ['Data',/\b(survey|report|study|research|data|index|poll)\b/i,'A number to quote. Check the sample and the source before it goes on a slide.'],
+ ['Culture',/\b(viral|tiktok|trends?|trending|fans?|community|memes?|celebrit\w*|gen ?z)\b/i,'Attention from people rather than paid media: a moment {B} can build on or lose.']
+];
+const sigType=t=>{for(const [n,rx,w] of SIGT)if(rx.test(t))return {n,w};return {n:'Coverage',w:'No single event here: read it for how the press describes {B}. The words it repeats are the reputation {B} has to work with.'}};
+const NUMRX=/(?:[$£€]\s?\d[\d,.]*\s?(?:million|billion|trillion|bn|m|k)?\b|\b\d[\d,.]*\s?(?:%|percent|per cent)|\b\d[\d,.]*\s?(?:million|billion|trillion|bn)\b|\b\d+(?:\.\d+)?x\b)/i;
+const sigDate=d=>{const t=Date.parse(d);return isNaN(t)?d:new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const sigBrand=(q,title)=>title&&qterms(q).every(t=>stems(title).has(t))?title.replace(/\s*\(.*\)$/,''):q.replace(/\b\w/g,c=>c.toUpperCase());
+async function sigArticles(q){
+  const T=qterms(q),rel=t=>{const s=stems(t);return T.every(x=>s.has(x))};
+  const gq=encodeURIComponent(/\s/.test(q)?`"${q}"`:q);
+  const [a,b,g]=await Promise.allSettled([indexSearch(q,'txt'),indexSearch(q,'img'),fetchJSON(`https://api.gdeltproject.org/api/v2/doc/doc?query=${gq}%20sourcelang:english&mode=artlist&format=json&maxrecords=75&sort=datedesc&timespan=3months`,9000)]);
+  const out=[];
+  [a,b].forEach(r=>{if(r.status==='fulfilled')r.value.forEach(it=>{if(it.u&&it.d){const x=it.k==='article'?String(it.c||''):'';out.push({t:it.t,x:normTitle(x).startsWith(normTitle(it.t).slice(0,40))?'':x,u:it.u,d:String(it.d).slice(0,10),p:it.src||host(it.u)})}})});
+  if(g.status==='fulfilled')(g.value.articles||[]).forEach(x=>{if(!x.url||!x.seendate)return;out.push({t:x.title,x:'',u:x.url,d:`${x.seendate.slice(0,4)}-${x.seendate.slice(4,6)}-${x.seendate.slice(6,8)}`,p:nice(x.domain)||x.domain})});
+  const seen=new Set();
+  return out.filter(o=>o.t&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&clean(o.t+' '+o.x)&&!GRAPHIC.test(o.t)&&rel(o.t+' '+o.x)&&safeUrl(o.u))
+    .filter(o=>{const k=normTitle(o.t);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.d.localeCompare(a.d))}
+const sigNum=a=>{const m=(a.t+' '+a.x).match(NUMRX);return m?m[0].trim():''};
+const sigSentence=a=>{const parts=(a.t+'. '+a.x).split(/(?<=[.!?])\s+/);return (parts.find(p=>NUMRX.test(p))||'').trim()};
+let sigState=null;
+function sigCard(a,B){const ty=sigType(a.t+' '+a.x),n=sigNum(a);
+  return `<article class="sg-card"><div class="sg-meta"><span class="sg-type">${esc(ty.n)}</span><time datetime="${esc(a.d)}">${esc(sigDate(a.d))}</time><span>${esc(a.p)}</span></div><a class="sg-t" href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${esc(a.t)}</a>${n?`<p class="sg-num">${esc(n)}</p>`:''}${a.x?`<p class="sg-x">${esc(a.x.slice(0,180))}${a.x.length>180?'…':''}</p>`:''}<p class="sg-sw"><b>So what</b>${esc(ty.w.replace(/\{B\}/g,B))}</p></article>`}
+function sigList(){const s=sigState;if(!s)return '';const now=Date.now(),age=a=>(now-Date.parse(a.d))/864e5,shown=s.arts.slice(0,s.n);
+  const bands=[['This month',a=>age(a)<=31],['The last three months',a=>age(a)>31&&age(a)<=92],['This year and earlier',a=>age(a)>92]];
+  return bands.map(([h,f])=>{const xs=shown.filter(f);return xs.length?`<h4 class="sg-h">${h}</h4>${xs.map(a=>sigCard(a,s.B)).join('')}`:''}).join('')+(s.arts.length>s.n?`<button type="button" class="sg-more" id="sgMore">Show ${Math.min(10,s.arts.length-s.n)} more</button>`:'')}
+function sigText(claude){const s=sigState;if(!s)return '';const lines=[`Signals: ${s.B}, ${sigDate(new Date().toISOString())}`,''];
+  s.arts.slice(0,s.n).forEach(a=>{const ty=sigType(a.t+' '+a.x),n=sigNum(a);lines.push(`- ${ty.n}: ${a.t} (${a.p}, ${sigDate(a.d)})${n?` Key number: ${n}.`:''}`,`  So what: ${ty.w.replace(/\{B\}/g,s.B)}`,`  Source: ${a.u}`)});
+  if(claude)return `You are a brand strategist writing a weekly Signals digest about ${s.B} for a strategy team and its clients.\n\nBelow are recent news items about ${s.B}, newest first, each with its source. For each item, write one sharp "so what" in plain English: what it means for ${s.B}'s brand, customers or competitors, and what a strategist should do with it. Do not restate the headline. Then write the three most important implications across all the items, each tied to the items that support it. Keep every source link.\n\n${lines.slice(2).join('\n')}`;
+  return lines.join('\n')}
 async function loadSignals(q){
-  if(sigFor===q)return;sigFor=q;const box=$('#sigBody');box.innerHTML='<p class="sm">Loading signals…</p>';
-  const parts=[];
-  try{const s=await fetchJSON(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srsearch=${encodeURIComponent(q)}&srlimit=1`);const title=s.query?.search?.[0]?.title;
+  if(sigFor===q)return;sigFor=q;const box=$('#sigBody');box.innerHTML='<p class="sm">Gathering news, numbers and attention for “'+esc(q)+'”…</p>';
+  let title='',pvChip='',pvChart='',hnChart='';
+  try{const s=await fetchJSON(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srsearch=${encodeURIComponent(q)}&srlimit=1`);title=s.query?.search?.[0]?.title||'';
     if(title){const end=new Date(),start=new Date(end.getFullYear()-2,end.getMonth(),1),f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}01`;
       const pv=await fetchJSON(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(title.replace(/ /g,'_'))}/monthly/${f(start)}/${f(end)}`);
-      const pts=(pv.items||[]).map(x=>({l:x.timestamp.slice(0,6),v:x.views}));if(pts.length>2)parts.push(chartLine(`Reading interest: “${title}” on Wikipedia`,'Monthly page views, last 2 years',pts,`Source: Wikimedia pageviews API · en.wikipedia.org/wiki/${title.replace(/ /g,'_')}`))}}catch(e){}
+      const pts=(pv.items||[]).map(x=>({l:x.timestamp.slice(0,6),v:x.views}));
+      if(pts.length>2){pvChart=chartLine(`Reading interest: “${title}” on Wikipedia`,'Monthly page views, last 2 years',pts,`Source: Wikimedia pageviews API · en.wikipedia.org/wiki/${title.replace(/ /g,'_')}`);
+        const full=pts.slice(0,-1),last=full.at(-1),base=full.slice(-13,-1);if(last&&base.length>=6){const avg=base.reduce((n,p)=>n+p.v,0)/base.length,ch=Math.round((last.v-avg)/avg*100);pvChip=`<li><b>${ch>0?'+':''}${ch}%</b><span>Wikipedia reading last month, against its 12-month average</span></li>`}}}}catch(e){}
+  const B=sigBrand(q,title);
+  const artsP=sigArticles(q).catch(()=>[]);
   try{const y=new Date().getFullYear(),yrs=[];for(let i=7;i>=0;i--)yrs.push(y-i);
     const counts=await Promise.all(yrs.map(async yr=>{const a=Date.UTC(yr,0,1)/1000,b=Date.UTC(yr+1,0,1)/1000;const r=await fetchJSON(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=story&hitsPerPage=0&numericFilters=created_at_i>=${a},created_at_i<${b}`);return {l:yr===y?yr+' so far':String(yr),v:r.nbHits||0}}));
-    if(counts.some(c=>c.v))parts.push(chartBars(`Tech conversation: “${q}” on Hacker News`,'Stories mentioning it per year',counts,'Source: Hacker News via the Algolia search API'))}catch(e){}
-  const byL=LAYERS.map(([k,n])=>({l:n,v:[...W.values()].filter(f=>f.it.layer===k&&!f.drift).length}));
-  if(byL.some(x=>x.v))parts.push(chartBars('What this search found, by layer','Direct references on the wall',byL,'Source: this search'));
-  box.innerHTML=parts.join('')||'<p class="sm">No signals found for this search.</p>';
+    if(counts.some(c=>c.v))hnChart=chartBars(`Tech conversation: “${q}” on Hacker News`,'Stories mentioning it per year',counts,'Source: Hacker News via the Algolia search API')}catch(e){}
+  const arts=await artsP;if(sigFor!==q)return;
+  sigState={q,B,arts,n:12};
+  const now=Date.now(),d90=arts.filter(a=>now-Date.parse(a.d)<=92*864e5).length,pubs={},types={};
+  arts.slice(0,40).forEach(a=>{pubs[a.p]=(pubs[a.p]||0)+1;const n=sigType(a.t+' '+a.x).n;if(n!=='Coverage')types[n]=(types[n]||0)+1});
+  const topPub=Object.entries(pubs).sort((a,b)=>b[1]-a[1])[0],topType=Object.entries(types).sort((a,b)=>b[1]-a[1])[0];
+  const glance=`<ul class="sg-glance"><li><b>${d90}</b><span>${d90===1?'article':'articles'} in the last three months</span></li>${topPub?(qterms(q).every(t=>stems(topPub[0]).has(t))?`<li><b>${esc(B)}’s own channels</b><span>publish the most (${topPub[1]} of the latest ${Math.min(40,arts.length)})</span></li>`:`<li><b>${esc(topPub[0])}</b><span>covers ${esc(B)} most (${topPub[1]} of the latest ${Math.min(40,arts.length)})</span></li>`):''}${topType?`<li><b>${esc(topType[0])}</b><span>is the most common kind of news</span></li>`:''}${pvChip}</ul>`;
+  const nums=arts.map(a=>({a,s:sigSentence(a)})).filter(o=>o.s&&o.s.length<260).slice(0,6);
+  const numHTML=nums.length?`<h3 class="sg-sec">Numbers in the news</h3><ul class="sg-nums">${nums.map(({a,s})=>`<li><p>${esc(s)}</p><a href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${esc(a.p)}, ${esc(sigDate(a.d))}</a></li>`).join('')}</ul>`:'';
+  box.innerHTML=`<div class="sg-head"><h3>${esc(B)}</h3><p>Newest first. Every item links to its source.</p><div class="sg-acts"><button type="button" id="sgCopy">Copy as bullets</button><button type="button" id="sgClaude">Copy prompt for Claude</button></div></div>${glance}`+
+    (arts.length?`<h3 class="sg-sec">Latest signals</h3><div id="sgList">${sigList()}</div><p class="sg-note">The so-what lines come from the kind of news each item is, so treat them as a starting point. Copy prompt for Claude asks Claude to write sharper ones from the same sources.</p>`:`<p class="sm">No recent articles found for “${esc(q)}”. Try the brand’s full name.</p>`)+
+    numHTML+(pvChart||hnChart?`<h3 class="sg-sec">Attention over time</h3>${pvChart}${hnChart}`:'');
 }
+$('#sigBody').addEventListener('click',async e=>{
+  if(e.target.closest('#sgMore')){sigState.n+=10;$('#sgList').innerHTML=sigList();return}
+  const c=e.target.closest('#sgCopy,#sgClaude');if(!c||!sigState)return;
+  try{await navigator.clipboard.writeText(sigText(c.id==='sgClaude'));toast(c.id==='sgClaude'?'Copied. Paste it into Claude.':'Copied as bullets, with sources.')}catch(err){toast('Copying was blocked by the browser.')}});
 function chartLine(title,sub,pts,src){const W2=520,H=180,p=34,mx=Math.max(...pts.map(x=>x.v))||1;const X=i=>p+i*(W2-p-10)/(pts.length-1),Y=v=>H-24-(v/mx)*(H-50);
   const path=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.v).toFixed(1)}`).join('');const fmt=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':v;
   return `<figure class="ch"><figcaption><b>${esc(title)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="0 0 ${W2} ${H}" role="img" aria-label="${esc(title)}"><line x1="${p}" x2="${W2-10}" y1="${H-24}" y2="${H-24}" stroke="#c8ccd1"/><text x="${p-6}" y="${Y(mx)+4}" text-anchor="end" class="ax">${fmt(mx)}</text><text x="${p-6}" y="${H-20}" text-anchor="end" class="ax">0</text><path d="${path}" fill="none" stroke="#202122" stroke-width="1.6"/><text x="${p}" y="${H-6}" class="ax">${pts[0].l.slice(0,4)}-${pts[0].l.slice(4)}</text><text x="${W2-10}" y="${H-6}" text-anchor="end" class="ax">${pts[pts.length-1].l.slice(0,4)}-${pts[pts.length-1].l.slice(4)}</text></svg><p class="src">${esc(src)}</p></figure>`}
