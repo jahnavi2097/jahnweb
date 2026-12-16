@@ -1,66 +1,66 @@
 {
 "updated": "2026-12-16",
-"total": 72475,
-"images": 19932,
+"total": 73042,
+"images": 20279,
 "shards": {
 "2026-12": {
-"img": 3739,
-"txt": 2521
+"img": 4087,
+"txt": 2637
 },
 "2026-11": {
 "img": 2028,
-"txt": 2342
+"txt": 2356
 },
 "2026-10": {
 "img": 1490,
-"txt": 1825
+"txt": 1840
 },
 "2026-09": {
 "img": 1197,
-"txt": 1778
+"txt": 1782
 },
 "2026-08": {
 "img": 1007,
-"txt": 1306
+"txt": 1316
 },
 "2026-07": {
 "img": 956,
-"txt": 1540
+"txt": 1541
 },
 "2026-06": {
 "img": 901,
-"txt": 1844
+"txt": 1847
 },
 "2026-05": {
 "img": 796,
-"txt": 1606
+"txt": 1609
 },
 "2026-04": {
 "img": 811,
-"txt": 1510
+"txt": 1512
 },
 "2026-03": {
 "img": 552,
-"txt": 1580
+"txt": 1586
 },
 "2026-02": {
 "img": 450,
-"txt": 1465
+"txt": 1469
 },
 "2026-01": {
 "img": 349,
-"txt": 1333
+"txt": 1336
 },
 "2025": {
-"img": 2791,
-"txt": 5413
+"img": 2790,
+"txt": 5414
 },
 "2024": {
 "img": 950,
-"txt": 4820
+"txt": 4823
 },
 "2023": {
-"txt": 4567,
+"txt": 4573,
 "img": 402
 },
 "2022": {
@@ -69,43 +69,43 @@
 },
 "2021": {
 "img": 240,
-"txt": 4103
+"txt": 4105
 },
 "2020": {
-"txt": 3120,
+"txt": 3122,
 "img": 126
 },
 "2019": {
-"txt": 3000,
+"txt": 3002,
 "img": 99
 },
 "2018": {
-"txt": 658,
+"txt": 662,
 "img": 114
 },
 "2017": {
-"txt": 720,
+"txt": 723,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 314
+"txt": 320
 },
 "2015": {
-"txt": 217,
+"txt": 219,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 189
+"txt": 193
 },
 "2013": {
-"txt": 100,
+"txt": 102,
 "img": 13
 },
 "2012": {
 "img": 26,
-"txt": 50
+"txt": 51
 },
 "2011": {
 "img": 30,
@@ -113,7 +113,7 @@
 },
 "0000": {
 "img": 12,
-"txt": 65
+"txt": 66
 }
 },
 "sources": {
@@ -600,6 +600,7 @@
 "Esports Insider",
 "Esquire",
 "EssilorLuxottica",
+"Euronews",
 "Euronews.com",
 "European Sponsorship Association",
 "Event Industry News",
@@ -627,11 +628,13 @@
 "FanDuel",
 "Fashion Times UK",
 "Fashion United",
+"Fashion United UK",
 "FashionNetwork - The World's Fashion Business News",
 "FashionNetwork France",
 "Fashionista",
 "Fast Casual",
 "Fast Company",
+"Favikon",
 "Fierce Network",
 "Fierce Pharma",
 "Filtration and Separation",
@@ -640,6 +643,7 @@
 "FirstShowing.net",
 "Firstpost",
 "Flight Hacks",
+"Florida Today",
 "Food & Beverage Magazine",
 "Food & Wine",
 "Food Business Middle East & Africa",
@@ -687,6 +691,7 @@
 "Glam Adelaide",
 "Glamour South Africa",
 "Glamour UK",
+"Global Advisory Experts",
 "Global Dating Insights",
 "Global Drinks Intel",
 "Global Travel Retail Magazine",
@@ -705,7 +710,6 @@
 "Grocery Trader",
 "Gulf Business",
 "HBS Dealer",
-"HDFC Sky",
 "HOLA",
 "HUGO BOSS Group",
 "Happi | Household And Personal Products Industry",
@@ -933,6 +937,7 @@
 "Motherly",
 "Motor Transport",
 "Motor1.com",
+"MotorBiscuit",
 "Motorsport.com",
 "Mountain West Conference",
 "MovieWeb",
@@ -1157,6 +1162,7 @@
 "SK hynix",
 "SMEStreet",
 "SMH.com.au",
+"SRQ Magazine",
 "SYFY",
 "Sahi",
 "Salmon Business",
@@ -1234,6 +1240,7 @@
 "Stories From Hilton",
 "Storyboard18",
 "StreamTV Insider",
+"StreetInsider",
 "Substack",
 "Supermarket News",
 "Surface Magazine",
@@ -1448,6 +1455,7 @@
 "VICE",
 "VISTA.Today",
 "VML",
+"VOGUE 香港",
 "Valley News Live",
 "Vanderbilt Commodores",
 "Vanguard News",
@@ -1464,7 +1472,6 @@
 "VnExpress International",
 "Vocal",
 "Vogue",
-"Vogue Hong Kong",
 "Vogue Scandinavia",
 "Voicebot.ai",
 "Vox",
@@ -1492,6 +1499,7 @@
 "Webby Awards",
 "Webull",
 "Wendy's",
+"WhatTheyThink",
 "Wholesale Manager",
 "Wide Open Country",
 "Wine Business",
@@ -1553,7 +1561,6 @@
 "gildancorp.com",
 "glossy.co",
 "go.sevenfifty.com",
-"gosee.news",
 "graziamagazine.com",
 "https://marketingreport.one/",
 "https://moto-perpetuo.com/",
@@ -1636,6 +1643,7 @@
 "www.portada-online.com",
 "www.prmoment.com",
 "www.publicisgroupeuk.com",
+"www.sc.com",
 "www.sprinter.com.au",
 "www.surgeactivism.org",
 "www.the-sun.com",
@@ -3173,6 +3181,7 @@
 "AL.com",
 "ANI News",
 "AOI Pro. Inc.",
+"AOL.com",
 "AP News",
 "APAnews - Agence de Presse Africaine",
 "ASU News",
@@ -3442,7 +3451,6 @@
 "City AM",
 "City of Covington, Kentucky (.gov)",
 "Clash Magazine",
-"CleanTechnica",
 "ClutchPoints",
 "CoStar",
 "Collater.al Magazine",
@@ -3974,6 +3982,7 @@
 "Mashable India",
 "Mashable SEA",
 "Mashed",
+"Mastercard",
 "McKinsey & Company",
 "McKnight's Long-Term Care News",
 "McMaster News",
@@ -4079,6 +4088,7 @@
 "News.com.au",
 "News18",
 "News24",
+"NewsBreak: Local News & Alerts",
 "NewsGuard's Reality Check",
 "NewscastStudio",
 "Newsweek",
@@ -4136,6 +4146,7 @@
 "PMLiVE",
 "POLITICO Pro",
 "POLITICO.eu",
+"PPC Land",
 "PR Newswire",
 "PR Newswire Asia",
 "PR Newswire Canada",
@@ -4151,6 +4162,7 @@
 "Page Six",
 "Palm Beach ArtsPaper",
 "Palo Alto Networks",
+"Panthers Wire",
 "Paralympic.org.",
 "Parametric Architecture",
 "Paramount Press Express",
