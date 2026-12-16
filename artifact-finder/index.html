@@ -1734,15 +1734,16 @@ function pickWorld(P,seed){
   const picks=['movement','designer','brand','place','wild'].map(pick);
   picks.forEach(x=>{seen.add(x.n);use[x.n]=(use[x.n]||0)+1});worldSeen.set(P.B,seen);
   Object.keys(use).forEach(k=>{if(!picks.some(x=>x.n===k))use[k]=Math.max(0,use[k]*.85-.05)});store.set('worldUse',use);
+  const ADJ={heritage:'rooted in history',ornate:'richly decorated',democratic:'open to everyone',crafted:'handmade',luxurious:'luxurious',sporty:'full of energy',sunny:'sunlit'},adj=t=>ADJ[t]||t;
   const used=new Set(),and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||'';
   picks.forEach(x=>{let tg=top.filter(t=>x.t.includes(t));const fresh=tg.filter(t=>!used.has(t));tg=(fresh.length?fresh:tg).slice(0,2);tg.forEach(t=>used.add(t));
-    const cat=x.c.find(c=>P.cats.includes(c)),cn=cat?WCN[cat]:'',org=P.origin&&x.o===P.origin,q=and(tg),B=P.B;
+    const cat=x.c.find(c=>P.cats.includes(c)),cn=cat?WCN[cat]:'',org=P.origin&&x.o===P.origin,q=and(tg.map(adj)),B=P.B;
     x.why=!tg.length?`A deliberate contrast, so ${B}’s world doesn’t look like the rest of its category.`
      :x.k==='movement'?`Gives ${B} a visual language for feeling ${q}${org?', from the same part of the world':''}.`
      :x.k==='designer'?`Proof that ${q} can still look designed${cn?`; the work holds up in ${cn}`:''}.`
-     :x.k==='brand'?`Already owns ${q}${cn?` in ${cn}`:''}. Study how, without copying the look.`
+     :x.k==='brand'?`Already shows how ${cn?`a brand in ${cn}`:'a brand'} can feel ${q}. Study how, without copying the look.`
      :x.k==='place'?`A real place that feels ${q}, so ${B}’s world is set somewhere specific${org?', and on home ground':''}.`
-     :`Adds a ${tg[0]} texture that ${B}’s category rarely uses.`});
+     :`Brings ${adj(tg[0])} detail from outside ${B}’s category, as the surprise.`});
   return picks.map(x=>({...x}))}
 function worldQualities(P,picks){const c={};Object.entries(P.q).forEach(([t,v])=>c[t]=(c[t]||0)+v);picks.forEach(x=>x.t.forEach(t=>c[t]=(c[t]||0)+1.5));return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([t])=>t).filter(t=>WPAIR[t]).slice(0,3)}
 function worldPalette(picks){const out=[],near=(a,b)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])<60};
