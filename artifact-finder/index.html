@@ -133,6 +133,9 @@ a{color:inherit}
 #dock button{height:38px;padding:0 14px;border-radius:999px;font-size:13px;white-space:nowrap;flex:none}
 #dock button:hover{background:#f1f2f3}
 #dock button.on{background:var(--ink);color:#fff}
+#dock #sigBtn{background:rgba(51,102,204,.1);color:var(--link);font-weight:500;display:inline-flex;align-items:center;gap:7px}
+#dock #sigBtn::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--link);box-shadow:0 0 0 3px rgba(51,102,204,.18)}
+#dock #sigBtn:hover{background:rgba(51,102,204,.18)}
 #dock .ic{width:38px;padding:0;display:grid;place-items:center;font-size:18px;line-height:1}
 @media(max-width:640px){#mark{padding:8px 12px}#mark h1{font-size:22px}#mark p{display:none}#dock{bottom:12px}#search{width:620px}#q{font-size:40px}#go{width:58px;height:58px}#status,#dots{font-size:24px}#dots button{width:30px;height:34px}#top{top:auto;bottom:74px;right:12px}#top .chip span{display:none}}
 
