@@ -185,43 +185,94 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #top #worldBtn{grid-column:1/-1;justify-content:center;gap:8px;background:rgba(255,255,255,.94);border-color:#c8ccd1;font-weight:500}
 #top #worldBtn::before{content:'✦';font-family:var(--sans);font-size:11px;color:var(--mute)}
 #top #worldBtn:hover{border-color:var(--ink)}
-#bworld{align-items:stretch;justify-content:center;padding:0;background:rgba(255,255,255,.97)}
-#worldBox{width:100%;max-width:1120px;height:100vh;overflow:auto;padding:64px 40px 96px;overscroll-behavior:contain}
-#worldBox .wload{margin-top:30vh;text-align:center;font:400 28px/1.2 var(--serif);color:var(--mute)}
-#worldBox .wh{padding-bottom:28px;border-bottom:1px solid var(--line)}
-#worldBox .weye,#worldBox .wk{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-#worldBox h2{margin:10px 0 14px;font-size:clamp(56px,9vw,112px);line-height:.95;font-weight:400;letter-spacing:-.01em;overflow-wrap:anywhere}
-#worldBox .wacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-#worldBox .wacts button{height:36px;padding:0 16px;border-radius:999px;border:1px solid #c8ccd1;background:#fff;font-size:13px}
+@media(max-width:640px){#top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}#top .brk{display:block;flex-basis:100%;height:0}#top #sigBtn,#top #worldBtn{flex:none}}
+#bworld{align-items:stretch;justify-content:center;padding:0;background:#fff}
+#bworld>.x{z-index:3;top:14px;right:16px;width:36px;height:36px;font-size:18px}
+#worldBox{width:100%;height:100vh;overflow:auto;overscroll-behavior:contain;color:var(--ink);font-size:14.5px;line-height:1.55}
+#worldBox>*:not(.wbar):not(.wnav){max-width:1180px;margin-left:auto;margin-right:auto;padding-left:48px;padding-right:48px}
+#worldBox .wload{margin-top:34vh;text-align:center;font:400 26px/1.2 var(--serif);color:var(--mute)}
+#worldBox .wk{display:block;margin:0 0 6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#worldBox .wbar{display:flex;height:6px}
+#worldBox .wbar i{display:block}
+#worldBox .wnav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:24px;height:56px;padding:0 72px 0 24px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #eaecf0}
+#worldBox .wnav>b{font-size:17px;font-weight:400;white-space:nowrap}
+#worldBox .wlinks{display:flex;gap:18px;flex:1;overflow-x:auto;scrollbar-width:none}
+#worldBox .wlinks::-webkit-scrollbar{display:none}
+#worldBox .wlinks a{flex:none;font-size:12.5px;color:var(--mute);text-decoration:none;white-space:nowrap}
+#worldBox .wlinks a:hover{color:var(--ink)}
+#worldBox .wacts{display:flex;gap:6px;flex:none}
+#worldBox .wacts button{height:32px;padding:0 14px;border-radius:999px;border:1px solid #c8ccd1;background:#fff;font-size:12.5px;white-space:nowrap}
 #worldBox .wacts button:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
 #worldBox .wacts button:hover{border-color:var(--ink)}
-#worldBox .wsec{padding:32px 0;border-bottom:1px solid #eaecf0}
-#worldBox h3{margin:0 0 16px;font:400 30px/1.1 var(--serif)}
-#worldBox .wvis{margin:0;max-width:820px;font:400 26px/1.35 var(--serif);outline:0;border-radius:4px;padding:2px 4px;margin-left:-4px}
-#worldBox .wvis:focus{box-shadow:0 0 0 2px var(--link)}
-#worldBox .wnote{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
-#worldBox .winsp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-#worldBox .winsp li{background:var(--frame);border:1px solid #eaecf0;padding:16px;display:grid;gap:6px;align-content:start}
-#worldBox .winsp b{font:400 23px/1.1 var(--serif)}
-#worldBox .winsp small{font-size:12px;color:var(--mute)}
-#worldBox .winsp p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
-#worldBox .wmood{columns:4 200px;column-gap:10px}
-#worldBox .wmood figure{margin:0 0 14px;break-inside:avoid}
-#worldBox .wmood img{display:block;width:100%;height:auto;background:#eaecf0}
-#worldBox .wmood figcaption{padding:6px 0 0;font-size:11.5px;line-height:1.35;color:var(--mute)}
-#worldBox .wtwo{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-#worldBox .wpal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-#worldBox .wpal button{display:block;width:100%;aspect-ratio:1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-#worldBox .wpal code{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
-#worldBox .wtype{background:var(--frame);border:1px solid #eaecf0;padding:20px}
-#worldBox .wt1{margin:0;font-size:48px;line-height:1}
-#worldBox .wt2{margin:14px 0 0;font-size:17px;line-height:1.45}
-#worldBox .wtype small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
-#worldBox .wtone,#worldBox .wvoc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-#worldBox .wtone li{font:400 22px/1.2 var(--serif);width:100%}
-#worldBox .wvoc li{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid #c8ccd1}
-@media(max-width:640px){#top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}#top .brk{display:block;flex-basis:100%;height:0}#top #sigBtn,#top #worldBtn{flex:none}}
-@media(max-width:760px){#worldBox{padding:56px 18px 80px}#worldBox .wtwo{grid-template-columns:1fr;gap:28px}#worldBox .wvis{font-size:21px}}
+#worldBox .wcover{padding-top:80px;padding-bottom:64px}
+#worldBox .wcover h2{margin:8px 0 18px;font-size:clamp(52px,8vw,104px);line-height:.95;font-weight:400;letter-spacing:-.01em;overflow-wrap:anywhere}
+#worldBox .wess{margin:0;max-width:640px;font:400 24px/1.3 var(--serif)}
+#worldBox .wmeta{list-style:none;margin:40px 0 0;padding:20px 0 0;border-top:1px solid #eaecf0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;font-size:13px}
+#worldBox .wdots{display:flex;gap:4px}
+#worldBox .wdots i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+#worldBox .ws{display:grid;grid-template-columns:240px 1fr;gap:48px;padding-top:56px;padding-bottom:56px;border-top:1px solid #eaecf0;scroll-margin-top:56px}
+#worldBox .wl span{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--mute)}
+#worldBox .wl h3{margin:8px 0 12px;font:400 28px/1.1 var(--serif)}
+#worldBox .wl p{margin:0;font-size:12.5px;line-height:1.5;color:var(--mute);max-width:220px}
+#worldBox .wvis{max-width:620px;outline:0;border-radius:6px;padding:4px 8px;margin:-4px -8px}
+#worldBox .wvis:focus{box-shadow:0 0 0 2px rgba(51,102,204,.5)}
+#worldBox .wvis p{margin:0 0 14px;font-size:15px;line-height:1.65}
+#worldBox .wvis p:first-child{margin-bottom:20px;font:400 21px/1.4 var(--serif)}
+#worldBox .wrows{list-style:none;margin:0;padding:0}
+#worldBox .wrows li{display:grid;grid-template-columns:28px 96px 1fr 1.3fr;gap:20px;align-items:start;padding:20px 0;border-bottom:1px solid #eaecf0}
+#worldBox .wrows li:first-child{padding-top:0}
+#worldBox .wn{font-size:11px;font-weight:600;color:var(--mute);padding-top:2px}
+#worldBox .wth{position:relative;width:96px;height:96px;overflow:hidden;display:grid;place-items:center}
+#worldBox .wth span{font:400 30px/1 var(--serif);opacity:.85}
+#worldBox .wth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#worldBox .wnm b{display:block;font:400 21px/1.15 var(--serif)}
+#worldBox .wnm small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+#worldBox .wtk p{margin:0;font-size:14px}
+#worldBox .wtk .wwd{margin-top:8px;font-size:12px;color:var(--mute)}
+#worldBox .wmood{columns:3 200px;column-gap:14px}
+#worldBox .wmood figure{margin:0 0 18px;break-inside:avoid}
+#worldBox .wmood img{display:block;width:100%;height:auto;background:var(--frame);transition:opacity .2s}
+#worldBox .wmood a:hover img{opacity:.88}
+#worldBox .wmood figcaption{padding-top:7px;font-size:12px;line-height:1.35}
+#worldBox .wmood figcaption span{display:block;color:var(--mute);font-size:11px}
+#worldBox .wempty{margin:0;color:var(--mute)}
+#worldBox .wstrip{display:flex;height:168px;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+#worldBox .wstrip button{border:0;display:flex;align-items:flex-end;padding:12px;font-size:11px;font-weight:600;cursor:copy;transition:filter .15s}
+#worldBox .wstrip button:hover{filter:brightness(.95)}
+#worldBox .wsw{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#worldBox .wsw code{display:block;font-size:13px}
+#worldBox .wsw small{display:block;font-size:11px;color:var(--mute)}
+#worldBox .wspec{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#worldBox .wspec>div{background:var(--frame);border:1px solid #eaecf0;border-radius:8px;padding:24px}
+#worldBox .wbig{margin:4px 0 8px;font-size:96px;line-height:1}
+#worldBox .wspec b{display:block;font-size:16px;font-weight:400}
+#worldBox .wline{margin:20px 0 0;padding-top:16px;border-top:1px solid #e3e5e8;font-size:30px;line-height:1.05;overflow-wrap:anywhere}
+#worldBox .wabc{margin:20px 0 0;padding-top:16px;border-top:1px solid #e3e5e8;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#worldBox .wvoice{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#worldBox .wpairs{list-style:none;margin:0;padding:0}
+#worldBox .wpairs li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #eaecf0}
+#worldBox .wpairs b{font:400 20px/1.2 var(--serif)}
+#worldBox .wpairs span{font-size:13px;color:var(--mute)}
+#worldBox .wvoc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#worldBox .wvoc li{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid #d5d8dc}
+#worldBox .wuse{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
+#worldBox .wuse figure{margin:0}
+#worldBox .wuse figcaption{padding-top:8px;font-size:12px;color:var(--mute)}
+#worldBox .wposter,#worldBox .wsocial,#worldBox .wlabel{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06)}
+#worldBox .wposter{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+#worldBox .wposter img{position:absolute;left:18px;right:18px;top:18px;height:58%;width:calc(100% - 36px);object-fit:cover}
+#worldBox .wposter b{font-size:clamp(28px,3.4vw,44px);font-weight:400;line-height:.95;overflow-wrap:anywhere}
+#worldBox .wposter small{margin-top:8px;font-size:11px;opacity:.85}
+#worldBox .wsocial{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+#worldBox .wsocial b{font-size:clamp(26px,3vw,40px);font-weight:400;line-height:1}
+#worldBox .wsocial small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+#worldBox .wlabel{aspect-ratio:3/4;padding:26px 22px 22px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06)}
+#worldBox .wlabel>i{position:absolute;left:0;right:0;top:0;height:10px}
+#worldBox .wlabel b{font-size:30px;font-weight:400;line-height:1;margin-top:10px;overflow-wrap:anywhere}
+#worldBox .wlabel ul{list-style:none;margin:auto 0 0;padding:12px 0 0;border-top:1px solid currentColor;font-size:12px;line-height:1.8;text-transform:lowercase}
+#worldBox .wlabel small{margin-top:12px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+@media(max-width:900px){#worldBox .ws{grid-template-columns:1fr;gap:24px}#worldBox .wl p{max-width:520px}#worldBox .wrows li{grid-template-columns:72px 1fr;gap:14px}#worldBox .wn{display:none}#worldBox .wth{width:72px;height:72px;grid-row:span 2}#worldBox .wtk{grid-column:2}}
+@media(max-width:640px){#worldBox>*:not(.wbar):not(.wnav){padding-left:20px;padding-right:20px}#worldBox .wnav{height:auto;flex-wrap:wrap;gap:8px 16px;padding:10px 60px 10px 20px}#worldBox .wlinks{order:3;flex-basis:100%}#worldBox .wcover{padding-top:48px;padding-bottom:40px}#worldBox .wess{font-size:20px}#worldBox .wmeta{grid-template-columns:1fr;gap:14px}#worldBox .ws{padding-top:40px;padding-bottom:40px}#worldBox .wsw{grid-template-columns:repeat(3,1fr)}#worldBox .wstrip{height:120px}#worldBox .wspec,#worldBox .wvoice,#worldBox .wuse{grid-template-columns:1fr}#worldBox .wbig{font-size:72px}#worldBox .wuse figure{max-width:320px}#worldBox .wmood{columns:2;column-gap:10px}}
 .grp.ins{background:#fff;border:1.5px solid var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
 .grp.ins .ik{margin:14px 0 0 44px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .grp.ins .gh{padding-top:2px;align-items:flex-start}
@@ -1605,8 +1656,6 @@ function pickWorld(P,seed){const key=P.B+seed,score=x=>Object.entries(P.q).reduc
 function worldQualities(P,picks){const c={};Object.entries(P.q).forEach(([t,v])=>c[t]=(c[t]||0)+v);picks.forEach(x=>x.t.forEach(t=>c[t]=(c[t]||0)+1.5));return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([t])=>t).filter(t=>WPAIR[t]).slice(0,3)}
 function worldPalette(picks){const out=[],near=(a,b)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])<60};
   [[0,0],[0,1],[1,0],[3,0],[2,3],[4,0],[3,1],[1,2]].forEach(([i,j])=>{const c=picks[i].p[j];if(c&&out.length<5&&!out.some(o=>near(o,c)))out.push(c)});return out}
-function worldVision(P,picks,qs){const [m,d,b,pl,w]=picks;
-  return `${P.B}’s world takes ${m.take} from ${m.n}, ${d.take} from ${d.n}, and ${pl.take} from ${pl.n}. From ${b.n} it borrows ${b.take}. It feels ${qs.slice(0,-1).join(', ')}${qs.length>1?' and ':''}${qs.at(-1)}, with ${w.take} from ${w.n.toLowerCase()} as the unexpected note. ${WSCENE[P.cats[0]]||'Picture the moment someone meets the brand for the first time, and remembers it.'}`}
 const loadFonts=fams=>{const id='wfonts-'+hash(fams.join('|'));if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.crossOrigin='anonymous';l.href='https://fonts.googleapis.com/css2?'+fams.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@400;700').join('&')+'&display=swap';l.onerror=()=>{l.href='https://fonts.googleapis.com/css2?'+fams.map(f=>'family='+encodeURIComponent(f).replace(/%20/g,'+')).join('&')+'&display=swap'};document.head.appendChild(l)};
 async function worldImages(P,picks){
   const own=[...W.values()].filter(f=>!f.drift&&f.it.s&&!isText(f.it)&&!f.it.bad).slice(0,6).map(f=>({...f.it,from:P.B}));
@@ -1615,16 +1664,40 @@ async function worldImages(P,picks){
   const mixed=[];const n=Math.max(own.length,...picks.map(x=>got.filter(g=>g.from===x.n).length));
   for(let i=0;i<n;i++){if(own[i])mixed.push(own[i]);picks.forEach(x=>{const g=got.filter(y=>y.from===x.n)[i];if(g)mixed.push(g)})}
   return mixed.slice(0,18)}
+function worldVision(P,picks,qs){const [m,d,b,pl,w]=picks,and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+  return [`${P.B} should feel ${and(qs)}. ${WSCENE[P.cats[0]]||'Picture the moment someone meets the brand for the first time, and remembers it.'}`,
+   `The look starts with ${m.n}: ${m.take}. ${d.n} adds ${d.take}, so the system stays useful as well as beautiful.`,
+   `${pl.n} sets the mood, with ${pl.take}. From ${b.n} comes the attitude: ${b.take}.`,
+   `The surprise is ${w.n.toLowerCase()}: ${w.take}. Use it sparingly, as the detail people notice the second time.`]}
+const WROLE=[['Lead',38],['Support',24],['Accent',16],['Highlight',12],['Detail',10]];
+const wink=c=>lum(c.slice(1))>.55?'#141414':'#ffffff';
+const wrgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).join(' ');
 function worldHTML(S){const {P,picks,qs,pal,vision,imgs}=S,[m,,b,pl]=picks,fd=m.fd,ft=pl.ft||b.ft||'Inter';
-  const card=x=>`<li><span class="wk">${esc(WK[x.k])}</span><b>${esc(x.n)}</b><small>${esc(x.e)}</small><p>Take: ${esc(x.take)}</p></li>`;
-  const vocab=[...new Set(picks.flatMap(x=>x.w))].slice(0,14);
-  return `<header class="wh"><p class="weye">Brand world</p><h2 style="font-family:'${esc(fd)}',var(--serif)">${esc(P.B)}</h2><div class="wacts"><button type="button" data-w="again">Another take</button><button type="button" data-w="copy">Copy as brief</button></div></header>
-  <section class="wsec"><h3>The vision</h3><p class="wvis" contenteditable="true" spellcheck="true" aria-label="The vision, editable">${esc(vision)}</p><p class="wnote">Written from ${esc(P.B)}’s Wikipedia entry and the references on the wall. Click to edit.</p></section>
-  <section class="wsec"><h3>Inspirations</h3><ul class="winsp">${picks.map(card).join('')}</ul></section>
-  <section class="wsec"><h3>Mood board</h3>${imgs.length?`<div class="wmood">${imgs.map(it=>`<figure><a href="${esc(safeUrl(it.u)||'#')}" target="_blank" rel="noopener"><img src="${esc(it.s)}" alt="${esc(it.t||'')}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc(it.from)} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</figcaption></figure>`).join('')}</div>`:'<p class="wnote">Images are still loading, or none came back. Try Another take.</p>'}</section>
-  <section class="wsec wtwo"><div><h3>Palette</h3><ul class="wpal">${pal.map(c=>`<li><button type="button" data-hex="${c}" style="background:${c}" aria-label="Copy ${c}"></button><code>${c.toUpperCase()}</code></li>`).join('')}</ul><p class="wnote">Click a colour to copy its code.</p></div>
-    <div><h3>Type</h3><div class="wtype"><p style="font-family:'${esc(fd)}',var(--serif)" class="wt1">${esc(P.B)}</p><small>${esc(fd)}, for headlines</small><p style="font-family:'${esc(ft)}',var(--sans)" class="wt2">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk 0123456789</p><small>${esc(ft)}, for text · both free on Google Fonts</small></div></div></section>
-  <section class="wsec wtwo"><div><h3>Tone</h3><ul class="wtone">${qs.map(t=>`<li>${esc(WPAIR[t])}</li>`).join('')}</ul></div><div><h3>Words to use</h3><ul class="wvoc">${vocab.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div></section>`}
+  const FD=`font-family:'${esc(fd)}',var(--serif)`,FT=`font-family:'${esc(ft)}',var(--sans)`;
+  const vocab=[...new Set(picks.flatMap(x=>x.w))].slice(0,12),and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+  const essence=and(qs).replace(/^./,c=>c.toUpperCase())+'.';
+  const imgOf=n=>imgs.find(it=>it.from===n),hero=imgs.find(it=>it.from!==P.B)||imgs[0];
+  const dark=[...pal].sort((a,c)=>lum(a.slice(1))-lum(c.slice(1)))[0];
+  const sec=(n,id,t,body,note)=>`<section class="ws" id="w-${id}"><div class="wl"><span>${n}</span><h3>${t}</h3>${note?`<p>${note}</p>`:''}</div><div class="wc">${body}</div></section>`;
+  const nav=[['vision','Vision'],['insp','Inspirations'],['mood','Mood board'],['colour','Colour'],['type','Type'],['voice','Voice'],['use','In use']];
+  const row=(x,i)=>{const im=imgOf(x.n);return `<li><span class="wn">${String(i+1).padStart(2,'0')}</span><div class="wth" style="background:${x.p[0]};color:${wink(x.p[0])}"><span>${esc(x.n.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('')||x.n[0])}</span>${im?`<img src="${esc(im.s)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</div><div class="wnm"><span class="wk">${esc(WK[x.k])}</span><b>${esc(x.n)}</b><small>${esc(x.e)}</small></div><div class="wtk"><span class="wk">What to take</span><p>${esc(x.take.replace(/^./,c=>c.toUpperCase()))}.</p><p class="wwd">${x.w.slice(0,4).map(esc).join(' · ')}</p></div></li>`};
+  const pairs=qs.map(t=>{const [a,z]=WPAIR[t].split(', ');return `<li><b>${esc(a)}</b><span>${esc(z||'')}</span></li>`}).join('');
+  return `<div class="wbar">${pal.map((c,i)=>`<i style="background:${c};flex:${WROLE[i][1]}"></i>`).join('')}</div>
+  <nav class="wnav"><b style="${FD}">${esc(P.B)}</b><div class="wlinks">${nav.map(([id,t])=>`<a href="#w-${id}" data-go="w-${id}">${t}</a>`).join('')}</div><div class="wacts"><button type="button" data-w="again">Another take</button><button type="button" data-w="copy">Copy as brief</button></div></nav>
+  <header class="wcover"><p class="wk">Brand world</p><h2 style="${FD}">${esc(P.B)}</h2><p class="wess">${esc(essence)}</p>
+    <ul class="wmeta"><li><span class="wk">Inspired by</span>${picks.map(x=>esc(x.n)).join(', ')}</li><li><span class="wk">Type</span>${esc(fd)} and ${esc(ft)}</li><li><span class="wk">Colour</span><span class="wdots">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</span></li></ul></header>
+  ${sec('01','vision','The vision',`<div class="wvis" contenteditable="true" spellcheck="true" aria-label="The vision, editable">${vision.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`,`Written from ${esc(P.B)}’s Wikipedia entry and the references on the wall. Click the text to edit it.`)}
+  ${sec('02','insp','Inspirations',`<ol class="wrows">${picks.map(row).join('')}</ol>`,'Five sources to borrow from, picked for this brand. Another take swaps in a new mix.')}
+  ${sec('03','mood','Mood board',imgs.length?`<div class="wmood">${imgs.map(it=>`<figure><a href="${esc(safeUrl(it.u)||'#')}" target="_blank" rel="noopener" title="Open the source"><img src="${esc(it.s)}" alt="${esc(it.t||'')}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc(it.from)}<span>${esc([it.orig,it.src].filter(Boolean).join(' · '))}</span></figcaption></figure>`).join('')}</div>`:'<p class="wempty">Gathering images from museum archives and the wall…</p>','The brand’s own references, mixed with archive images for each inspiration. Click an image to open its source.')}
+  ${sec('04','colour','Colour',`<div class="wstrip">${pal.map((c,i)=>`<button type="button" data-hex="${c}" style="background:${c};color:${wink(c)};flex:${WROLE[i][1]}" aria-label="Copy ${c}"><span>${WROLE[i][1]}%</span></button>`).join('')}</div>
+    <ul class="wsw">${pal.map((c,i)=>`<li><span class="wk">${WROLE[i][0]}</span><code>${c.toUpperCase()}</code><small>RGB ${wrgb(c)}</small></li>`).join('')}</ul>`,'A starting balance: the lead colour carries most surfaces, the accent stays rare. Click a colour to copy its code.')}
+  ${sec('05','type','Type',`<div class="wspec"><div><span class="wk">Headlines</span><p class="wbig" style="${FD}">Aa</p><b style="${FD}">${esc(fd)}</b><p class="wline" style="${FD}">${esc(P.B)}</p></div>
+    <div><span class="wk">Text</span><p class="wbig" style="${FT}">Aa</p><b style="${FT}">${esc(ft)}</b><p class="wabc" style="${FT}">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; ? ! ( )</p></div></div>`,'Both are free on Google Fonts.')}
+  ${sec('06','voice','Voice',`<div class="wvoice"><div><span class="wk">Sounds like</span><ul class="wpairs">${pairs}</ul></div><div><span class="wk">Words to use</span><ul class="wvoc">${vocab.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div></div>`,'Each line names the quality to aim for and the version of it to avoid.')}
+  ${sec('07','use','In use',`<div class="wuse">
+    <figure><div class="wposter" style="background:${pal[0]};color:${wink(pal[0])}">${hero?`<img src="${esc(hero.s)}" alt="" referrerpolicy="no-referrer">`:''}<b style="${FD}">${esc(P.B)}</b><small style="${FT}">${esc(essence)}</small></div><figcaption>Poster</figcaption></figure>
+    <figure><div class="wsocial" style="background:${pal[1]};color:${wink(pal[1])}"><b style="${FD}">${esc(WPAIR[qs[0]].split(', ')[0])}.</b><small style="${FT}">${esc(P.B)}</small></div><figcaption>Social post</figcaption></figure>
+    <figure><div class="wlabel" style="background:#fff;color:#141414;${FT}"><i style="background:${pal[2]}"></i><b style="${FD};color:${dark}">${esc(P.B)}</b><ul>${vocab.slice(0,4).map(v=>`<li>${esc(v)}</li>`).join('')}</ul><small>${esc(m.n)} × ${esc(pl.n)}</small></div><figcaption>Label</figcaption></figure></div>`,'Quick sketches that test the palette, type and voice together. They show direction, not finished design.')}`}
 async function openWorld(again){
   const q=query;if(!q){toast('Search for a brand first, then open its brand world.',3200);return}
   $('#bworld').classList.add('open');const box=$('#worldBox');
@@ -1635,11 +1708,12 @@ async function openWorld(again){
   loadFonts([...new Set([picks[0].fd,picks[3].ft||picks[2].ft])]);
   worldState={P,picks,qs,pal,vision,imgs:[]};box.innerHTML=worldHTML(worldState);box.scrollTop=0;
   const imgs=await worldImages(P,picks);if(worldFor!==q||worldState.picks!==picks)return;worldState.imgs=imgs;
-  const v=box.querySelector('.wvis')?.textContent;box.innerHTML=worldHTML(worldState);if(v)box.querySelector('.wvis').textContent=v}
-const worldBrief=()=>{const S=worldState;if(!S)return '';const vis=$('#worldBox .wvis')?.textContent||S.vision;
-  return [`Brand world: ${S.P.B}`,'',vis,'','Inspirations:',...S.picks.map(x=>`- ${WK[x.k]}: ${x.n} (${x.e}). Take: ${x.take}.`),'','Tone:',...S.qs.map(t=>`- ${WPAIR[t]}`),'',`Palette: ${S.pal.map(c=>c.toUpperCase()).join(', ')}`,`Type: ${S.picks[0].fd} for headlines, ${S.picks[3].ft||S.picks[2].ft} for text (Google Fonts)`,`Words: ${[...new Set(S.picks.flatMap(x=>x.w))].slice(0,14).join(', ')}`,'','Mood board sources:',...S.imgs.map(it=>`- ${it.t||'Image'} (${[it.orig,it.src].filter(Boolean).join(', ')}): ${it.u||''}`)].join('\n')};
+  const v=box.querySelector('.wvis')?.innerHTML,y=box.scrollTop;box.innerHTML=worldHTML(worldState);if(v)box.querySelector('.wvis').innerHTML=v;box.scrollTop=y}
+const worldBrief=()=>{const S=worldState;if(!S)return '';const vis=[...$('#worldBox .wvis')?.querySelectorAll('p')||[]].map(p=>p.textContent.trim()).filter(Boolean).join('\n\n')||S.vision.join('\n\n');
+  return [`Brand world: ${S.P.B}`,'',vis,'','Inspirations:',...S.picks.map(x=>`- ${WK[x.k]}: ${x.n} (${x.e}). Take: ${x.take}.`),'','Tone:',...S.qs.map(t=>`- ${WPAIR[t]}`),'',`Colour: ${S.pal.map((c,i)=>`${WROLE[i][0]} ${c.toUpperCase()} (${WROLE[i][1]}%)`).join(', ')}`,`Type: ${S.picks[0].fd} for headlines, ${S.picks[3].ft||S.picks[2].ft} for text (Google Fonts)`,`Words: ${[...new Set(S.picks.flatMap(x=>x.w))].slice(0,12).join(', ')}`,'','Mood board sources:',...S.imgs.map(it=>`- ${it.t||'Image'} (${[it.orig,it.src].filter(Boolean).join(', ')}): ${it.u||''}`)].join('\n')};
 $('#worldBtn').onclick=()=>openWorld(false);
-$('#worldBox').addEventListener('click',async e=>{const b=e.target.closest('[data-w]');const h=e.target.closest('[data-hex]');
+$('#worldBox').addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG')return;const f=im.closest('.wmood figure');if(f)f.remove();else im.remove()},true);
+$('#worldBox').addEventListener('click',async e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const t=document.getElementById(g.dataset.go),box=$('#worldBox');box.scrollTo({top:t.offsetTop-64,behavior:'smooth'});return}const b=e.target.closest('[data-w]');const h=e.target.closest('[data-hex]');
   if(h){try{await navigator.clipboard.writeText(h.dataset.hex.toUpperCase());toast(`Copied ${h.dataset.hex.toUpperCase()}.`)}catch(err){}return}
   if(!b)return;if(b.dataset.w==='again')openWorld(true);
   else if(b.dataset.w==='copy'){try{await navigator.clipboard.writeText(worldBrief());toast('Copied the brand world as a brief, with sources.')}catch(err){toast('Copying was blocked by the browser.')}}
