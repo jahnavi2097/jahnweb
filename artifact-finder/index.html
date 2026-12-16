@@ -182,9 +182,12 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .grp.ins .ik{margin:14px 0 0 44px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .grp.ins .gh{padding-top:2px;align-items:flex-start}
 .grp.ins .gt{font-size:32px;line-height:1.12;max-width:520px}
-.grp.ins .iso{margin:6px 20px 0 46px;font-size:15px;line-height:1.45;color:#54595d;outline:0;border-radius:4px;padding:2px 4px;cursor:text;white-space:pre-wrap}
+.grp.ins .iso:empty::before{content:attr(data-ph);color:#a2a9b1}
+.grp.ins .idrop{position:absolute;left:20px;right:20px;top:150px;bottom:64px;border:1.5px dashed #c8ccd1;border-radius:8px;display:grid;place-items:center;text-align:center;padding:12px;font-size:15px;color:var(--mute);pointer-events:none}
+.grp.ins.has .idrop{display:none}
+.grp.ins .iso{margin:6px 20px 0 46px;min-height:1.45em;font-size:16px;line-height:1.45;color:#54595d;outline:0;border-radius:4px;padding:2px 4px;cursor:text;white-space:pre-wrap}
 .grp.ins .iso:focus{background:#fff;box-shadow:0 0 0 2px var(--link)}
-.grp.ins .ift{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);pointer-events:none}
+.grp.ins .ift{position:absolute;left:20px;right:16px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink);pointer-events:none}
 .grp.ins .icopy{pointer-events:auto;height:32px;padding:0 14px;border-radius:999px;border:1px solid #c8ccd1;background:#fff;font-size:12.5px;color:var(--ink)}
 .grp.ins .icopy:hover{border-color:var(--ink)}
 #sigBody .sg-head{padding:2px 0 14px;border-bottom:1px solid #eaecf0;margin-bottom:14px}
@@ -236,8 +239,8 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 #lensList button small{font-size:12.5px;color:var(--mute)}
 #lensList button:hover,#lensList button:focus-visible{background:#fff;outline:0;box-shadow:inset 0 0 0 1px #c8ccd1}
 #lensList button[aria-current=true]{background:#fff;box-shadow:inset 3px 0 0 var(--ink)}
-#lensOff{width:100%;text-align:left;padding:11px 14px;font-size:13px;color:var(--mute)}
-#lensOff:hover{color:var(--ink)}
+#lensOff{width:100%;text-align:left;padding:10px 14px 12px;font-size:13px;color:var(--red)}
+#lensOff:hover{text-decoration:underline}
 .cpy{position:absolute;right:20px;top:-6px;width:22px;height:22px;z-index:3;opacity:0;transition:opacity .15s;display:grid;place-items:center;background:#fff;border:1px solid #202122;box-shadow:1px 1px 0 #202122;color:var(--ink)}
 .cpy:hover{background:var(--ink);color:#fff}
 .fr:hover .cpy,.fr:focus-within .cpy{opacity:1}
@@ -346,7 +349,6 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 <header id="mark"><h1>artifact-finder</h1><p>References for strategy, every one sourced</p></header>
 <div id="layers" role="group" aria-label="Filter by layer"></div>
 <div id="top">
-    <button class="chip" id="sigBtn" type="button">Signals</button>
   <button class="chip" id="aboutBtn" type="button">About</button>
   <button class="chip" id="boardBtn" type="button">Board <b id="pinN">0</b></button>
 </div>
@@ -360,6 +362,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <button id="addIns" type="button" title="A claim, with the references that prove it">+ Insight</button>
   <button id="lensBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lensMenu" title="Sort your board by a framework">Lens</button>
   <button id="boardOnly" type="button" title="Hide everything you haven't saved">Board only</button>
+  <button id="sigBtn" type="button" title="News, numbers, ads and attention for your search, every item sourced">Signals</button>
   <span class="sep"></span>
   <button class="ic" id="zo" type="button" aria-label="Zoom out">−</button>
   <button class="ic" id="zi" type="button" aria-label="Zoom in">+</button>
@@ -369,8 +372,8 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 
 <div id="lensMenu" role="menu" aria-label="Sort your board by a framework" hidden>
   <p class="lm-h">Sort your board by a framework</p>
-  <div id="lensList"></div>
   <button type="button" id="lensOff" hidden>Remove the lens</button>
+  <div id="lensList"></div>
 </div>
 <aside class="drawer" id="board" aria-label="Your board">
   <header><h2>Board</h2><button type="button" data-close aria-label="Close the board">×</button></header>
@@ -1146,7 +1149,7 @@ function chartBars(title,sub,pts,src){const mx=Math.max(...pts.map(x=>x.v))||1;r
 const slim=it=>{const o={};['id','k','layer','src','orig','t','c','c2','pos','yr','a','l','u','u2','s','L','s0','r','hex','th','d','via'].forEach(k=>{if(it[k]!=null&&it[k]!=='')o[k]=it[k]});return o};
 function setPin(f,on){f.pinned=on;f.el.classList.toggle('pinned',on);if(on)pins[f.it.id]={x:f.x,y:f.y,it:slim(f.it),q:query};else delete pins[f.it.id];store.set('pins',pins);paintBoard()}
 function restorePins(){Object.entries(pins).forEach(([id,p])=>{if(W.has(id))return;const it=BY.get(id)||(p.it&&mk(Object.assign({},p.it)));if(!it)return;const f=makeFrame(it,20,false);place(f,p.x,p.y);f.pinned=true;f.el.classList.add('pinned');f.el.style.opacity=''})}
-function paintInsights(){groups.filter(g=>g.kind==='insight').forEach(g=>{const el=GEL.get(g.id);if(!el)return;const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y)),src=new Set(ev.map(p=>p.it.src||host(p.it.u||'')).filter(Boolean));const c=el.querySelector('.icount');if(c)c.textContent=ev.length?`Evidence: ${ev.length} ${ev.length===1?'reference':'references'} from ${src.size} ${src.size===1?'source':'sources'}`:'Drag saved references into this card as evidence'})}
+function paintInsights(){groups.filter(g=>g.kind==='insight').forEach(g=>{const el=GEL.get(g.id);if(!el)return;const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y)),src=new Set(ev.map(p=>p.it.src||host(p.it.u||'')).filter(Boolean));el.classList.toggle('has',ev.length>0);const c=el.querySelector('.icount');if(c)c.textContent=ev.length?`Evidence: ${ev.length} ${ev.length===1?'reference':'references'} from ${src.size} ${src.size===1?'source':'sources'}`:''})}
 function paintBoard(){if(typeof paintInsights==='function')paintInsights();const gOf=p=>{const g=typeof groupAt==='function'?groupAt(p.x,p.y):null;return g?g.title:''};const ps=Object.values(pins).sort((a,b)=>gOf(a).localeCompare(gOf(b)));$('#pinN').textContent=ps.length;let lastG=null;
   $('#boardList').innerHTML=ps.length?ps.map(p=>{const it=p.it,gn=gOf(p),head=gn!==lastG&&(gn||lastG!==null)?`<li class="gl">${esc(gn||'Not in a group')}</li>`:'';lastG=gn;return `${head}<li><div class="bthumb">${it.hex?`<span style="background:#${esc(it.hex)}"></span>`:it.s?`<img src="${esc(it.s)}" alt="" referrerpolicy="no-referrer">`:'<span class="txt">Aa</span>'}</div><div><b>${esc(it.t)}</b><small>${esc(LNAME[it.layer]||'')} · ${esc([it.orig,it.src].filter(Boolean).join(' · '))}</small>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">Source</a>`:''}</div><button type="button" data-rm="${esc(it.id)}" aria-label="Remove from board">×</button></li>`}).join(''):'<li class="empty">Nothing saved yet. Hover any reference and click the square in its corner, or press S in the large view.</li>'}
 $('#boardList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm;const f=W.get(id);if(f)setPin(f,false);else{delete pins[id];store.set('pins',pins);paintBoard()}});
@@ -1212,7 +1215,7 @@ function editable(el,get,set,max){el.textContent=get();el.addEventListener('inpu
 function drawGroup(g){let el=GEL.get(g.id);
   if(!el){el=document.createElement('div');el.className='grp';el.dataset.gid=g.id;
     el.innerHTML=`<div class="gh"><span class="grip" title="Drag to move the group and everything in it">⠿</span><span class="gt" contenteditable="true" spellcheck="false" aria-label="Group name"></span><button class="gx" type="button" aria-label="Delete this group">×</button></div><div class="rs" title="Drag to resize"></div>`;
-    if(g.kind==='insight'){el.classList.add('ins');const k=document.createElement('p');k.className='ik';k.textContent='Insight';el.prepend(k);el.querySelector('.gt').setAttribute('aria-label','The claim');const so=document.createElement('p');so.className='iso';so.contentEditable='true';so.spellcheck=true;so.setAttribute('aria-label','So what');el.querySelector('.gh').after(so);editable(so,()=>g.so||'',v=>g.so=v,400);const ft=document.createElement('div');ft.className='ift';ft.innerHTML='<span class="icount"></span><button type="button" class="icopy" title="Copy the claim, the so-what and every source, ready to paste into slides">Copy for slides</button>';el.append(ft)}
+    if(g.kind==='insight'){if(g.so==='So what: what should we do because of it?')g.so='';el.classList.add('ins');const k=document.createElement('p');k.className='ik';k.textContent=g.label||'Insight';el.prepend(k);el.querySelector('.gt').setAttribute('aria-label','The claim');const so=document.createElement('p');so.className='iso';so.contentEditable='true';so.spellcheck=true;so.setAttribute('aria-label',g.label?'The approach':'So what');so.dataset.ph=g.ph||'So what: what should we do because of it?';el.querySelector('.gh').after(so);editable(so,()=>g.so||'',v=>g.so=v,600);if(!g.label){const dz=document.createElement('div');dz.className='idrop';dz.textContent='Drag saved references here as evidence';el.append(dz)}const ft=document.createElement('div');ft.className='ift';ft.innerHTML='<span class="icount"></span><button type="button" class="icopy" title="Copy the claim, the so-what and every source, ready to paste into slides">Copy for slides</button>';el.append(ft)}
     if(g.hint){const q=document.createElement('p');q.className='gq';q.textContent=g.hint;if(g.find){const b=document.createElement('button');b.type='button';b.className='gfind';b.dataset.q=g.find;b.title='Search for references that fit this slot';b.innerHTML=`Find more: <i>${esc(g.find)}</i>`;q.append(' ',b)}el.querySelector('.gh').after(q)}world.insertBefore(el,$('#search'));GEL.set(g.id,el);const t=el.querySelector('.gt');editable(t,()=>g.title,v=>g.title=v,80);t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();t.blur()}})}
   el.style.transform=`translate(${g.x}px,${g.y}px)`;el.style.width=g.w+'px';el.style.height=g.h+'px'}
 function drawNote(n){let el=NEL.get(n.id);
@@ -1254,7 +1257,7 @@ async function boardSVG(){
   const imgs=await Promise.all(fs.map(f=>isText(f.it)?'':asDataURL(f.it)));
   const out=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W2}" height="${H2}" viewBox="0 0 ${W2} ${H2}">`,`<rect width="${W2}" height="${H2}" fill="#ffffff"/>`];
   const SANS='Helvetica, Arial, sans-serif',SERIF='Instrument Serif, Georgia, serif';
-  groups.forEach(g=>{if(g.kind==='insight'){const cl=wrap(g.title,Math.floor((g.w-40)/14),3),so=wrap(g.so&&!/^So what: what should we do/.test(g.so)?g.so:'',Math.floor((g.w-40)/8),3);out.push(`<g id="${xe('Insight: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#ffffff" stroke="#202122" stroke-width="1.5"/><text x="${X(g.x)+20}" y="${Y(g.y)+30}" font-family="${SANS}" font-size="12" letter-spacing="2" fill="#72777d">INSIGHT</text>${cl.map((l,i)=>`<text x="${X(g.x)+20}" y="${Y(g.y)+64+i*32}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(l)}</text>`).join('')}${so.map((l,i)=>`<text x="${X(g.x)+20}" y="${Y(g.y)+72+cl.length*32+i*20}" font-family="${SANS}" font-size="15" fill="#54595d">${xe(l)}</text>`).join('')}</g>`);return}out.push(`<g id="${xe('Group: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#f6f7f8" stroke="#c8ccd1"/><text x="${X(g.x)+20}" y="${Y(g.y)+40}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(g.title)}</text></g>`)});
+  groups.forEach(g=>{if(g.kind==='insight'){const cl=wrap(g.title,Math.floor((g.w-40)/14),3),so=wrap((g.so||''),Math.floor((g.w-40)/8),3);out.push(`<g id="${xe('Insight: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#ffffff" stroke="#202122" stroke-width="1.5"/><text x="${X(g.x)+20}" y="${Y(g.y)+30}" font-family="${SANS}" font-size="12" letter-spacing="2" fill="#72777d">${xe((g.label||'Insight').toUpperCase())}</text>${cl.map((l,i)=>`<text x="${X(g.x)+20}" y="${Y(g.y)+64+i*32}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(l)}</text>`).join('')}${so.map((l,i)=>`<text x="${X(g.x)+20}" y="${Y(g.y)+72+cl.length*32+i*20}" font-family="${SANS}" font-size="15" fill="#54595d">${xe(l)}</text>`).join('')}</g>`);return}out.push(`<g id="${xe('Group: '+g.title)}"><rect x="${X(g.x)}" y="${Y(g.y)}" width="${g.w}" height="${g.h}" rx="10" fill="#f6f7f8" stroke="#c8ccd1"/><text x="${X(g.x)+20}" y="${Y(g.y)+40}" font-family="${SERIF}" font-size="28" fill="#202122">${xe(g.title)}</text></g>`)});
   fs.forEach((f,i)=>{const it=f.it,x=X(f.x-f.w/2),y=Y(f.y-f.h/2),w=Math.round(f.w);const fit=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;const short=it.u?(host(it.u)+new URL(it.u).pathname).replace(/\/$/,'').slice(0,48):'',src=[it.orig&&it.orig!==it.src?it.orig:'',it.src,it.d?String(it.d).slice(0,4):''].filter(Boolean).join(' · ')+(short?'  ·  '+short:'');
     const g=[`<g id="${xe((it.t||'Reference').slice(0,60))}">`];
     if(isText(it)){const lines=wrap(it.k==='quote'?'“'+it.c+'”':it.t,Math.floor((w-28)/9.5),it.k==='quote'?8:4),body=it.k==='quote'?[]:wrap(it.c&&it.c!==it.t?it.c:'',Math.floor((w-28)/6.6),5);const h=Math.max(f.h,70+lines.length*24+body.length*18);
@@ -1441,18 +1444,19 @@ function clearLens(quiet){const had=groups.some(g=>g.lens)||notes.some(n=>n.lens
   notes.filter(n=>n.lens).forEach(n=>{const el=NEL.get(n.id);if(el)el.remove();NEL.delete(n.id)});notes=notes.filter(n=>!n.lens);
   store.set('lens','');saveCanvas();paintLensMenu();if(had&&!quiet)toast('Lens removed. Your references stay where they are.')}
 function applyLens(id){const L=LENSES.find(l=>l.id===id);if(!L)return;clearLens(true);
-  const fs=[...W.values()].filter(f=>f.pinned),bins=L.slots.map(()=>[]),loose=[];
+  const mine=groups.filter(g=>!g.lens),fs=[...W.values()].filter(f=>f.pinned&&!mine.some(g=>inside(g,f.x,f.y))),bins=L.slots.map(()=>[]),loose=[];
   if(!L.empty)fs.forEach(f=>{let best=-1,bs=0;L.slots.forEach((s,i)=>{const v=slotScore(s,f.it);if(v>bs){bs=v;best=i}});(best<0?loose:bins[best]).push(f)});
   const base=(()=>{const c={};Object.values(pins).forEach(p=>{if(p.q)c[p.q]=(c[p.q]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]||query||''})();
   const slots=L.slots.map((s,i)=>({t:s.t,q:s.q,fs:bins[i],find:s.f&&base?`${base} ${s.f}`:''}));if(loose.length)slots.push({t:'Not sorted yet',q:'Drag each one into the slot where it fits',fs:loose});
   const SW=660,GAP=64,PAD=24,TOP=96,cols=slots.length<=4?slots.length:3;
   slots.forEach(s=>{let x=PAD,y=TOP,rowH=0;s.pos=[];s.fs.forEach(f=>{if(x>PAD&&x+f.w>SW-PAD){x=PAD;y+=rowH+20;rowH=0}s.pos.push({f,x:x+f.w/2,y:y+f.h/2});x+=f.w+20;rowH=Math.max(rowH,f.h)});s.h=Math.max(L.empty?620:440,y+rowH+PAD)});
   const rows=[];for(let i=0;i<slots.length;i+=cols)rows.push(slots.slice(i,i+cols));
-  const totalW=cols*SW+(cols-1)*GAP,totalH=rows.reduce((h,r)=>h+Math.max(...r.map(s=>s.h)),0)+(rows.length-1)*GAP+(L.note?120:0),c=viewCenter();
+  const totalW=cols*SW+(cols-1)*GAP,totalH=rows.reduce((h,r)=>h+Math.max(...r.map(s=>s.h)),0)+(rows.length-1)*GAP+(L.note?300:0),c=viewCenter();
   let y0=Math.round(c.y-totalH/2);const x0=Math.round(c.x-totalW/2);
+  {const others=[...mine,...notes.filter(n=>!n.lens).map(n=>({x:n.x,y:n.y,w:280,h:60})),...[...W.values()].filter(f=>f.pinned&&!fs.includes(f)).map(f=>({x:f.x-f.w/2,y:f.y-f.h/2,w:f.w,h:f.h}))],box={x:x0,y:y0,w:totalW,h:totalH};if(others.some(o=>hits(o,box)))y0=Math.round(Math.max(...others.map(o=>o.y+o.h))+140)}
   rows.forEach(r=>{const rh=Math.max(...r.map(s=>s.h));r.forEach((s,j)=>{const g={id:uid(),x:x0+j*(SW+GAP),y:y0,w:SW,h:rh,title:s.t,hint:s.q,find:s.find,lens:L.id};groups.push(g);drawGroup(g);
       s.pos.forEach(p=>{place(p.f,g.x+p.x,g.y+p.y);if(pins[p.f.it.id]){pins[p.f.it.id].x=p.f.x;pins[p.f.it.id].y=p.f.y}})});y0+=rh+GAP});
-  if(L.note){const n={id:uid(),x:x0,y:y0,text:L.note,lens:L.id};notes.push(n);drawNote(n)}
+  if(L.note){const g={id:uid(),x:x0,y:y0,w:totalW,h:240,title:L.note,so:'',kind:'insight',label:'Strategy',ph:'Write the approach in two or three sentences, using the four cards above.',lens:L.id};groups.push(g);drawGroup(g)}
   store.set('pins',pins);store.set('lens',L.id);saveCanvas();if(pairs.length){pairs=[];drawPairs()}paintLensMenu();setBoardOnly(true);
   const sorted=fs.length-loose.length;
   toast(!fs.length?`${L.name} is ready. Save references, then drag them into the slots.`:L.empty?`${L.name} is ready. Drag your references into the lanes and name each one.`:`${L.name}: ${sorted} of ${fs.length} references sorted${loose.length?`, ${loose.length} need a place`:''}.`,3600)}
@@ -1462,9 +1466,9 @@ function paintLensMenu(){const cur=store.get('lens','');
 function lensMenu(on){const m=$('#lensMenu');on=on??m.hidden;m.hidden=!on;$('#lensBtn').setAttribute('aria-expanded',String(on));
   if(on){paintLensMenu();const r=$('#lensBtn').getBoundingClientRect();m.style.left=Math.max(12,Math.min(innerWidth-m.offsetWidth-12,r.left+r.width/2-m.offsetWidth/2))+'px';m.style.bottom=(innerHeight-r.top+12)+'px';const f=m.querySelector('button');f&&f.focus()}}
 $('#lensBtn').onclick=e=>{e.stopPropagation();lensMenu()};
-function addInsight(){const sp=freeSpot(640,480),g={id:uid(),x:sp.x,y:sp.y,w:640,h:480,title:'Write the claim in one sentence',so:'So what: what should we do because of it?',kind:'insight'};groups.push(g);saveCanvas();drawGroup(g);const t=GEL.get(g.id).querySelector('.gt');t.focus();document.getSelection().selectAllChildren(t);toast('Write the claim, then drag your evidence into the card.',3400)}
+function addInsight(){const sp=freeSpot(580,400),g={id:uid(),x:sp.x,y:sp.y,w:580,h:400,title:'Write the claim in one sentence',so:'',kind:'insight'};groups.push(g);saveCanvas();drawGroup(g);const t=GEL.get(g.id).querySelector('.gt');t.focus();document.getSelection().selectAllChildren(t);toast('Write the claim, then drag your evidence into the card.',3400)}
 $('#addIns').onclick=addInsight;
-const insText=g=>{const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y));return [g.title,g.so&&!/^So what: what should we do/.test(g.so)?g.so:'',ev.length?'Evidence:':'',...ev.map(p=>`- ${p.it.t}${p.it.src?` (${[p.it.orig,p.it.src,p.it.d?String(p.it.d).slice(0,4):''].filter(Boolean).join(', ')})`:''}${p.it.u?`: ${p.it.u}`:''}`)].filter(Boolean).join('\n')};
+const insText=g=>{const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y));return [g.title,(g.so||''),ev.length?'Evidence:':'',...ev.map(p=>`- ${p.it.t}${p.it.src?` (${[p.it.orig,p.it.src,p.it.d?String(p.it.d).slice(0,4):''].filter(Boolean).join(', ')})`:''}${p.it.u?`: ${p.it.u}`:''}`)].filter(Boolean).join('\n')};
 world.addEventListener('pointerdown',async e=>{const b=e.target.closest('.icopy');if(!b)return;e.stopPropagation();e.preventDefault();const g=groups.find(x=>x.id===b.closest('.grp').dataset.gid);if(!g)return;try{await navigator.clipboard.writeText(insText(g));toast('Copied: the claim, the so-what and every source.')}catch(err){toast('Copying was blocked by the browser.')}},true);
 world.addEventListener('pointerdown',e=>{const b=e.target.closest('.gfind');if(!b)return;e.stopPropagation();e.preventDefault();setBoardOnly(false);search(b.dataset.q);toast('Save what fits, then drag it into the slot.',3200)},true);
 $('#lensMenu').addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(b){lensMenu(false);applyLens(b.dataset.lens);return}if(e.target.closest('#lensOff')){lensMenu(false);clearLens()}});
