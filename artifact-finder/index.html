@@ -382,7 +382,6 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <button id="bZip" type="button">Download images</button>
     <button id="bShare" type="button">Copy board link</button>
     <button id="bCopy" type="button">Copy source list</button>
-    <button id="bClaude" type="button">Copy prompt for Claude</button>
     <button class="lo" id="bClear" type="button">Clear the board</button>
     <p class="hint">Copy as image pastes the board into Google Slides, Keynote, PowerPoint, Miro, Figma or FigJam. Copy for Figma keeps groups, notes and images as separate, editable layers. The PDF adds a page listing every source. Download images includes a sources file.</p>
   </div>
@@ -415,7 +414,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <ul>
       <li>Hover an image and click the copy icon to copy it, ready to paste into Figma, slides or a doc. In the large view, use Copy image or press C.</li>
       <li>Hover a frame and click the square in its corner to save it to your board. It stays through every search, on this device.</li>
-      <li>From the board: copy a link to share it, download the images with a source list, copy the list, paste it into Figma or Miro, or copy a ready prompt to paste into Claude.</li>
+      <li>From the board: copy a link to share it, download the images with a source list, copy the list, or paste it into Figma or Miro.</li>
     </ul>
     <h3>Layers</h3>
     <p>Each reference is sorted into Identity, Campaigns, Product and UI, Culture, Data viz, or AI and tech, from its title and source. Use the chips at the top to filter, or Group by layer to see them clustered.</p>
@@ -1130,14 +1129,14 @@ async function loadSignals(q){
   const adHTML=`<h3 class="sg-sec">Their ads right now</h3><p class="sg-note">Each platform’s own public library, opened on ${esc(B)}. Free, no login for most.</p><ul class="sg-ads">${ads.map(([n,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(n)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>`;
   const pay=arts.filter(a=>a.pay).slice(0,8);
   const payHTML=pay.length?`<h3 class="sg-sec">Behind the paywall</h3><p class="sg-note">Headlines from subscription sources. The link opens the original; if your agency subscribes, you can read it in full there.</p>${pay.map(a=>`<article class="sg-card"><div class="sg-meta"><span class="sg-type sg-pay">Subscription</span><time datetime="${esc(a.d)}">${esc(sigDate(a.d))}</time><span>${esc(a.p)}</span></div><a class="sg-t" href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${esc(a.t)}</a>${a.x?`<p class="sg-x">${esc(a.x.slice(0,220))}${a.x.length>220?'…':''}</p>`:''}</article>`).join('')}`:'';
-  box.innerHTML=`<div class="sg-head"><h3>${esc(B)}</h3><p>Newest first. Every item links to its source.</p><div class="sg-acts"><button type="button" id="sgCopy">Copy as bullets</button><button type="button" id="sgClaude">Copy prompt for Claude</button></div></div>${glance}`+
-    (arts.length?`<h3 class="sg-sec">Latest signals</h3><div id="sgList">${sigList()}</div><p class="sg-note">The so-what lines come from the kind of news each item is, so treat them as a starting point. Copy prompt for Claude asks Claude to write sharper ones from the same sources.</p>`:`<p class="sm">No recent articles found for “${esc(q)}”. Try the brand’s full name.</p>`)+
+  box.innerHTML=`<div class="sg-head"><h3>${esc(B)}</h3><p>Newest first. Every item links to its source.</p><div class="sg-acts"><button type="button" id="sgCopy">Copy as bullets</button></div></div>${glance}`+
+    (arts.length?`<h3 class="sg-sec">Latest signals</h3><div id="sgList">${sigList()}</div><p class="sg-note">The so-what lines come from the kind of news each item is, so treat them as a starting point and sharpen them before sharing.</p>`:`<p class="sm">No recent articles found for “${esc(q)}”. Try the brand’s full name.</p>`)+
     adHTML+payHTML+numHTML+(pvChart||hnChart?`<h3 class="sg-sec">Attention over time</h3>${pvChart}${hnChart}`:'');
 }
 $('#sigBody').addEventListener('click',async e=>{
   if(e.target.closest('#sgMore')){sigState.n+=10;$('#sgList').innerHTML=sigList();return}
-  const c=e.target.closest('#sgCopy,#sgClaude');if(!c||!sigState)return;
-  try{await navigator.clipboard.writeText(sigText(c.id==='sgClaude'));toast(c.id==='sgClaude'?'Copied. Paste it into Claude.':'Copied as bullets, with sources.')}catch(err){toast('Copying was blocked by the browser.')}});
+  const c=e.target.closest('#sgCopy');if(!c||!sigState)return;
+  try{await navigator.clipboard.writeText(sigText(false));toast('Copied as bullets, with sources.')}catch(err){toast('Copying was blocked by the browser.')}});
 function chartLine(title,sub,pts,src){const W2=520,H=180,p=34,mx=Math.max(...pts.map(x=>x.v))||1;const X=i=>p+i*(W2-p-10)/(pts.length-1),Y=v=>H-24-(v/mx)*(H-50);
   const path=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.v).toFixed(1)}`).join('');const fmt=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':v;
   return `<figure class="ch"><figcaption><b>${esc(title)}</b><span>${esc(sub)}</span></figcaption><svg viewBox="0 0 ${W2} ${H}" role="img" aria-label="${esc(title)}"><line x1="${p}" x2="${W2-10}" y1="${H-24}" y2="${H-24}" stroke="#c8ccd1"/><text x="${p-6}" y="${Y(mx)+4}" text-anchor="end" class="ax">${fmt(mx)}</text><text x="${p-6}" y="${H-20}" text-anchor="end" class="ax">0</text><path d="${path}" fill="none" stroke="#202122" stroke-width="1.6"/><text x="${p}" y="${H-6}" class="ax">${pts[0].l.slice(0,4)}-${pts[0].l.slice(4)}</text><text x="${W2-10}" y="${H-6}" text-anchor="end" class="ax">${pts[pts.length-1].l.slice(0,4)}-${pts[pts.length-1].l.slice(4)}</text></svg><p class="src">${esc(src)}</p></figure>`}
@@ -1157,7 +1156,6 @@ async function b64url(str){const cs=new CompressionStream('deflate-raw');const w
 async function unb64url(s){const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const u=Uint8Array.from(bin,c=>c.charCodeAt(0));const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
 const need=()=>{if(!Object.keys(pins).length){toast('Pin a few references first.');return false}return true};
 $('#bShare').onclick=async()=>{if(!needBoard())return;const s=await b64url(JSON.stringify({v:2,pins:Object.values(pins).map(p=>({x:Math.round(p.x),y:Math.round(p.y),it:p.it})),groups,notes}));const url=location.origin+location.pathname+'#board='+s;try{await navigator.clipboard.writeText(url);toast('Board link copied. Anyone with it sees these references.')}catch(e){prompt('Copy this link',url)}};
-$('#bClaude').onclick=async()=>{if(!need())return;const its=boardItems();const txt=`I'm researching${query?` “${query}”`:''} for brand, product and content strategy. Below are ${its.length} references I pinned, each with its source.\n\nFor each reference: in 2 sentences, say why it works strategically, and give 3 tags (tone, format, channel).\nMy groups and notes:\n${groups.map(g=>'- Group: '+g.title).join('\n')||'- none'}\n${notes.map(n=>'- Note: '+n.text.replace(/\n/g,' ')).join('\n')}\n\nThen synthesise the board, group by group where there are groups: 3 patterns across the references, 2 tensions or gaps, and 3 opportunities for a brand to act on. Cite references by number. Don't add facts the sources don't support.\n\n`+its.map((it,i)=>`${i+1}. ${it.t}\n   Layer: ${LNAME[it.layer]||''}${it.group?`\n   Group: ${it.group}`:''}\n   Credit: ${[it.a,it.l].filter(Boolean).join('; ')||'see source'}\n   Source: ${it.u||''}${it.u2&&it.u2!==it.u?`\n   Found via: ${it.u2}`:''}${it.c&&it.c!==it.t?`\n   Note: ${it.c}`:''}`).join('\n');try{await navigator.clipboard.writeText(txt);toast('Prompt copied. Paste it into Claude.')}catch(e){prompt('Copy this prompt',txt)}};
 const loadLib=(u,g)=>window[g]?Promise.resolve(window[g]):new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=()=>res(window[g]);s.onerror=rej;document.head.appendChild(s)});
 const imgData=async u=>{try{const r=await fetch(u,{mode:'cors'});if(!r.ok)return null;const b=await r.blob();if(!/^image\//.test(b.type)||b.size>6e6)return null;return b}catch(e){return null}};
 const blobToData=b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});
