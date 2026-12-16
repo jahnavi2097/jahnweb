@@ -357,9 +357,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <span class="sep"></span>
   <span id="view-sw" role="group" aria-label="Layout"><button type="button" data-v="orbit" aria-pressed="true" title="Closest matches in the middle">Orbit</button><button type="button" data-v="shuffle" aria-pressed="false" title="Scatter at random to spot connections">Shuffle</button><button type="button" data-v="tidy" aria-pressed="false" title="Rows, most relevant first">Rows</button><button type="button" data-v="groups" aria-pressed="false" title="Cluster by layer">By layer</button></span>
   <span class="sep"></span>
-  <button id="addGroup" type="button" title="Add a named box to group saved references">+ Group</button>
   <button id="addNote" type="button" title="Add a text note">+ Note</button>
-  <button id="addIns" type="button" title="A claim, with the references that prove it">+ Insight</button>
   <button id="lensBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lensMenu" title="Sort your board by a framework">Lens</button>
   <button id="boardOnly" type="button" title="Hide everything you haven't saved">Board only</button>
   <button id="sigBtn" type="button" title="News, numbers, ads and attention for your search, every item sourced">Signals</button>
@@ -424,9 +422,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <h3>Arranging your board</h3>
     <ul>
       <li>Drag any reference to where you want it. It stays there and is saved to your board.</li>
-      <li>Add group makes a named box. Drag references into it; drag the box by its title to move everything inside. Drag the corner to resize it.</li>
       <li>Add note puts free text anywhere. Board only hides everything you haven’t saved.</li>
-      <li>+ Insight adds a card for one claim and its so-what. Drag saved references into it as evidence; Copy for slides copies the claim, the so-what and every source.</li>
       <li>Lens sorts your board by a framework, such as the 4Cs, brand prism or then, now, next. Each slot shows its question, and empty slots show where evidence is missing, with a search to fill them. References that fit nowhere wait in “Not sorted yet”.</li>
       <li>Shuffle scatters the rest of the wall at random, to help you spot connections.</li>
       <li>From the board, Copy as image pastes it into Slides, Keynote, PowerPoint, Miro or Figma; Copy for Figma keeps every part editable. Download it as JPG, PNG, PDF (with a page of sources) or SVG.</li>
@@ -1389,7 +1385,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){close();document.querySelect
 $('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();search($('#q').value)});
 const EXAMPLES=['Liquid Death','loyalty program','onboarding','Glossier','data visualization','rebrand','Duolingo','packaging design','creator partnership','Gen Z beauty','AI assistant','out-of-home'];
 $('#mark').onclick=()=>$('#restart').click();$('#mark').title='Start over';
-$('#addGroup').onclick=addGroup;$('#addNote').onclick=addNote;
+$('#addNote').onclick=addNote;
 
 /* ---------- lenses: sort the board by a framework ---------- */
 const NOWY=new Date().getFullYear();
@@ -1467,7 +1463,7 @@ function lensMenu(on){const m=$('#lensMenu');on=on??m.hidden;m.hidden=!on;$('#le
   if(on){paintLensMenu();const r=$('#lensBtn').getBoundingClientRect();m.style.left=Math.max(12,Math.min(innerWidth-m.offsetWidth-12,r.left+r.width/2-m.offsetWidth/2))+'px';m.style.bottom=(innerHeight-r.top+12)+'px';const f=m.querySelector('button');f&&f.focus()}}
 $('#lensBtn').onclick=e=>{e.stopPropagation();lensMenu()};
 function addInsight(){const sp=freeSpot(580,400),g={id:uid(),x:sp.x,y:sp.y,w:580,h:400,title:'Write the claim in one sentence',so:'',kind:'insight'};groups.push(g);saveCanvas();drawGroup(g);const t=GEL.get(g.id).querySelector('.gt');t.focus();document.getSelection().selectAllChildren(t);toast('Write the claim, then drag your evidence into the card.',3400)}
-$('#addIns').onclick=addInsight;
+
 const insText=g=>{const ev=Object.values(pins).filter(p=>inside(g,p.x,p.y));return [g.title,(g.so||''),ev.length?'Evidence:':'',...ev.map(p=>`- ${p.it.t}${p.it.src?` (${[p.it.orig,p.it.src,p.it.d?String(p.it.d).slice(0,4):''].filter(Boolean).join(', ')})`:''}${p.it.u?`: ${p.it.u}`:''}`)].filter(Boolean).join('\n')};
 world.addEventListener('pointerdown',async e=>{const b=e.target.closest('.icopy');if(!b)return;e.stopPropagation();e.preventDefault();const g=groups.find(x=>x.id===b.closest('.grp').dataset.gid);if(!g)return;try{await navigator.clipboard.writeText(insText(g));toast('Copied: the claim, the so-what and every source.')}catch(err){toast('Copying was blocked by the browser.')}},true);
 world.addEventListener('pointerdown',e=>{const b=e.target.closest('.gfind');if(!b)return;e.stopPropagation();e.preventDefault();setBoardOnly(false);search(b.dataset.q);toast('Save what fits, then drag it into the slot.',3200)},true);
