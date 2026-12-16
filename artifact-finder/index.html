@@ -213,6 +213,10 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
 .boardonly .fr:not(.pinned),.boardonly #rings,.boardonly #cats,.boardonly #pairs,.boardonly #search,.boardonly #layers{display:none}
 #boardList li.gl{display:block;font:400 20px/1.2 var(--serif);padding:16px 0 4px;border:0}
 .acts2 .pri.wide{grid-column:1/-1}
+.acts2 .dl{display:flex;align-items:center;gap:4px;height:38px;padding:3px 3px 3px 14px;border:1px solid #c8ccd1;border-radius:999px}
+.acts2 .dl span{font-size:13px;margin-right:auto;color:var(--ink)}
+.acts2 .dl button{height:30px;border:0;padding:0 12px;font-size:12.5px;font-weight:500;letter-spacing:.02em;background:#f1f2f3}
+.acts2 .dl button:hover{background:var(--ink);color:#fff}
 .go{position:absolute;right:-6px;top:-6px;width:22px;height:22px;z-index:3;opacity:0;transition:opacity .15s;display:grid;place-items:center;background:#fff;border:1px solid #202122;box-shadow:1px 1px 0 #202122;font-size:12px;line-height:1;text-decoration:none;color:var(--ink)}
 .go:hover{background:var(--ink);color:#fff}
 .fr:hover .go,.fr:focus-within .go{opacity:1}
@@ -326,15 +330,15 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
   <header><h2>Board</h2><button type="button" data-close aria-label="Close the board">×</button></header>
   <div class="body"><ul id="boardList"></ul></div>
   <div class="acts2">
-    <button class="pri wide" id="bFigma" type="button">Copy for Figma</button>
-    <button id="bPng" type="button">Download PNG</button>
-    <button id="bSvg" type="button">Download SVG</button>
+    <button class="pri" id="bFigma" type="button" title="Paste into Figma with groups, notes and images as editable layers">Copy for Figma</button>
+    <button class="pri" id="bImg" type="button" title="Paste as one image into Slides, Keynote, PowerPoint, Miro, Figma or FigJam">Copy as image</button>
+    <div class="dl wide" role="group" aria-label="Download the board"><span>Download</span><button type="button" data-fmt="jpg">JPG</button><button type="button" data-fmt="png">PNG</button><button type="button" data-fmt="pdf">PDF</button><button type="button" data-fmt="svg">SVG</button></div>
     <button id="bZip" type="button">Download images</button>
     <button id="bShare" type="button">Copy board link</button>
     <button id="bCopy" type="button">Copy source list</button>
     <button id="bClaude" type="button">Copy prompt for Claude</button>
     <button class="lo" id="bClear" type="button">Clear the board</button>
-    <p class="hint">Copy for Figma pastes the board as you arranged it: groups, notes, images, captions and sources. PNG and SVG work in FigJam, Miro and slides. Download images includes a sources file.</p>
+    <p class="hint">Copy as image pastes the board into Google Slides, Keynote, PowerPoint, Miro, Figma or FigJam. Copy for Figma keeps groups, notes and images as separate, editable layers. The PDF adds a page listing every source. Download images includes a sources file.</p>
   </div>
 </aside>
 <aside class="drawer" id="signals" aria-label="Signals">
@@ -374,8 +378,9 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
       <li>Drag any reference to where you want it. It stays there and is saved to your board.</li>
       <li>Add group makes a named box. Drag references into it; drag the box by its title to move everything inside. Drag the corner to resize it.</li>
       <li>Add note puts free text anywhere. Board only hides everything you haven’t saved.</li>
+      <li>Lens sorts your board by a framework, such as the 4Cs, brand prism or then, now, next. Each slot shows its question, and empty slots show where evidence is missing, with a search to fill them. References that fit nowhere wait in “Not sorted yet”.</li>
       <li>Shuffle scatters the rest of the wall at random, to help you spot connections.</li>
-      <li>From the board, Copy for Figma pastes the whole arrangement into Figma. PNG and SVG work in FigJam, Miro and slides.</li>
+      <li>From the board, Copy as image pastes it into Slides, Keynote, PowerPoint, Miro or Figma; Copy for Figma keeps every part editable. Download it as JPG, PNG, PDF (with a page of sources) or SVG.</li>
     </ul>
     <h3>Time</h3>
     <p>The row under the search field limits results to a period: any time, this year, or the past 2, 5 or 10 years. Logos, app screens and Wikipedia articles are treated as current. Anything else without a date is hidden while a period is set, and the status line says how many.</p>
@@ -1158,11 +1163,27 @@ $('#bFigma').onclick=async()=>{if(!needBoard())return;toast('Preparing the board
   const p=boardSVG().then(r=>new Blob([r.svg],{type:'text/plain'}));
   try{await navigator.clipboard.write([new ClipboardItem({'text/plain':p})]);toast('Copied. Click an empty spot in Figma and paste. Layout, groups, notes, images and sources come along.',6000)}
   catch(e){try{const b=await p;await navigator.clipboard.writeText(await b.text());toast('Copied. Click an empty spot in Figma and paste.',6000)}catch(e2){toast('Copying was blocked, so the board is downloading as an SVG. Drag it into Figma.',6000);dlBlob(new Blob([(await boardSVG()).svg],{type:'image/svg+xml'}),exportName()+'.svg')}}};
-$('#bSvg').onclick=async()=>{if(!needBoard())return;toast('Building the SVG…',6000);const r=await boardSVG();dlBlob(new Blob([r.svg],{type:'image/svg+xml'}),exportName()+'.svg');toast('SVG downloaded. It opens in Figma, FigJam, Miro and Illustrator.')};
-$('#bPng').onclick=async()=>{if(!needBoard())return;toast('Building the image…',8000);const r=await boardSVG();const sc=Math.min(2,8000/Math.max(r.w,r.h));
-  const url=URL.createObjectURL(new Blob([r.svg],{type:'image/svg+xml'})),im=new Image();
-  im.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(r.w*sc);c.height=Math.round(r.h*sc);const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0);URL.revokeObjectURL(url);c.toBlob(b=>{dlBlob(b,exportName()+'.png');toast('PNG downloaded.')},'image/png')};
-  im.onerror=()=>toast('The image could not be built. Try the SVG.');im.src=url};
+async function boardCanvas(r,maxSide=8000){const sc=Math.min(2,maxSide/Math.max(r.w,r.h));const url=URL.createObjectURL(new Blob([r.svg],{type:'image/svg+xml'}));
+  try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});const c=document.createElement('canvas');c.width=Math.round(r.w*sc);c.height=Math.round(r.h*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.scale(sc,sc);x.drawImage(im,0,0);return c}finally{URL.revokeObjectURL(url)}}
+const canvasBlob=(c,type,q)=>new Promise(ok=>c.toBlob(ok,type,q));
+async function boardPDF(r){const {jsPDF}=await import('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/+esm');const c=await boardCanvas(r,5000),land=r.w>=r.h;
+  const doc=new jsPDF({orientation:land?'landscape':'portrait',unit:'pt',format:'a4'}),pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight(),m=28,k=Math.min((pw-2*m)/c.width,(ph-2*m)/c.height),iw=c.width*k,ih=c.height*k;
+  doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',(pw-iw)/2,(ph-ih)/2,iw,ih);
+  const its=boardItems();if(its.length){doc.addPage('a4','portrait');const W3=doc.internal.pageSize.getWidth(),H3=doc.internal.pageSize.getHeight();let y=56;doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Sources',40,y);y+=24;doc.setFontSize(9.5);
+    its.forEach((it,n)=>{const head=`${n+1}. ${it.t||'Untitled'}${it.group?`  (${it.group})`:''}`,meta=[it.a,it.l,it.orig?`via ${it.orig}`:'',it.src].filter(Boolean).join(' · ');const lines=[...doc.splitTextToSize(head,W3-80),...doc.splitTextToSize(meta,W3-80)];const need=lines.length*12+(it.u?12:0)+8;if(y+need>H3-40){doc.addPage('a4','portrait');y=50}
+      doc.setFont('helvetica','bold');doc.splitTextToSize(head,W3-80).forEach(l=>{doc.text(l,40,y);y+=12});doc.setFont('helvetica','normal');doc.splitTextToSize(meta,W3-80).forEach(l=>{if(l){doc.text(l,40,y);y+=12}});
+      if(it.u){doc.setTextColor(51,102,204);const u=String(it.u).slice(0,110);doc.textWithLink(u,40,y,{url:it.u});doc.setTextColor(0,0,0);y+=12}y+=8})}
+  return doc.output('blob')}
+$('.acts2 .dl').addEventListener('click',async e=>{const b=e.target.closest('[data-fmt]');if(!b||!needBoard())return;const fmt=b.dataset.fmt;toast(`Building the ${fmt.toUpperCase()}…`,10000);
+  try{const r=await boardSVG();
+    if(fmt==='svg'){dlBlob(new Blob([r.svg],{type:'image/svg+xml'}),exportName()+'.svg');toast('SVG downloaded. It opens in Figma, FigJam, Miro and Illustrator.');return}
+    if(fmt==='pdf'){dlBlob(await boardPDF(r),exportName()+'.pdf');toast('PDF downloaded, with a page of sources.');return}
+    const c=await boardCanvas(r);dlBlob(await canvasBlob(c,fmt==='jpg'?'image/jpeg':'image/png',.92),exportName()+'.'+fmt);toast(`${fmt.toUpperCase()} downloaded.`)}
+  catch(err){toast('The file could not be built. Try SVG, which always works.',4000)}});
+$('#bImg').onclick=async()=>{if(!needBoard())return;toast('Copying the board as an image…',10000);
+  const p=boardSVG().then(r=>boardCanvas(r,4000)).then(c=>canvasBlob(c,'image/png'));
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':p})]);toast('Copied. Paste into Slides, Keynote, PowerPoint, Miro, Figma or FigJam.',5000)}
+  catch(e){try{dlBlob(await p,exportName()+'.png');toast('Copying was blocked, so the board downloaded as a PNG instead.',5000)}catch(e2){toast('The image could not be built. Try Download SVG.',4000)}}};
 /* ---------- pointer ---------- */
 const ptrs=new Map();let act=null;
 const dist2=()=>{const [a,b]=[...ptrs.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
