@@ -1,39 +1,40 @@
 {
  "Publications: Adweek": {
-  "items": 100,
-  "new": 66
+  "items": 99,
+  "new": 65
  },
  "Publications: Ad Age": {
-  "items": 100,
-  "new": 43
+  "items": 0,
+  "new": 0,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
  },
  "Publications: The Drum": {
   "items": 100,
-  "new": 53
+  "new": 54
  },
  "Publications: Campaign": {
   "items": 100,
-  "new": 39
+  "new": 36
  },
  "Publications: Marketing Dive": {
   "items": 10,
-  "new": 4
+  "new": 2
  },
  "Publications: Marketing Week": {
   "items": 100,
-  "new": 59
+  "new": 57
  },
  "Publications: Digiday": {
   "items": 15,
-  "new": 3
+  "new": 0
  },
  "Publications: Modern Retail": {
   "items": 10,
-  "new": 3
+  "new": 0
  },
  "Publications: Glossy": {
   "items": 20,
-  "new": 4
+  "new": 2
  },
  "Publications: Muse by Clio": {
   "items": 100,
@@ -41,7 +42,7 @@
  },
  "Publications: Little Black Book": {
   "items": 100,
-  "new": 44
+  "new": 43
  },
  "Publications: Ads of the World": {
   "items": 100,
@@ -49,7 +50,7 @@
  },
  "Publications: PR Week": {
   "items": 100,
-  "new": 35
+  "new": 34
  },
  "Publications: Fast Company": {
   "items": 20,
@@ -61,83 +62,83 @@
  },
  "Publications: TechCrunch": {
   "items": 19,
-  "new": 19
+  "new": 9
  },
  "Publications: Wired": {
   "items": 50,
-  "new": 18
+  "new": 14
  },
  "Publications: Nieman Lab": {
   "items": 30,
-  "new": 0
+  "new": 25
  },
  "Publications: Highsnobiety": {
-  "items": 5,
-  "new": 4
+  "items": 10,
+  "new": 10
  },
  "Publications: Hypebeast": {
   "items": 100,
-  "new": 69
+  "new": 66
  },
  "Publications: Retail Dive": {
   "items": 10,
-  "new": 6
+  "new": 3
  },
  "Publications: Social Media Today": {
   "items": 10,
-  "new": 5
+  "new": 0
  },
  "Publications: Shots": {
   "items": 100,
-  "new": 31
+  "new": 25
  },
  "Publications: Creative Boom": {
   "items": 100,
-  "new": 32
+  "new": 33
  },
  "Publications: Dieline": {
   "items": 100,
-  "new": 47
+  "new": 49
  },
  "Publications: Business of Fashion": {
   "items": 100,
-  "new": 44
+  "new": 43
  },
  "Publications: Vogue Business": {
-  "items": 65,
-  "new": 49
+  "items": 60,
+  "new": 47
  },
  "Publications: Guardian Media": {
-  "items": 19,
-  "new": 6
+  "items": 20,
+  "new": 4
  },
  "Publications: Guardian Advertising": {
   "items": 20,
   "new": 0
  },
  "Publications: NYT Business": {
-  "items": 48,
-  "new": 21
+  "items": 49,
+  "new": 13
  },
  "Publications: NYT Style": {
   "items": 30,
-  "new": 7
+  "new": 4
  },
  "Publications: BBC Business": {
   "items": 49,
-  "new": 17
+  "new": 5
  },
  "Publications: AdExchanger": {
   "items": 10,
-  "new": 5
+  "new": 0
  },
  "Publications: Marketing Brew": {
   "items": 40,
-  "new": 5
+  "new": 7
  },
  "Publications: Retail Brew": {
   "items": 40,
-  "new": 2
+  "new": 5
  },
  "Publications: WWD": {
   "items": 10,
@@ -145,15 +146,15 @@
  },
  "Publications: Fashionista": {
   "items": 50,
-  "new": 7
+  "new": 6
  },
  "Publications: Inc": {
-  "items": 33,
-  "new": 31
+  "items": 37,
+  "new": 37
  },
  "Publications: Sifted": {
   "items": 24,
-  "new": 3
+  "new": 0
  },
  "Publications: Rest of World": {
   "items": 12,
@@ -161,51 +162,51 @@
  },
  "Design: Dezeen": {
   "items": 99,
-  "new": 48
+  "new": 50
  },
  "Design: It's Nice That": {
   "items": 100,
-  "new": 37
+  "new": 38
  },
  "Design: Creative Review": {
-  "items": 99,
-  "new": 81
+  "items": 98,
+  "new": 78
  },
  "Design: Creative Bloq": {
   "items": 25,
-  "new": 8
+  "new": 5
  },
  "Design: Design Week": {
   "items": 100,
-  "new": 12
+  "new": 7
  },
  "Design: Brand New": {
   "items": 100,
-  "new": 51
+  "new": 46
  },
  "Design: BP&O": {
   "items": 100,
-  "new": 7
+  "new": 9
  },
  "Design: AIGA Eye on Design": {
   "items": 100,
-  "new": 28
+  "new": 29
  },
  "Design: Fonts In Use": {
   "items": 100,
-  "new": 51
+  "new": 50
  },
  "Design: Designboom": {
   "items": 10,
-  "new": 9
+  "new": 3
  },
  "Design: Colossal": {
   "items": 10,
-  "new": 3
+  "new": 1
  },
  "Design: The Brand Identity": {
   "items": 100,
-  "new": 35
+  "new": 34
  },
  "Design: Abduzeedo": {
   "items": 0,
@@ -213,27 +214,27 @@
  },
  "Design: Sidebar": {
   "items": 20,
-  "new": 5
+  "new": 0
  },
  "Design: Smashing Magazine": {
   "items": 40,
-  "new": 1
+  "new": 0
  },
  "Design: UX Collective": {
   "items": 10,
-  "new": 2
+  "new": 1
  },
  "Design: Nielsen Norman Group": {
   "items": 20,
-  "new": 0
+  "new": 1
  },
  "Design: Information is Beautiful": {
   "items": 10,
-  "new": 0
+  "new": 1
  },
  "Design: FlowingData": {
   "items": 10,
-  "new": 3
+  "new": 0
  },
  "Design: The Pudding": {
   "items": 20,
@@ -241,23 +242,24 @@
  },
  "Design: Datawrapper blog": {
   "items": 100,
-  "new": 34
+  "new": 32
  },
  "Design: Wallpaper*": {
-  "items": 100,
-  "new": 39
+  "items": 99,
+  "new": 45
  },
  "Design: Communication Arts": {
-  "items": 100,
-  "new": 58
+  "items": 0,
+  "new": 0,
+  "error": "HTTPError: HTTP Error 429: Too Many Requests"
  },
  "Design: Behance features": {
-  "items": 98,
-  "new": 71
+  "items": 99,
+  "new": 63
  },
  "Design: Mindsparkle Mag": {
   "items": 15,
-  "new": 1
+  "new": 0
  },
  "Design: Logo Design Love": {
   "items": 10,
@@ -277,20 +279,19 @@
  },
  "Design: Yanko Design": {
   "items": 16,
-  "new": 15
+  "new": 12
  },
  "Design: Booooooom": {
   "items": 7,
-  "new": 1
+  "new": 0
  },
  "Design: Ignant": {
   "items": 15,
   "new": 0
  },
  "Design: PRINT": {
-  "items": 0,
-  "new": 0,
-  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  "items": 40,
+  "new": 2
  },
  "Design: Brandingmag": {
   "items": 20,
@@ -302,7 +303,7 @@
  },
  "Design: Packaging of the World": {
   "items": 100,
-  "new": 48
+  "new": 46
  },
  "Design: Fubiz": {
   "items": 100,
@@ -314,19 +315,19 @@
  },
  "Research: Brandwatch": {
   "items": 100,
-  "new": 12
+  "new": 17
  },
  "Research: Forrester": {
   "items": 100,
-  "new": 51
+  "new": 50
  },
  "Research: Kantar": {
   "items": 100,
-  "new": 43
+  "new": 42
  },
  "Research: Nielsen": {
   "items": 100,
-  "new": 48
+  "new": 47
  },
  "Research: Pew Research Center": {
   "items": 100,
@@ -334,27 +335,27 @@
  },
  "Research: GWI": {
   "items": 100,
-  "new": 21
+  "new": 22
  },
  "Research: eMarketer": {
   "items": 100,
-  "new": 28
+  "new": 39
  },
  "Research: McKinsey": {
   "items": 50,
-  "new": 5
+  "new": 2
  },
  "Research: Harvard Business Review": {
   "items": 100,
-  "new": 70
+  "new": 56
  },
  "Research: Think with Google": {
   "items": 100,
-  "new": 19
+  "new": 20
  },
  "Research: Sprout Social": {
   "items": 100,
-  "new": 41
+  "new": 40
  },
  "Research: Hootsuite": {
   "items": 10,
@@ -362,23 +363,23 @@
  },
  "Research: Later": {
   "items": 100,
-  "new": 35
+  "new": 36
  },
  "Research: YouGov": {
   "items": 197,
-  "new": 5
+  "new": 1
  },
  "Research: Ipsos": {
   "items": 100,
-  "new": 47
+  "new": 48
  },
  "Research: Mintel": {
   "items": 100,
-  "new": 42
+  "new": 40
  },
  "Research: Morning Consult": {
   "items": 100,
-  "new": 24
+  "new": 22
  },
  "Research: Deloitte Insights": {
   "items": 100,
@@ -386,15 +387,15 @@
  },
  "Research: Edelman": {
   "items": 100,
-  "new": 49
+  "new": 51
  },
  "Research: Trend Hunter": {
   "items": 30,
-  "new": 19
+  "new": 30
  },
  "Research: Contagious": {
   "items": 99,
-  "new": 43
+  "new": 40
  },
  "Research: WARC": {
   "items": 100,
@@ -402,31 +403,31 @@
  },
  "Research: Gartner": {
   "items": 100,
-  "new": 44
+  "new": 54
  },
  "Research: Spotify Advertising": {
   "items": 100,
-  "new": 28
+  "new": 31
  },
  "Research: Meta for Business": {
   "items": 10,
-  "new": 1
+  "new": 0
  },
  "Research: WGSN": {
   "items": 100,
-  "new": 47
+  "new": 46
  },
  "Research: Accenture Song": {
   "items": 48,
-  "new": 3
+  "new": 2
  },
  "Research: Meltwater": {
   "items": 100,
-  "new": 37
+  "new": 31
  },
  "Research: Statista": {
   "items": 99,
-  "new": 38
+  "new": 32
  },
  "Agencies: AKQA": {
   "items": 0,
@@ -438,7 +439,7 @@
  },
  "Agencies: Droga5": {
   "items": 100,
-  "new": 5
+  "new": 6
  },
  "Agencies: Mother": {
   "items": 0,
@@ -457,7 +458,7 @@
   "new": 0
  },
  "Agencies: Jones Knowles Ritchie": {
-  "items": 100,
+  "items": 96,
   "new": 10
  },
  "Agencies: Wolff Olins": {
@@ -465,16 +466,16 @@
   "new": 6
  },
  "Agencies: Koto": {
-  "items": 58,
+  "items": 55,
   "new": 0
  },
  "Agencies: DesignStudio": {
-  "items": 96,
+  "items": 93,
   "new": 24
  },
  "Agencies: Landor": {
   "items": 100,
-  "new": 4
+  "new": 1
  },
  "Agencies: Ogilvy": {
   "items": 15,
@@ -489,8 +490,8 @@
   "new": 0
  },
  "Agencies: Gut": {
-  "items": 84,
-  "new": 19
+  "items": 81,
+  "new": 17
  },
  "Agencies: VML": {
   "items": 1,
@@ -510,31 +511,31 @@
  },
  "Agencies: Huge": {
   "items": 100,
-  "new": 10
+  "new": 12
  },
  "Agencies: Instrument": {
   "items": 100,
-  "new": 29
+  "new": 25
  },
  "Agencies: Work & Co": {
-  "items": 37,
-  "new": 1
+  "items": 34,
+  "new": 0
  },
  "Agencies: Superunion": {
-  "items": 96,
+  "items": 97,
   "new": 6
  },
  "Agencies: Kantar BrandZ": {
   "items": 100,
-  "new": 16
+  "new": 14
  },
  "Agencies: Forrester report": {
   "items": 100,
-  "new": 16
+  "new": 15
  },
  "Agencies: Brandwatch report": {
-  "items": 60,
-  "new": 5
+  "items": 65,
+  "new": 4
  },
  "Agencies: Cannes Lions winners": {
   "items": 100,
@@ -542,7 +543,7 @@
  },
  "Agencies: D&AD": {
   "items": 100,
-  "new": 10
+  "new": 6
  },
  "Agencies: Webby Awards": {
   "items": 100,
@@ -554,35 +555,35 @@
  },
  "Campaigns: Brand campaigns": {
   "items": 100,
-  "new": 22
+  "new": 26
  },
  "Campaigns: Social campaigns": {
   "items": 100,
-  "new": 12
+  "new": 15
  },
  "Campaigns: TikTok campaigns": {
   "items": 100,
-  "new": 3
+  "new": 8
  },
  "Campaigns: Rebrands": {
   "items": 100,
-  "new": 5
+  "new": 9
  },
  "Campaigns: Out-of-home": {
   "items": 100,
-  "new": 28
+  "new": 22
  },
  "Campaigns: Experiential": {
   "items": 100,
-  "new": 4
+  "new": 1
  },
  "Campaigns: Loyalty programs": {
   "items": 100,
-  "new": 17
+  "new": 4
  },
  "Campaigns: Creator partnerships": {
   "items": 100,
-  "new": 5
+  "new": 6
  },
  "Campaigns: Super Bowl ads": {
   "items": 100,
@@ -590,15 +591,15 @@
  },
  "Campaigns: AI campaigns": {
   "items": 100,
-  "new": 10
+  "new": 14
  },
  "Campaigns: Packaging": {
   "items": 100,
   "new": 5
  },
  "Campaigns: Product launches": {
-  "items": 75,
-  "new": 14
+  "items": 79,
+  "new": 17
  },
  "Campaigns: Cannes Lions": {
   "items": 15,
@@ -606,7 +607,7 @@
  },
  "Campaigns: The One Club": {
   "items": 100,
-  "new": 58
+  "new": 57
  },
  "Campaigns: Webby Awards": {
   "items": 15,
@@ -634,7 +635,7 @@
  },
  "Campaigns: Apple": {
   "items": 15,
-  "new": 3
+  "new": 0
  },
  "Campaigns: Nike": {
   "items": 15,
@@ -642,15 +643,15 @@
  },
  "Campaigns: Spotify": {
   "items": 15,
-  "new": 0
+  "new": 1
  },
  "Campaigns: Duolingo": {
   "items": 15,
-  "new": 1
+  "new": 2
  },
  "Campaigns: Heinz": {
   "items": 15,
-  "new": 1
+  "new": 0
  },
  "Campaigns: Burger King": {
   "items": 15,
@@ -658,7 +659,7 @@
  },
  "Campaigns: McDonald's": {
   "items": 15,
-  "new": 0
+  "new": 1
  },
  "Campaigns: Airbnb": {
   "items": 15,
@@ -670,7 +671,7 @@
  },
  "Campaigns: Patagonia": {
   "items": 15,
-  "new": 1
+  "new": 2
  },
  "Campaigns: Glossier": {
   "items": 14,
@@ -682,11 +683,11 @@
  },
  "Campaigns: Campaign Brief": {
   "items": 30,
-  "new": 10
+  "new": 0
  },
  "Campaigns: Mumbrella": {
   "items": 20,
-  "new": 18
+  "new": 0
  },
  "Campaigns: Branding in Asia": {
   "items": 0,
@@ -695,7 +696,7 @@
  },
  "Campaigns: Vimeo Staff Picks": {
   "items": 9,
-  "new": 0
+  "new": 1
  },
  "Campaigns: The Inspiration Room": {
   "items": 0,
@@ -704,27 +705,27 @@
  },
  "Campaigns: Campaign Asia": {
   "items": 100,
-  "new": 78
+  "new": 76
  },
  "Campaigns: AdForum": {
   "items": 100,
-  "new": 22
+  "new": 23
  },
  "Campaigns: Clio Awards": {
   "items": 100,
-  "new": 62
+  "new": 63
  },
  "Campaigns: D&AD work": {
   "items": 100,
-  "new": 69
+  "new": 68
  },
  "Campaigns: Creative Salon": {
   "items": 100,
-  "new": 62
+  "new": 54
  },
  "Campaigns: afaqs": {
   "items": 100,
-  "new": 65
+  "new": 56
  },
  "Campaigns: Inspiration Room": {
   "items": 0,
@@ -736,19 +737,19 @@
  },
  "Campaigns: Social campaigns 2": {
   "items": 100,
-  "new": 4
+  "new": 7
  },
  "Campaigns: Influencer campaigns": {
   "items": 100,
-  "new": 4
+  "new": 7
  },
  "Campaigns: Viral campaigns": {
   "items": 100,
-  "new": 5
+  "new": 1
  },
  "Campaigns: Campaigns of the World": {
   "items": 15,
-  "new": 3
+  "new": 1
  },
  "Campaigns: Adland": {
   "items": 50,
@@ -756,11 +757,11 @@
  },
  "UI: Siteinspire": {
   "items": 48,
-  "new": 1
+  "new": 0
  },
  "UI: Behance": {
   "items": 36,
-  "new": 6
+  "new": 5
  },
  "UI: One Page Love": {
   "items": 10,
@@ -772,7 +773,7 @@
  },
  "UI: Land-book": {
   "items": 50,
-  "new": 4
+  "new": 0
  },
  "UI: SaaS Landing Page": {
   "items": 10,
@@ -780,18 +781,18 @@
  },
  "UI: Muzli": {
   "items": 10,
-  "new": 2
+  "new": 1
  },
  "UI: UX Planet": {
   "items": 10,
-  "new": 1
+  "new": 0
  },
  "UI: Webflow": {
   "items": 100,
-  "new": 8
+  "new": 0
  },
  "UI: Figma": {
-  "items": 791,
+  "items": 792,
   "new": 1
  },
  "UI: Codrops": {
@@ -800,11 +801,11 @@
  },
  "UI: Product Hunt": {
   "items": 50,
-  "new": 50
+  "new": 14
  },
  "UI: Apple Developer": {
-  "items": 147,
-  "new": 0
+  "items": 148,
+  "new": 1
  },
  "UI: Material Design": {
   "items": 112,
@@ -820,7 +821,7 @@
  },
  "UI: Awwwards": {
   "items": 100,
-  "new": 44
+  "new": 45
  },
  "UI: Mobbin": {
   "items": 100,
@@ -828,47 +829,47 @@
  },
  "UI: Page Flows": {
   "items": 100,
-  "new": 52
+  "new": 48
  },
  "UI: Lapa Ninja": {
   "items": 100,
-  "new": 44
+  "new": 41
  },
  "UI: CSS Design Awards": {
   "items": 100,
-  "new": 32
+  "new": 37
  },
  "UI: Built for Mars": {
-  "items": 95,
-  "new": 6
+  "items": 94,
+  "new": 3
  },
  "UI: Growth.Design": {
-  "items": 79,
+  "items": 75,
   "new": 3
  },
  "UI: Dribbble": {
   "items": 100,
-  "new": 75
+  "new": 73
  },
  "UI: App redesigns": {
-  "items": 68,
+  "items": 69,
   "new": 4
  },
  "UI: Onboarding UX": {
-  "items": 53,
-  "new": 1
+  "items": 52,
+  "new": 2
  },
  "UI: Design systems": {
   "items": 51,
-  "new": 2
+  "new": 1
  },
  "UI: AI interfaces": {
   "items": 99,
-  "new": 1
+  "new": 4
  },
  "Culture: Garbage Day": {
   "items": 19,
-  "new": 0
+  "new": 1
  },
  "Culture: Culture Study": {
   "items": 0,
@@ -890,19 +891,19 @@
  },
  "Culture: Vox Culture": {
   "items": 10,
-  "new": 1
+  "new": 0
  },
  "Culture: Dazed": {
   "items": 15,
-  "new": 4
+  "new": 2
  },
  "Culture: i-D": {
   "items": 9,
-  "new": 2
+  "new": 1
  },
  "Culture: Eater": {
   "items": 10,
-  "new": 1
+  "new": 0
  },
  "Culture: Stratechery": {
   "items": 10,
@@ -910,7 +911,7 @@
  },
  "Culture: Platformer": {
   "items": 15,
-  "new": 1
+  "new": 0
  },
  "Culture: Ben Evans": {
   "items": 20,
@@ -922,7 +923,7 @@
  },
  "Strategy: Not Boring": {
   "items": 20,
-  "new": 0
+  "new": 1
  },
  "Strategy: The Diff": {
   "items": 5,
@@ -930,7 +931,7 @@
  },
  "Strategy: Mark Ritson": {
   "items": 100,
-  "new": 2
+  "new": 1
  },
  "Strategy: Sweathead": {
   "items": 0,
@@ -944,31 +945,31 @@
  },
  "Strategy: Wunderman Thompson Intelligence": {
   "items": 51,
-  "new": 11
+  "new": 10
  },
  "Strategy: Interbrand": {
   "items": 100,
-  "new": 7
+  "new": 11
  },
  "Strategy: IPA effectiveness": {
   "items": 49,
-  "new": 12
+  "new": 15
  },
  "Strategy: System1": {
   "items": 99,
-  "new": 13
+  "new": 16
  },
  "Strategy: Ehrenberg-Bass": {
-  "items": 66,
-  "new": 13
+  "items": 65,
+  "new": 14
  },
  "Strategy: Havas Meaningful Brands": {
-  "items": 27,
-  "new": 6
+  "items": 30,
+  "new": 7
  },
  "Strategy: Edelman Trust": {
   "items": 100,
-  "new": 27
+  "new": 25
  },
  "Strategy: Dentsu": {
   "items": 74,
@@ -976,15 +977,15 @@
  },
  "Strategy: Deloitte Digital": {
   "items": 100,
-  "new": 42
+  "new": 41
  },
  "Strategy: BCG brand": {
   "items": 100,
-  "new": 59
+  "new": 57
  },
  "Strategy: Bain consumer": {
   "items": 100,
-  "new": 50
+  "new": 48
  },
  "Strategy: Think with Google": {
   "items": 100,
@@ -995,36 +996,36 @@
   "new": 0
  },
  "Strategy: LinkedIn B2B Institute": {
-  "items": 25,
+  "items": 24,
   "new": 7
  },
  "Strategy: Brand strategy": {
-  "items": 52,
-  "new": 6
+  "items": 50,
+  "new": 5
  },
  "Strategy: Strategy frameworks": {
   "items": 71,
-  "new": 10
+  "new": 9
  },
  "Strategy: BCG": {
   "items": 100,
-  "new": 53
+  "new": 55
  },
  "Strategy: Bain": {
   "items": 100,
-  "new": 37
+  "new": 41
  },
  "Strategy: strategy+business": {
   "items": 100,
-  "new": 28
+  "new": 29
  },
  "Strategy: a16z": {
   "items": 100,
-  "new": 29
+  "new": 28
  },
  "Strategy: Accenture Song": {
   "items": 100,
-  "new": 5
+  "new": 6
  },
  "Strategy: Marketing Examples": {
   "items": 100,
@@ -1040,6 +1041,6 @@
  },
  "Strategy: McKinsey marketing": {
   "items": 100,
-  "new": 43
+  "new": 44
  }
 }
