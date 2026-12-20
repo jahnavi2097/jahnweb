@@ -1,118 +1,118 @@
 {
-"updated": "2026-12-19",
-"total": 74940,
-"images": 21349,
+"updated": "2026-12-20",
+"total": 75297,
+"images": 21482,
 "shards": {
 "2027": {
 "img": 7
 },
 "2026-12": {
-"img": 5153,
-"txt": 3019
+"img": 5286,
+"txt": 3101
 },
 "2026-11": {
 "img": 2024,
-"txt": 2402
+"txt": 2417
 },
 "2026-10": {
 "img": 1489,
-"txt": 1876
+"txt": 1886
 },
 "2026-09": {
 "img": 1197,
-"txt": 1812
+"txt": 1818
 },
 "2026-08": {
 "img": 1008,
-"txt": 1347
+"txt": 1356
 },
 "2026-07": {
 "img": 956,
-"txt": 1566
+"txt": 1572
 },
 "2026-06": {
 "img": 901,
-"txt": 1874
+"txt": 1882
 },
 "2026-05": {
 "img": 796,
-"txt": 1621
+"txt": 1628
 },
 "2026-04": {
 "img": 811,
-"txt": 1527
+"txt": 1530
 },
 "2026-03": {
 "img": 552,
-"txt": 1604
+"txt": 1605
 },
 "2026-02": {
 "img": 450,
-"txt": 1479
+"txt": 1478
 },
 "2026-01": {
 "img": 349,
-"txt": 1345
+"txt": 1348
 },
 "2025": {
 "img": 2790,
-"txt": 5430
+"txt": 5438
 },
 "2024": {
 "img": 950,
-"txt": 4834
+"txt": 4839
 },
 "2023": {
-"txt": 4578,
+"txt": 4581,
 "img": 402
 },
 "2022": {
-"txt": 4527,
+"txt": 4530,
 "img": 440
 },
 "2021": {
 "img": 240,
-"txt": 4119
+"txt": 4121
 },
 "2020": {
-"txt": 3133,
+"txt": 3137,
 "img": 126
 },
 "2019": {
-"txt": 3014,
+"txt": 3017,
 "img": 99
 },
 "2018": {
-"txt": 692,
+"txt": 699,
 "img": 114
 },
 "2017": {
-"txt": 750,
+"txt": 761,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 331
+"txt": 336
 },
 "2015": {
-"txt": 229,
+"txt": 232,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 208
+"txt": 222
 },
 "2013": {
-"txt": 112,
+"txt": 116,
 "img": 13
 },
 "2012": {
 "img": 26,
-"txt": 52
+"txt": 54
 },
 "2011": {
 "img": 30,
-"txt": 34
+"txt": 35
 },
 "0000": {
 "img": 13,
@@ -559,6 +559,7 @@
 "Indian Startup Times",
 "Influencer Marketing Hub",
 "Innovation Village",
+"International Business Times",
 "Issuewire",
 "It's FOSS",
 "It's Nice That",
@@ -720,6 +721,7 @@
 "Smartprix",
 "Snyk",
 "Social Media Examiner",
+"Solar Builder",
 "Sony",
 "South China Morning Post",
 "Space Force — Space Systems Command (.mil)",
@@ -732,6 +734,7 @@
 "StateScoop",
 "Steady",
 "Storyboard18",
+"StreamTV Insider",
 "Synopsys",
 "THISDAYLIVE",
 "TODAY.com",
@@ -748,10 +751,12 @@
 "TechNave",
 "TechRadar",
 "Techgenyz",
+"Technext24.com",
 "Technobezz",
 "Technology Org",
 "Techzine Global",
 "Tekedia",
+"Telangana Today",
 "Televisual",
 "Tempo.co English",
 "TestingCatalog AI News",
@@ -800,6 +805,7 @@
 "The Verge",
 "The Walt Disney Company",
 "The Washington Post",
+"The Windows Club",
 "TheCable",
 "Time Out Worldwide",
 "Times Of AI",
@@ -807,6 +813,7 @@
 "TradingView",
 "Transform magazine",
 "Travel Trends Today",
+"TravelBiz Monitor",
 "Triple Whale",
 "Troy Media",
 "Twitch Blog",
@@ -836,6 +843,7 @@
 "Vox",
 "WAM EN",
 "WHOOP",
+"WIPO - World Intellectual Property Organization",
 "WIRED",
 "We Heart",
 "We are Tech",
@@ -886,6 +894,7 @@
 "microsoft.design",
 "mxdwn Games",
 "naijapreneur",
+"newswire.com",
 "nokiapoweruser.com",
 "saastr.com",
 "samsung.com",
@@ -897,11 +906,11 @@
 "within nigeria",
 "www.calcalistech.com",
 "www.embedded.com",
+"www.entrepreneur.com",
 "www.futuristsspeakers.com",
 "www.journaldunet.com",
 "www.killscreen.com",
 "www.meta.com",
-"www.newswire.com",
 "www.pib.gov.in",
 "www.santander.com",
 "www.superjumpmagazine.com",
@@ -909,6 +918,7 @@
 "www.thecollegianur.com",
 "www.trendingtopics.eu",
 "www.wargamer.com",
+"www3.gov.bm",
 "yespress.io",
 "Хабр",
 "وكالة الأنباء السعودية",
@@ -985,6 +995,7 @@
 "Applause",
 "Apple",
 "Appleby Offshore Law Firm",
+"Appleosophy",
 "Appliance Retailer",
 "Arab News",
 "Arise News",
@@ -1104,6 +1115,7 @@
 "CBT News",
 "CCentral",
 "CDC Gaming",
+"CMS Critic",
 "CMSWire",
 "CNBC",
 "CNET",
@@ -1163,6 +1175,7 @@
 "Cision News",
 "Cleveland.com",
 "Clinical Lab Products",
+"Coastal Breeze News",
 "Coconuts",
 "Coffee Intelligence",
 "Comic Book Resources",
@@ -1628,6 +1641,7 @@
 "Mini Me Insights",
 "Ministry of Sport",
 "Mintel",
+"Mirakl",
 "Mishcon de Reya LLP",
 "Mississippi Public Broadcasting",
 "Mississippi Today",
@@ -1673,6 +1687,7 @@
 "Nairametrics",
 "Nasdaq",
 "National Housing Federation",
+"National University News",
 "Nation’s Restaurant News",
 "Nature",
 "NerdWallet",
@@ -1768,6 +1783,7 @@
 "Passionate In Marketing",
 "Patagonia",
 "Patch",
+"Patriot League",
 "Pax News",
 "PaxEx.Aero",
 "PaymentsJournal",
@@ -1808,6 +1824,7 @@
 "Primark Corporate",
 "Private Banker International",
 "Pro Builder",
+"Procopio",
 "Professional Jeweller",
 "Professional Women's Hockey League (PWHL)",
 "Progressive Grocer",
@@ -1935,6 +1952,7 @@
 "South China Morning Post",
 "South East Radio",
 "South Florida Reporter",
+"Speedway Digest",
 "Spice News",
 "Spiritz",
 "SponsorUnited",
@@ -1973,14 +1991,15 @@
 "TMZ",
 "TODAY.com",
 "TRBusiness",
+"TUI Group",
 "Talking Retail",
 "Talon Outdoor",
 "Tamebay",
 "Target Corporation",
+"Tarmac Life",
 "Taste of Country",
 "Tatler Asia",
 "Tbreak UAE",
-"Tea & Coffee Trade Journal",
 "Tech Edition",
 "Tech Times",
 "Tech Xplore",
@@ -2061,6 +2080,7 @@
 "The Lane Report",
 "The Lenfest Institute for Journalism -",
 "The Malaysian Reserve",
+"The Manila Times",
 "The Media Online",
 "The Michaels Companies, Inc.",
 "The Motley Fool",
@@ -2274,7 +2294,6 @@
 "ecommercenews.com.au",
 "entrepreneur.com",
 "evo India",
-"fashionunited.uk",
 "finance.biggo.com",
 "foodmarket.com",
 "fox56.com",
@@ -2298,7 +2317,6 @@
 "iHeartMedia, Inc.",
 "idealog.co.nz",
 "ifsa.aero",
-"inc.com",
 "insider.co.uk",
 "jewelleryworld.net.au",
 "kbbreview",
@@ -2453,6 +2471,7 @@
 "Atlassian",
 "Australasian Leisure Management Magazine",
 "Auto Trader NZ",
+"AutoBuzz.my",
 "AutoNext.co",
 "Autoblog",
 "Autocar Professional",
@@ -3093,6 +3112,7 @@
 "WSJ",
 "WWD",
 "WWF Madagascar",
+"Waterloo-Cedar Falls Courier",
 "WeRSM",
 "WebWire",
 "Western Investor",
@@ -3130,7 +3150,6 @@
 "dailynews.lk",
 "diginomica",
 "digital terminal",
-"exchangewire.com",
 "future.com",
 "go.sevenfifty.com",
 "https://marketingreport.one/",
@@ -3317,6 +3336,7 @@
 "Automotive News",
 "Autoweek",
 "Avanti West Coast News",
+"Aviation24.be",
 "Awful Announcing",
 "Axios",
 "B&T",
@@ -3392,6 +3412,7 @@
 "Briefly News",
 "British Airways Media Centre",
 "British Comedy Guide",
+"British Journal of Photography",
 "BroBible",
 "Broadsheet",
 "Broadway News",
@@ -3863,7 +3884,6 @@
 "Hyperallergic",
 "Hyundai Motor Group",
 "Hürriyet Daily News",
-"IBM",
 "ICAN - International Campaign to Abolish Nuclear Weapons",
 "ICON Magazine",
 "IMDb",
@@ -4510,6 +4530,7 @@
 "The Drive",
 "The Drum",
 "The Eastern Herald",
+"The Eastleigh Voice",
 "The Economic Times",
 "The Engineer",
 "The Fader",
@@ -4766,6 +4787,7 @@
 "ZME Science",
 "Zappi",
 "Zigwheels",
+"Zoom",
 "adam&eveDDB",
 "adidas News",
 "adobo Magazine",
@@ -4831,6 +4853,7 @@
 "rbc.com",
 "reactormag.com",
 "remio",
+"roundtable.io",
 "saastr.com",
 "samsung.com",
 "shots.net",
