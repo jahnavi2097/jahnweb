@@ -1,98 +1,98 @@
 {
-"updated": "2026-12-21",
-"total": 75820,
-"images": 21765,
+"updated": "2026-12-22",
+"total": 76300,
+"images": 22064,
 "shards": {
 "2027": {
 "img": 7
 },
 "2026-12": {
-"img": 5568,
-"txt": 3195
+"img": 5867,
+"txt": 3286
 },
 "2026-11": {
 "img": 2024,
-"txt": 2433
+"txt": 2442
 },
 "2026-10": {
 "img": 1489,
-"txt": 1900
+"txt": 1905
 },
 "2026-09": {
 "img": 1197,
-"txt": 1825
+"txt": 1827
 },
 "2026-08": {
 "img": 1008,
-"txt": 1358
+"txt": 1359
 },
 "2026-07": {
 "img": 956,
-"txt": 1577
+"txt": 1580
 },
 "2026-06": {
 "img": 901,
-"txt": 1889
+"txt": 1896
 },
 "2026-05": {
 "img": 796,
-"txt": 1634
+"txt": 1638
 },
 "2026-04": {
 "img": 811,
-"txt": 1535
+"txt": 1538
 },
 "2026-03": {
 "img": 552,
-"txt": 1609
+"txt": 1615
 },
 "2026-02": {
 "img": 450,
-"txt": 1488
+"txt": 1492
 },
 "2026-01": {
 "img": 349,
-"txt": 1353
+"txt": 1354
 },
 "2025": {
 "img": 2791,
-"txt": 5443
+"txt": 5448
 },
 "2024": {
 "img": 950,
-"txt": 4840
+"txt": 4844
 },
 "2023": {
-"txt": 4586,
+"txt": 4589,
 "img": 402
 },
 "2022": {
-"txt": 4531,
+"txt": 4533,
 "img": 440
 },
 "2021": {
 "img": 240,
-"txt": 4123
+"txt": 4127
 },
 "2020": {
-"txt": 3142,
+"txt": 3145,
 "img": 126
 },
 "2019": {
-"txt": 3023,
+"txt": 3026,
 "img": 99
 },
 "2018": {
-"txt": 704,
+"txt": 710,
 "img": 114
 },
 "2017": {
-"txt": 768,
+"txt": 772,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 344
+"txt": 349
 },
 "2015": {
 "txt": 240,
@@ -100,10 +100,10 @@
 },
 "2014": {
 "img": 74,
-"txt": 226
+"txt": 229
 },
 "2013": {
-"txt": 119,
+"txt": 122,
 "img": 13
 },
 "2012": {
@@ -162,6 +162,7 @@
 "Indian Television Dot Com",
 "Inside Gartner",
 "Ipsos",
+"Ipsos Cortex Supplier",
 "Ipsos Touchpoints",
 "Ipsos iris",
 "Kalkine Media",
@@ -170,7 +171,6 @@
 "Later",
 "Later Help Center",
 "Livemint",
-"Market Finder",
 "Marketing Mag",
 "McKinsey",
 "MediaBrief",
@@ -412,7 +412,6 @@
 "Authentic Brands Group",
 "Auto Service World",
 "AutoRacing1.com",
-"AutoTalk",
 "Autoblog",
 "Autocar Professional",
 "Autodesk",
@@ -799,6 +798,7 @@
 "G2 Learn Hub",
 "GMA Network",
 "GOV.UK",
+"Gadget Flow",
 "Gadget Review",
 "Gadgets 360",
 "GamesRadar+",
@@ -1056,6 +1056,7 @@
 "Money Crashers",
 "MoneyWise.com",
 "Moneycontrol.com",
+"Monocle",
 "Monroe News",
 "Montreal Alouettes",
 "Moodie Davitt Report",
@@ -1375,6 +1376,7 @@
 "Stagwell",
 "Stamford Advocate",
 "Starbucks",
+"StartUp Beat",
 "Startup Fortune",
 "Stories From Hilton",
 "Storyboard18",
@@ -1382,6 +1384,7 @@
 "StreetInsider",
 "Substack",
 "Supermarket News",
+"Superpower Daily",
 "Surface Magazine",
 "Sustainable Packaging News",
 "Swimming World",
@@ -1716,7 +1719,6 @@
 "https://www.islands.com/",
 "https://www.manifest-media.in/",
 "https://www.nigeriahousingmarket.com/",
-"https://www.thecurrent.com/",
 "https://www.thekeyword.co/",
 "iGaming Expert",
 "iGamingToday.com",
@@ -2132,6 +2134,7 @@
 "Nieman Journalism Lab",
 "Nigerian NewsDirect",
 "Nokiamob",
+"Nokiapoweruser",
 "Notebookcheck",
 "OS X Daily",
 "OfficeChai",
@@ -2651,7 +2654,7 @@
 "EY",
 "Edelman",
 "Edelman Canada",
-"EdgeProp Singapore",
+"EdgeProp.sg",
 "Ellen MacArthur Foundation",
 "Employee Happiness Daily",
 "Endpoints News",
@@ -2809,6 +2812,7 @@
 "MarcaMoney",
 "MarkHub24",
 "MarkLives.com",
+"Market Finder",
 "Market.us",
 "MarketExpress",
 "Marketing AI Institute",
@@ -3001,6 +3005,7 @@
 "Statewatch",
 "Statista",
 "Stockopedia",
+"Stocktwits",
 "Storyboard18",
 "Strategy",
 "Strategy+business",
@@ -3150,7 +3155,6 @@
 "a16z Alpha Fellowship",
 "a16z Build",
 "a16z Talentplace",
-"a16z | Talentplace",
 "ad-hoc-news.de",
 "adobo Magazine",
 "afaqs!",
@@ -3704,6 +3708,7 @@
 "Eurasia Review",
 "EurekAlert!",
 "Eurodad",
+"Euronews",
 "Euronews.com",
 "European CEO",
 "European Innovation Council",
@@ -3714,6 +3719,7 @@
 "Everything-PR",
 "Exchange4Media",
 "ExchangeWire",
+"Exhibition News",
 "Extra.ie",
 "ExtremeTech",
 "Eye On Annapolis",
@@ -4829,7 +4835,6 @@
 "fenaco",
 "franchisetimes.com",
 "guampdn.com",
-"heavy.com",
 "hensoldt",
 "herb.co",
 "hrtoday.in",
