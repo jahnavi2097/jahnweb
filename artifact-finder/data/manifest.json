@@ -1,73 +1,73 @@
 {
-"updated": "2026-12-22",
-"total": 76300,
-"images": 22064,
+"updated": "2026-12-23",
+"total": 76769,
+"images": 22367,
 "shards": {
 "2027": {
 "img": 7
 },
 "2026-12": {
-"img": 5867,
-"txt": 3286
+"img": 6170,
+"txt": 3381
 },
 "2026-11": {
 "img": 2024,
-"txt": 2442
+"txt": 2447
 },
 "2026-10": {
 "img": 1489,
-"txt": 1905
+"txt": 1908
 },
 "2026-09": {
 "img": 1197,
-"txt": 1827
+"txt": 1831
 },
 "2026-08": {
 "img": 1008,
-"txt": 1359
+"txt": 1362
 },
 "2026-07": {
 "img": 956,
-"txt": 1580
+"txt": 1582
 },
 "2026-06": {
 "img": 901,
-"txt": 1896
+"txt": 1899
 },
 "2026-05": {
 "img": 796,
-"txt": 1638
+"txt": 1648
 },
 "2026-04": {
 "img": 811,
-"txt": 1538
+"txt": 1541
 },
 "2026-03": {
 "img": 552,
-"txt": 1615
+"txt": 1618
 },
 "2026-02": {
 "img": 450,
-"txt": 1492
+"txt": 1495
 },
 "2026-01": {
 "img": 349,
-"txt": 1354
+"txt": 1356
 },
 "2025": {
 "img": 2791,
-"txt": 5448
+"txt": 5451
 },
 "2024": {
 "img": 950,
-"txt": 4844
+"txt": 4847
 },
 "2023": {
-"txt": 4589,
+"txt": 4592,
 "img": 402
 },
 "2022": {
-"txt": 4533,
+"txt": 4535,
 "img": 440
 },
 "2021": {
@@ -75,40 +75,40 @@
 "txt": 4127
 },
 "2020": {
-"txt": 3145,
+"txt": 3146,
 "img": 126
 },
 "2019": {
-"txt": 3026,
+"txt": 3028,
 "img": 99
 },
 "2018": {
-"txt": 710,
+"txt": 714,
 "img": 114
 },
 "2017": {
-"txt": 772,
+"txt": 777,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 349
+"txt": 351
 },
 "2015": {
-"txt": 240,
+"txt": 241,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 229
+"txt": 231
 },
 "2013": {
-"txt": 122,
+"txt": 123,
 "img": 13
 },
 "2012": {
 "img": 26,
-"txt": 57
+"txt": 58
 },
 "2011": {
 "img": 30,
@@ -495,6 +495,7 @@
 "Business News Nigeria",
 "Business Outreach Magazine",
 "Business Post Nigeria",
+"Business Review",
 "Business Standard",
 "Business Today",
 "Business Travel Executive",
@@ -567,6 +568,7 @@
 "Chino Valley Champion",
 "Chipotle",
 "Chortle",
+"Chosunbiz",
 "Chron",
 "Cisco Blogs",
 "Cision News",
@@ -810,6 +812,7 @@
 "Glamour South Africa",
 "Glamour UK",
 "Global Advisory Experts",
+"Global Coffee Report",
 "Global Dating Insights",
 "Global Drinks Intel",
 "Global Travel Retail Magazine",
@@ -866,6 +869,7 @@
 "Hotelier India",
 "House of Heat°",
 "HousingWire",
+"How Music Charts",
 "Howl.Link",
 "Huawei Central",
 "Hubbis",
@@ -1090,13 +1094,16 @@
 "Nairametrics",
 "Nasdaq",
 "National Housing Federation",
+"National News Desk",
 "National University News",
 "Nation’s Restaurant News",
 "Nature",
+"Navercorp",
 "NerdWallet",
 "Net Influencer",
 "Never Hungover | ock sportello",
 "New University",
+"New York Daily News",
 "New York Institute of Technology",
 "New York Liberty (WNBA)",
 "New York Magazine",
@@ -1362,6 +1369,7 @@
 "Sporked",
 "Sport for Business",
 "Sportico.com",
+"Sporting Goods Intelligence Europe",
 "Sports Business Journal",
 "Sports Illustrated",
 "Sports Spectrum",
@@ -1493,7 +1501,6 @@
 "The Motley Fool",
 "The Nation",
 "The Nation Newspaper",
-"The National Desk",
 "The New Arab",
 "The New Barcelona Post",
 "The New Times",
@@ -1552,7 +1559,6 @@
 "This Week India",
 "Thrillist",
 "Time Magazine",
-"Time Out Worldwide",
 "Times Kuwait",
 "Times of Malta",
 "Tobacco Reporter",
@@ -1810,6 +1816,7 @@
 "Škoda Storyboard",
 "資生堂 企業情報",
 "디자인 나침반",
+"매일경제",
 "아시아경제"
 ],
 "UI": [
@@ -2134,7 +2141,6 @@
 "Nieman Journalism Lab",
 "Nigerian NewsDirect",
 "Nokiamob",
-"Nokiapoweruser",
 "Notebookcheck",
 "OS X Daily",
 "OfficeChai",
@@ -2592,6 +2598,7 @@
 "Cincinnati Enquirer",
 "Cisco Blogs",
 "Citizens Bank",
+"CityNews Montreal",
 "Civil Service College, Singapore",
 "Clay",
 "ClickThrough Marketing",
@@ -2652,6 +2659,7 @@
 "ETHospitalityWorld",
 "ETPharma",
 "EY",
+"Eastern Progress",
 "Edelman",
 "Edelman Canada",
 "EdgeProp.sg",
@@ -3191,6 +3199,8 @@
 "prmoment.com",
 "qz.com",
 "samsung.com",
+"says.com",
+"scoop.my",
 "stoppress.co.nz",
 "strategyonline.ca",
 "techbuzzireland.com",
@@ -3259,6 +3269,7 @@
 "AFP Fact Check",
 "AFP.com",
 "AFR",
+"AFRO News",
 "AGU Publications",
 "AI Magazine",
 "AL.com",
@@ -3411,6 +3422,7 @@
 "Blockonomi",
 "Blocks & Files",
 "Bloody Disgusting",
+"Bloomberg",
 "Bloomberg.com",
 "Boing Boing",
 "Boise Dev",
@@ -4123,6 +4135,7 @@
 "More About Advertising",
 "Morningstar",
 "Mother Jones",
+"Motherly",
 "Mothers Against Drunk Driving",
 "Motor1.com",
 "MotorTrend",
@@ -4258,7 +4271,6 @@
 "Panthers Wire",
 "PaperCity Magazine",
 "Paralympic.org.",
-"Parametric Architecture",
 "Paramount Press Express",
 "Passionate In Marketing",
 "Patch",
@@ -4328,6 +4340,7 @@
 "Raw Story",
 "Reader's Digest",
 "Realscreen",
+"Realtor.com",
 "Realty Plus Magazine",
 "Red Bull",
 "Red Carpet Fashion Awards",
@@ -4833,6 +4846,7 @@
 "evo India",
 "fashion headline",
 "fenaco",
+"finance.biggo.com",
 "franchisetimes.com",
 "guampdn.com",
 "hensoldt",
