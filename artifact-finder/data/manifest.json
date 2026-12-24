@@ -1,62 +1,62 @@
 {
-"updated": "2026-12-23",
-"total": 76769,
-"images": 22367,
+"updated": "2026-12-24",
+"total": 77106,
+"images": 22596,
 "shards": {
 "2027": {
 "img": 7
 },
 "2026-12": {
-"img": 6170,
-"txt": 3381
+"img": 6403,
+"txt": 3445
 },
 "2026-11": {
-"img": 2024,
-"txt": 2447
+"img": 2020,
+"txt": 2448
 },
 "2026-10": {
 "img": 1489,
-"txt": 1908
+"txt": 1905
 },
 "2026-09": {
 "img": 1197,
-"txt": 1831
+"txt": 1837
 },
 "2026-08": {
 "img": 1008,
-"txt": 1362
+"txt": 1364
 },
 "2026-07": {
 "img": 956,
-"txt": 1582
+"txt": 1584
 },
 "2026-06": {
 "img": 901,
-"txt": 1899
+"txt": 1900
 },
 "2026-05": {
 "img": 796,
-"txt": 1648
+"txt": 1652
 },
 "2026-04": {
 "img": 811,
-"txt": 1541
+"txt": 1539
 },
 "2026-03": {
 "img": 552,
-"txt": 1618
+"txt": 1619
 },
 "2026-02": {
 "img": 450,
-"txt": 1495
+"txt": 1500
 },
 "2026-01": {
 "img": 349,
 "txt": 1356
 },
 "2025": {
-"img": 2791,
-"txt": 5451
+"img": 2790,
+"txt": 5452
 },
 "2024": {
 "img": 950,
@@ -67,43 +67,43 @@
 "img": 402
 },
 "2022": {
-"txt": 4535,
+"txt": 4538,
 "img": 440
 },
 "2021": {
 "img": 240,
-"txt": 4127
+"txt": 4130
 },
 "2020": {
-"txt": 3146,
+"txt": 3149,
 "img": 126
 },
 "2019": {
-"txt": 3028,
+"txt": 3034,
 "img": 99
 },
 "2018": {
-"txt": 714,
+"txt": 716,
 "img": 114
 },
 "2017": {
-"txt": 777,
+"txt": 778,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 351
+"txt": 352
 },
 "2015": {
-"txt": 241,
+"txt": 242,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 231
+"txt": 234
 },
 "2013": {
-"txt": 123,
+"txt": 124,
 "img": 13
 },
 "2012": {
@@ -112,10 +112,10 @@
 },
 "2011": {
 "img": 30,
-"txt": 37
+"txt": 39
 },
 "0000": {
-"img": 13,
+"img": 14,
 "txt": 76
 }
 },
@@ -220,8 +220,53 @@
 "WizzAd Plus",
 "YouGov",
 "bandt.com.au",
-"eMarketer",
-"ecommercenews.co.nz"
+"eMarketer"
+],
+"Design": [
+"AIGA Eye on Design",
+"Abduzeedo",
+"BP&O - Branding, Packaging and Opinion",
+"Behance",
+"Behance Help Center",
+"Booooooom",
+"Brandingmag",
+"Colossal",
+"Communication Arts",
+"Creative Bloq",
+"Creative Review",
+"DIELINE",
+"Datawrapper",
+"Design Milk",
+"Design Week",
+"Designboom",
+"Dezeen",
+"FlowingData",
+"Fubiz Media",
+"Identity Designed",
+"Ignant",
+"Information is Beautiful",
+"Inspiration Grid",
+"It's Nice That",
+"Logo Design Love",
+"Mindsparkle Mag",
+"Nielsen Norman Group",
+"PRINT",
+"Packaging Of The World",
+"Packaging of the World",
+"Sidebar",
+"Smashing Magazine",
+"The Brand Identity",
+"The Dieline",
+"The Pudding",
+"Typewolf",
+"UX Collective",
+"UnderConsideration LLC",
+"Wallpaper*",
+"Yanko Design",
+"fontsinuse.com",
+"store.wallpaper.com",
+"wallpaper.com",
+"www.wallpaper.com"
 ],
 "Publications": [
 "ADWEEK",
@@ -278,52 +323,6 @@
 "shots Out of the Box",
 "shots Unsigned",
 "shots.net"
-],
-"Design": [
-"AIGA Eye on Design",
-"Abduzeedo",
-"BP&O - Branding, Packaging and Opinion",
-"Behance",
-"Behance Help Center",
-"Booooooom",
-"Brandingmag",
-"Colossal",
-"Communication Arts",
-"Creative Bloq",
-"Creative Review",
-"DIELINE",
-"Datawrapper",
-"Design Milk",
-"Design Week",
-"Designboom",
-"Dezeen",
-"FlowingData",
-"Fubiz Media",
-"Identity Designed",
-"Ignant",
-"Information is Beautiful",
-"Inspiration Grid",
-"It's Nice That",
-"Logo Design Love",
-"Mindsparkle Mag",
-"Nielsen Norman Group",
-"PRINT",
-"Packaging Of The World",
-"Packaging of the World",
-"Sidebar",
-"Smashing Magazine",
-"The Brand Identity",
-"The Dieline",
-"The Pudding",
-"Typewolf",
-"UX Collective",
-"UnderConsideration LLC",
-"Wallpaper*",
-"Yanko Design",
-"fontsinuse.com",
-"store.wallpaper.com",
-"wallpaper.com",
-"www.wallpaper.com"
 ],
 "Campaigns": [
 "2 News Oklahoma KJRH Tulsa",
@@ -760,7 +759,6 @@
 "FirstShowing.net",
 "Firstpost",
 "Flight Hacks",
-"Florida Today",
 "Food & Beverage Magazine",
 "Food & Wine",
 "Food Business Middle East & Africa",
@@ -773,6 +771,7 @@
 "Food and Drink Technology",
 "FoodNavigator.com",
 "FoodTechBiz",
+"Foodmarket",
 "Forbes",
 "Forbes India",
 "Fordham Now",
@@ -811,7 +810,6 @@
 "Glam Adelaide",
 "Glamour South Africa",
 "Glamour UK",
-"Global Advisory Experts",
 "Global Coffee Report",
 "Global Dating Insights",
 "Global Drinks Intel",
@@ -830,6 +828,7 @@
 "Grocery Gazette",
 "Grocery Trader",
 "Gulf Business",
+"GuruFocus",
 "HBS Dealer",
 "HOLA",
 "HOTELSMag.com",
@@ -1015,6 +1014,7 @@
 "Marketing-Interactive",
 "Marketing.ie",
 "Marketing4eCommerce",
+"Marketplace.org",
 "Marks & Spencer",
 "Mashable",
 "Mashed",
@@ -1326,6 +1326,7 @@
 "SecurityBrief UK",
 "Seeking Alpha",
 "Semrush",
+"Shaw Local",
 "Sherwood News",
 "Ship & Bunker",
 "Shopify",
@@ -1414,13 +1415,13 @@
 "Taste of Country",
 "Tatler Asia",
 "Tbreak UAE",
-"Tea & Coffee Trade Journal",
 "Tech Edition",
 "Tech Times",
 "Tech Xplore",
 "Tech.eu",
 "TechAfrica News",
 "TechBullion",
+"TechCabal",
 "TechCrunch",
 "TechSpot",
 "Techarenan News",
@@ -1520,6 +1521,7 @@
 "The Shelby Report",
 "The Shorty Awards",
 "The Siasat Daily",
+"The Source Magazine",
 "The Spirits Business",
 "The Standard",
 "The Star",
@@ -1587,6 +1589,7 @@
 "Twin Cities Business",
 "Twitch Blog",
 "U.S. Bank",
+"U.S. Chamber of Commerce",
 "UKinbound",
 "UMN News",
 "UNILAD Tech",
@@ -1636,7 +1639,6 @@
 "WHP Global",
 "WKRC",
 "WKYC",
-"WKYT",
 "WREG.com",
 "WSET",
 "WSJ",
@@ -1710,7 +1712,6 @@
 "evo India",
 "fashionunited.uk",
 "finance.biggo.com",
-"foodmarket.com",
 "fox56.com",
 "freeyork",
 "fremantlefc.com.au",
@@ -1920,7 +1921,6 @@
 "Careers360",
 "Carsales",
 "ChannelLife Australia",
-"ChannelNews.com.au",
 "Charter Communications",
 "Chosunbiz",
 "Cisco Blogs",
@@ -2144,6 +2144,7 @@
 "Notebookcheck",
 "OS X Daily",
 "OfficeChai",
+"Okoone",
 "Ole Miss Athletics",
 "One Page Love",
 "OpenAI",
@@ -2371,6 +2372,7 @@
 "autoevolution",
 "blog.google",
 "cases.media",
+"channelnews.com.au",
 "devmio",
 "digital terminal",
 "eBay Inc.",
@@ -2778,6 +2780,7 @@
 "Ipsos",
 "Irish Examiner",
 "Irish Independent",
+"Irish Tech News",
 "J.P. Morgan Private Bank",
 "JCDecaux UK",
 "JLL",
@@ -2803,6 +2806,7 @@
 "Labs of Latvia",
 "Law.com",
 "Le Guide de l'auto",
+"Legal 500",
 "Like & Subscribe from Natalie Jarvey",
 "LinkedIn",
 "Livemint",
@@ -3175,6 +3179,7 @@
 "dailynews.lk",
 "diginomica",
 "digital terminal",
+"ecommercenews.co.nz",
 "future.com",
 "go.sevenfifty.com",
 "https://marketingreport.one/",
@@ -3422,12 +3427,12 @@
 "Blockonomi",
 "Blocks & Files",
 "Bloody Disgusting",
-"Bloomberg",
 "Bloomberg.com",
 "Boing Boing",
 "Boise Dev",
 "Bold Journey Magazine",
 "Booking.com",
+"Boston Magazine",
 "Boston University",
 "Boston.com",
 "Boutique Hotelier",
@@ -3773,7 +3778,6 @@
 "FinTech Magazine",
 "Financial Express",
 "Fine Books Magazine",
-"Fintech Singapore",
 "Fishfarming expert",
 "Flashpoint.io",
 "Florida Politics",
@@ -4213,7 +4217,6 @@
 "Northampton Chronicle and Echo",
 "Northeastern Global News",
 "Northumbria University",
-"Northwest Sportsman Magazine",
 "Norwich Evening News",
 "Nottingham Post",
 "Novinite.com",
