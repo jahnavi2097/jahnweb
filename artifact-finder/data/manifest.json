@@ -1,50 +1,50 @@
 {
-"updated": "2026-12-25",
-"total": 77404,
-"images": 22730,
+"updated": "2026-12-26",
+"total": 77590,
+"images": 22810,
 "shards": {
 "2027": {
 "img": 7
 },
 "2026-12": {
-"img": 6529,
-"txt": 3502
+"img": 6609,
+"txt": 3536
 },
 "2026-11": {
 "img": 2020,
-"txt": 2480
+"txt": 2485
 },
 "2026-10": {
 "img": 1487,
-"txt": 1909
+"txt": 1917
 },
 "2026-09": {
 "img": 1197,
-"txt": 1841
+"txt": 1847
 },
 "2026-08": {
 "img": 1008,
-"txt": 1368
+"txt": 1371
 },
 "2026-07": {
 "img": 956,
-"txt": 1588
+"txt": 1592
 },
 "2026-06": {
 "img": 901,
-"txt": 1905
+"txt": 1907
 },
 "2026-05": {
 "img": 796,
-"txt": 1660
+"txt": 1663
 },
 "2026-04": {
 "img": 811,
-"txt": 1541
+"txt": 1542
 },
 "2026-03": {
 "img": 552,
-"txt": 1622
+"txt": 1626
 },
 "2026-02": {
 "img": 460,
@@ -56,14 +56,14 @@
 },
 "2025": {
 "img": 2790,
-"txt": 5455
+"txt": 5456
 },
 "2024": {
 "img": 950,
-"txt": 4851
+"txt": 4853
 },
 "2023": {
-"txt": 4594,
+"txt": 4595,
 "img": 402
 },
 "2022": {
@@ -72,38 +72,38 @@
 },
 "2021": {
 "img": 240,
-"txt": 4131
+"txt": 4132
 },
 "2020": {
-"txt": 3155,
+"txt": 3161,
 "img": 126
 },
 "2019": {
-"txt": 3037,
+"txt": 3040,
 "img": 99
 },
 "2018": {
-"txt": 719,
+"txt": 723,
 "img": 114
 },
 "2017": {
-"txt": 784,
+"txt": 790,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 353
+"txt": 359
 },
 "2015": {
-"txt": 243,
+"txt": 244,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 236
+"txt": 238
 },
 "2013": {
-"txt": 127,
+"txt": 129,
 "img": 13
 },
 "2012": {
@@ -112,7 +112,7 @@
 },
 "2011": {
 "img": 30,
-"txt": 39
+"txt": 40
 },
 "0000": {
 "img": 14,
@@ -221,6 +221,108 @@
 "YouGov",
 "bandt.com.au",
 "eMarketer"
+],
+"Publications": [
+"ADWEEK",
+"Ad Age",
+"AdExchanger",
+"Ads of the World",
+"Adweek",
+"BBC Business",
+"BoF Insights",
+"Campaign",
+"Campaign US",
+"CampaignUs",
+"Creative Boom",
+"DIELINE",
+"Digiday",
+"Fashionista",
+"Fast Company",
+"Glossy",
+"Guardian Advertising",
+"Guardian Media",
+"Highsnobiety",
+"Hypebeast",
+"Inc",
+"LBB - Little Black Book",
+"Little Black Book | LBBOnline",
+"Marketing Brew",
+"Marketing Dive",
+"Marketing Week",
+"Modern Retail",
+"Muse by Clio",
+"NYT Business",
+"NYT Style",
+"Nieman Lab",
+"PR 360",
+"PRWeek",
+"PRWeek Measurement Conference",
+"Rest of World",
+"Retail Brew",
+"Retail Dive",
+"Shots",
+"Sifted",
+"Social Media Today",
+"TechCrunch",
+"The Business of Fashion",
+"The Drum",
+"The Drum Labs",
+"The Studio by Creative Boom",
+"The Verge",
+"Vogue",
+"WWD",
+"Wired",
+"products.shots.net",
+"shots Awards",
+"shots Out of the Box",
+"shots Unsigned",
+"shots.net"
+],
+"Design": [
+"AIGA Eye on Design",
+"Abduzeedo",
+"BP&O - Branding, Packaging and Opinion",
+"Behance",
+"Behance Help Center",
+"Booooooom",
+"Brandingmag",
+"Colossal",
+"Communication Arts",
+"Creative Bloq",
+"Creative Review",
+"DIELINE",
+"Datawrapper",
+"Design Milk",
+"Design Week",
+"Designboom",
+"Dezeen",
+"FlowingData",
+"Fubiz Media",
+"Identity Designed",
+"Ignant",
+"Information is Beautiful",
+"Inspiration Grid",
+"It's Nice That",
+"Logo Design Love",
+"Mindsparkle Mag",
+"Nielsen Norman Group",
+"PRINT",
+"Packaging Of The World",
+"Packaging of the World",
+"Sidebar",
+"Smashing Magazine",
+"The Brand Identity",
+"The Dieline",
+"The Pudding",
+"Typewolf",
+"UX Collective",
+"UnderConsideration LLC",
+"Wallpaper*",
+"Yanko Design",
+"fontsinuse.com",
+"store.wallpaper.com",
+"wallpaper.com",
+"www.wallpaper.com"
 ],
 "UI": [
 "24-7PressRelease.com",
@@ -648,6 +750,7 @@
 "Tearsheet",
 "Tech Build Africa",
 "Tech Mahindra",
+"Tech Review Africa",
 "Tech Times",
 "TechCabal",
 "TechCrunch",
@@ -827,112 +930,11 @@
 "yespress.io",
 "Хабр",
 "وكالة الأنباء السعودية",
+"وكالة الانباء الاردنية",
 "株式会社エクサウィザーズ",
 "디자인 나침반",
 "아시아경제",
 "헤럴드경제"
-],
-"Design": [
-"AIGA Eye on Design",
-"Abduzeedo",
-"BP&O - Branding, Packaging and Opinion",
-"Behance",
-"Behance Help Center",
-"Booooooom",
-"Brandingmag",
-"Colossal",
-"Communication Arts",
-"Creative Bloq",
-"Creative Review",
-"DIELINE",
-"Datawrapper",
-"Design Milk",
-"Design Week",
-"Designboom",
-"Dezeen",
-"FlowingData",
-"Fubiz Media",
-"Identity Designed",
-"Ignant",
-"Information is Beautiful",
-"Inspiration Grid",
-"It's Nice That",
-"Logo Design Love",
-"Mindsparkle Mag",
-"Nielsen Norman Group",
-"PRINT",
-"Packaging Of The World",
-"Packaging of the World",
-"Sidebar",
-"Smashing Magazine",
-"The Brand Identity",
-"The Dieline",
-"The Pudding",
-"Typewolf",
-"UX Collective",
-"UnderConsideration LLC",
-"Wallpaper*",
-"Yanko Design",
-"fontsinuse.com",
-"store.wallpaper.com",
-"wallpaper.com",
-"www.wallpaper.com"
-],
-"Publications": [
-"ADWEEK",
-"Ad Age",
-"AdExchanger",
-"Ads of the World",
-"Adweek",
-"BBC Business",
-"BoF Insights",
-"Campaign",
-"Campaign US",
-"CampaignUs",
-"Creative Boom",
-"DIELINE",
-"Digiday",
-"Fashionista",
-"Fast Company",
-"Glossy",
-"Guardian Advertising",
-"Guardian Media",
-"Highsnobiety",
-"Hypebeast",
-"Inc",
-"LBB - Little Black Book",
-"Little Black Book | LBBOnline",
-"Marketing Brew",
-"Marketing Dive",
-"Marketing Week",
-"Modern Retail",
-"Muse by Clio",
-"NYT Business",
-"NYT Style",
-"Nieman Lab",
-"PR 360",
-"PRWeek",
-"PRWeek Measurement Conference",
-"Rest of World",
-"Retail Brew",
-"Retail Dive",
-"Shots",
-"Sifted",
-"Social Media Today",
-"TechCrunch",
-"The Business of Fashion",
-"The Drum",
-"The Drum Labs",
-"The Studio by Creative Boom",
-"The Verge",
-"Vogue",
-"WWD",
-"Wired",
-"products.shots.net",
-"shots Awards",
-"shots Out of the Box",
-"shots Unsigned",
-"shots.net"
 ],
 "Culture": [
 "Ben Evans",
@@ -1022,7 +1024,6 @@
 "Beicio Cymru",
 "BellaNaija",
 "Benzinga",
-"BigGo Finance",
 "Bike Rider Magazine",
 "Bizcommunity",
 "Bloomberg",
@@ -1131,7 +1132,6 @@
 "Creative Salon",
 "Crowell & Moring LLP",
 "Crypto Briefing",
-"Customer Experience Dive",
 "CustomerThink",
 "Daily FT",
 "Daily Mail",
@@ -1298,6 +1298,7 @@
 "Journalism UK",
 "KARV Tech Insider",
 "KTPL Blog",
+"KU News",
 "Kantar",
 "Kantar MONITOR",
 "Kantar Norge",
@@ -1691,6 +1692,7 @@
 "diginomica",
 "digital terminal",
 "ecommercenews.co.nz",
+"finance.biggo.com",
 "future.com",
 "go.sevenfifty.com",
 "https://marketingreport.one/",
@@ -1864,7 +1866,6 @@
 "BakeryAndSnacks.com",
 "Baller Alert",
 "Baltimore Sun",
-"Bar and Bench",
 "Bdaily",
 "Beauty Independent",
 "Beauty Packaging",
@@ -1879,6 +1880,7 @@
 "Beverage Information Group",
 "BikeWale",
 "Billboard",
+"Bilyonaryo Business",
 "Bioengineer.org",
 "Bitdefender",
 "BizBash",
@@ -1948,6 +1950,7 @@
 "CSRwire",
 "CT Mirror",
 "CTPost",
+"CTech",
 "CX Dive",
 "CX Network",
 "CX Today",
@@ -2108,7 +2111,6 @@
 "ECR",
 "EDO, Inc.",
 "EE Newsroom",
-"EIN News",
 "EIN Presswire",
 "EL PAÍS English",
 "ESET",
@@ -2200,7 +2202,6 @@
 "Food and Drink Technology",
 "FoodNavigator.com",
 "FoodTechBiz",
-"Foodmarket",
 "Forbes",
 "Forbes India",
 "Fordham Now",
@@ -2580,7 +2581,6 @@
 "OpenAI",
 "Optometry Times",
 "Orlando Sentinel",
-"Oura Ring",
 "Outdoor Sportswire",
 "OutdoorHub",
 "Outlook Business",
@@ -2957,7 +2957,6 @@
 "The Spirits Business",
 "The Standard",
 "The Star",
-"The Star, Kenya",
 "The State News",
 "The Stockton Record",
 "The Straits Times",
@@ -3143,8 +3142,10 @@
 "ecommercenews.com.au",
 "entrepreneur.com",
 "evo India",
+"exchangewire.com",
 "fashionunited.uk",
 "finance.biggo.com",
+"foodmarket.com",
 "fox56.com",
 "freeyork",
 "fremantlefc.com.au",
@@ -3186,6 +3187,7 @@
 "nss sports",
 "oregonbusiness.com",
 "outdoormagazine.it",
+"packaging journal",
 "primetimer.com",
 "qz.com",
 "reflector.com",
@@ -3203,6 +3205,7 @@
 "the Electrical Distributor magazine",
 "the packman",
 "the-spin-off.com",
+"the-star.co.ke",
 "thecurrent.com",
 "thehustle.co",
 "thekeyword.co",
@@ -3426,7 +3429,7 @@
 "Big Furniture Group",
 "BigGo Finance",
 "Billboard",
-"Bilt Rewards",
+"Bilt Newsroom",
 "Biometric Update",
 "Birmingham Live",
 "Bisnow",
@@ -4855,6 +4858,7 @@
 "blog.google",
 "blue News",
 "bmwblog",
+"crn.com",
 "demandgenreport.com",
 "detpress.com",
 "domain-b.com",
