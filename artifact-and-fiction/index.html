@@ -397,7 +397,7 @@ kbd{font:12px var(--sans);border:1px solid #c8ccd1;border-bottom-width:2px;borde
     <h3>How to move around</h3>
     <p>Drag the background to pan; pinch or use + and − to zoom. Drag frames anywhere. Click a frame to see it large, then use the arrow keys to walk through the results in order. Press / to jump back to the search field.</p>
     <h3>Sources and credits</h3>
-    <p class="sm">Images: Wikimedia Commons featured and quality images, each with its creator and license; The Metropolitan Museum of Art, the Art Institute of Chicago, the Cleveland Museum of Art and the Rijksmuseum (public-domain and CC0 works only); the Wellcome Collection (public-domain and openly licensed works only); the Victoria and Albert Museum (images used under its non-commercial terms); Library of Congress maps. Text: Wikipedia and Wiktionary, CC BY-SA 4.0. Dictionary pages: Webster's Revised Unabridged Dictionary (1913), public domain, via Project Gutenberg. Word associations: Datamuse.</p>
+    <p class="sm">Images: Wikimedia Commons featured and quality images, each with its creator and license; The Metropolitan Museum of Art, the Art Institute of Chicago, the Cleveland Museum of Art and the Rijksmuseum (public-domain and CC0 works only); the Wellcome Collection (public-domain and openly licensed works only); the Victoria and Albert Museum (images used under its non-commercial terms); Library of Congress maps; Are.na, images saved by designers and artists to their boards (rights stay with each original owner, and every image links to where it came from). Text: Wikipedia and Wiktionary, CC BY-SA 4.0. Dictionary pages: Webster's Revised Unabridged Dictionary (1913), public domain, via Project Gutenberg. Word associations: Datamuse.</p>
     <p class="sm">A personal, non-commercial project. Photographs of identifiable people, and images or words about violence, war, politics, sex and other charged subjects, are filtered out. Filters aren't perfect: if you see something that shouldn't be here, or something here is yours and you'd like it removed, <a href="https://github.com/jahnavi2097/jahnweb/issues/new" target="_blank" rel="noopener">say so on GitHub</a> and it will come down.</p>
   </div></div>
 </div>
@@ -490,7 +490,7 @@ const W=new Map();
 let pins=store.get('pins',{}),pairs=[],mode='orbit',query='',dialV=store.get('dial',25),pool=[],zTop=10,searchSeq=0;
 const SOURCES=[
  {id:'commons',name:'Wikimedia Commons',on:true,n:0},{id:'wikipedia',name:'Wikipedia',on:true,n:0},{id:'wiktionary',name:'Wiktionary',on:true,n:0},{id:'webster',name:"Webster's dictionary, 1913",on:true,n:0},
- {id:'met',name:'The Metropolitan Museum of Art',on:true,n:0},{id:'aic',name:'Art Institute of Chicago',on:true,n:0},{id:'cma',name:'Cleveland Museum of Art',on:true,n:0},{id:'loc',name:'Library of Congress maps',on:true,n:0},{id:'rijks',name:'Rijksmuseum',on:true,n:0},{id:'wellcome',name:'Wellcome Collection',on:true,n:0},{id:'vam',name:'Victoria and Albert Museum',on:true,n:0}];
+ {id:'met',name:'The Metropolitan Museum of Art',on:true,n:0},{id:'aic',name:'Art Institute of Chicago',on:true,n:0},{id:'cma',name:'Cleveland Museum of Art',on:true,n:0},{id:'loc',name:'Library of Congress maps',on:true,n:0},{id:'rijks',name:'Rijksmuseum',on:true,n:0},{id:'wellcome',name:'Wellcome Collection',on:true,n:0},{id:'vam',name:'Victoria and Albert Museum',on:true,n:0},{id:'arena',name:'Are.na',on:true,n:0}];
 const savedSrc=store.get('src',{});SOURCES.forEach(s=>{if(s.id in savedSrc)s.on=savedSrc[s.id]});
 const srcOn=id=>SOURCES.find(s=>s.id===id).on;
 const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`};applyCam();
@@ -615,6 +615,16 @@ async function vam(q,n){
 }
 let ldActive=0;const ldQ=[];const ld=u=>new Promise((res,rej)=>{const run=()=>{ldActive++;fetchJSON(u,8000).then(res,rej).finally(()=>{ldActive--;const n=ldQ.shift();n&&n()})};ldActive<4?run():ldQ.push(run)});
 const enName=d=>{const ns=(d.identified_by||[]).filter(x=>x.type==='Name');const en=ns.find(x=>(x.language||[]).some(l=>/english|300388277/i.test(JSON.stringify(l))))||ns[0];return en?String(en.content||''):''};
+// Are.na: images that designers and artists have saved to their boards. Free search API, no key. Rights stay with the original owner.
+async function arena(q,n){
+  const r=await fetchJSON(`https://api.are.na/v2/search?q=${encodeURIComponent(q)}&per=${n}`,8000);
+  return (r.blocks||[]).map(b=>{if(!(b&&b.image&&/Image|Link/.test(b.class||'')))return null;
+    const img=b.image||{},s=safeUrl(img.display?.url||img.thumb?.url),L=safeUrl(img.large?.url||img.display?.url||s);if(!s)return null;
+    const src=b.source||{},prov=String(src.provider?.name||'').slice(0,60),t=(b.title||b.generated_title||src.title||'Untitled').slice(0,140);
+    if(!okImage([t,b.description||'',src.title||''].join(' '),true))return null;
+    const w=img.original?.width||img.display?.width,h=img.original?.height||img.display?.height;
+    return mk({id:'ar'+b.id,k:'picture',src:'Are.na',t,c:t,a:b.user?.full_name?'Saved by '+String(b.user.full_name).slice(0,50):'',l:prov?'Rights: '+prov:'Rights: original owner',u:safeUrl(src.url)||`https://www.are.na/block/${b.id}`,s,L,r:w&&h?w/h:0})}).filter(Boolean);
+}
 async function rijks(q,n){
   const s=await fetchJSON(`https://data.rijksmuseum.nl/search/collection?title=${encodeURIComponent(q)}&imageAvailable=true`);
   const ids=(s.orderedItems||[]).map(x=>x.id).filter(u=>/^https:\/\/id\.rijksmuseum\.nl\/\d+$/.test(u)).slice(0,n);
@@ -635,7 +645,7 @@ async function live(q,assoc,k){
   const coreWord=core?(q.toLowerCase().split(/[^a-zà-ÿ0-9-]+/).find(w=>stem(w)===core)||core):null;
   add('commons',commons(q,50,'bitmap','picture'),1,q);add('wikipedia',wikipedia(q),.75,q);add('wiktionary',wiktionary(T.length<=2?q.trim():coreWord),1.2,q);
   if(multi){add('commons',commons(coreWord,30,'bitmap','picture'),.8,'q:'+coreWord);add('met',met(coreWord,10),.75,'q:'+coreWord);add('aic',aic(coreWord,12),.75,'q:'+coreWord);add('rijks',rijks(coreWord,5),.75,'q:'+coreWord)}
-  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,6),.85,q);add('rijks',rijks(q,9),.95,q);add('wellcome',wellcome(q,24),.85,q);add('vam',vam(q,18),.9,q);
+  add('met',met(q,16),.95,q);add('aic',aic(q,20),.95,q);add('cma',cma(q,14),.9,q);add('loc',loc(q,6),.85,q);add('rijks',rijks(q,9),.95,q);add('wellcome',wellcome(q,24),.85,q);add('vam',vam(q,18),.9,q);add('arena',arena(q,24),.85,q);
   if(assoc.length)assoc.slice(0,k>=7?3:2).forEach(a=>{add('commons',commons(a.t,14,'bitmap','picture'),.6*a.w,a.t);add('cma',cma(a.t,6),.5*a.w,a.t)});
   const finish=res=>{res.forEach(x=>{const isQ=x.tag===q||String(x.tag).startsWith('q:');const ts=stem(x.tag);x.r=x.r.filter(it=>x.src==='wiktionary'||(isQ?T.some(t=>it.st.has(t)):it.st.has(ts)))});
   SOURCES.forEach(s=>s.n=0);res.forEach(({src,r})=>{SOURCES.find(s=>s.id===src).n+=r.length});return res};
@@ -649,7 +659,7 @@ async function settleImages(items,ms=3500){
 }
 
 /* ---------- ranking ---------- */
-const PRIOR={'The Met':1,'Art Institute of Chicago':1,'Cleveland Museum of Art':1,'Rijksmuseum':1,'Victoria and Albert Museum':.97,'Wellcome Collection':.95,'Wikimedia Commons':.92,'Library of Congress':.88,'Wikipedia':.8,'Wiktionary':1};
+const PRIOR={'The Met':1,'Art Institute of Chicago':1,'Cleveland Museum of Art':1,'Rijksmuseum':1,'Victoria and Albert Museum':.97,'Wellcome Collection':.95,'Are.na':.9,'Wikimedia Commons':.92,'Library of Congress':.88,'Wikipedia':.8,'Wiktionary':1};
 const toks=t=>String(t||'').toLowerCase().split(/[^a-zà-ÿ0-9-]+/).filter(Boolean);
 const jac=(a,b)=>{if(!a.size||!b.size)return 0;let n=0;a.forEach(x=>{if(b.has(x))n++});return n/(a.size+b.size-n)};
 function rank(q,k,assoc,liveRes){
