@@ -1,73 +1,73 @@
 {
-"updated": "2026-12-28",
-"total": 78120,
-"images": 23131,
+"updated": "2026-12-29",
+"total": 78448,
+"images": 23308,
 "shards": {
 "2027": {
 "img": 7
 },
 "2026-12": {
-"img": 6927,
-"txt": 3621
+"img": 7104,
+"txt": 3684
 },
 "2026-11": {
 "img": 2020,
-"txt": 2492
+"txt": 2495
 },
 "2026-10": {
 "img": 1487,
-"txt": 1925
+"txt": 1928
 },
 "2026-09": {
 "img": 1197,
-"txt": 1859
+"txt": 1864
 },
 "2026-08": {
 "img": 1010,
-"txt": 1375
+"txt": 1379
 },
 "2026-07": {
 "img": 956,
-"txt": 1601
+"txt": 1607
 },
 "2026-06": {
 "img": 901,
-"txt": 1910
+"txt": 1915
 },
 "2026-05": {
 "img": 796,
-"txt": 1668
+"txt": 1673
 },
 "2026-04": {
 "img": 811,
-"txt": 1544
+"txt": 1547
 },
 "2026-03": {
 "img": 552,
-"txt": 1627
+"txt": 1631
 },
 "2026-02": {
 "img": 460,
-"txt": 1504
+"txt": 1505
 },
 "2026-01": {
 "img": 349,
-"txt": 1361
+"txt": 1362
 },
 "2025": {
 "img": 2790,
-"txt": 5461
+"txt": 5467
 },
 "2024": {
 "img": 950,
-"txt": 4858
+"txt": 4863
 },
 "2023": {
 "txt": 4598,
 "img": 402
 },
 "2022": {
-"txt": 4542,
+"txt": 4541,
 "img": 440
 },
 "2021": {
@@ -75,35 +75,35 @@
 "txt": 4140
 },
 "2020": {
-"txt": 3163,
+"txt": 3165,
 "img": 126
 },
 "2019": {
-"txt": 3043,
+"txt": 3044,
 "img": 99
 },
 "2018": {
-"txt": 730,
+"txt": 739,
 "img": 114
 },
 "2017": {
-"txt": 798,
+"txt": 801,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 362
+"txt": 368
 },
 "2015": {
-"txt": 250,
+"txt": 255,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 247
+"txt": 255
 },
 "2013": {
-"txt": 131,
+"txt": 135,
 "img": 13
 },
 "2012": {
@@ -223,52 +223,6 @@
 "bandt.com.au",
 "eMarketer"
 ],
-"Design": [
-"AIGA Eye on Design",
-"Abduzeedo",
-"BP&O - Branding, Packaging and Opinion",
-"Behance",
-"Behance Help Center",
-"Booooooom",
-"Brandingmag",
-"Colossal",
-"Communication Arts",
-"Creative Bloq",
-"Creative Review",
-"DIELINE",
-"Datawrapper",
-"Design Milk",
-"Design Week",
-"Designboom",
-"Dezeen",
-"FlowingData",
-"Fubiz Media",
-"Identity Designed",
-"Ignant",
-"Information is Beautiful",
-"Inspiration Grid",
-"It's Nice That",
-"Logo Design Love",
-"Mindsparkle Mag",
-"Nielsen Norman Group",
-"PRINT",
-"Packaging Of The World",
-"Packaging of the World",
-"Sidebar",
-"Smashing Magazine",
-"The Brand Identity",
-"The Dieline",
-"The Pudding",
-"Typewolf",
-"UX Collective",
-"UnderConsideration LLC",
-"Wallpaper*",
-"Yanko Design",
-"fontsinuse.com",
-"store.wallpaper.com",
-"wallpaper.com",
-"www.wallpaper.com"
-],
 "Publications": [
 "ADWEEK",
 "Ad Age",
@@ -324,6 +278,52 @@
 "shots Out of the Box",
 "shots Unsigned",
 "shots.net"
+],
+"Design": [
+"AIGA Eye on Design",
+"Abduzeedo",
+"BP&O - Branding, Packaging and Opinion",
+"Behance",
+"Behance Help Center",
+"Booooooom",
+"Brandingmag",
+"Colossal",
+"Communication Arts",
+"Creative Bloq",
+"Creative Review",
+"DIELINE",
+"Datawrapper",
+"Design Milk",
+"Design Week",
+"Designboom",
+"Dezeen",
+"FlowingData",
+"Fubiz Media",
+"Identity Designed",
+"Ignant",
+"Information is Beautiful",
+"Inspiration Grid",
+"It's Nice That",
+"Logo Design Love",
+"Mindsparkle Mag",
+"Nielsen Norman Group",
+"PRINT",
+"Packaging Of The World",
+"Packaging of the World",
+"Sidebar",
+"Smashing Magazine",
+"The Brand Identity",
+"The Dieline",
+"The Pudding",
+"Typewolf",
+"UX Collective",
+"UnderConsideration LLC",
+"Wallpaper*",
+"Yanko Design",
+"fontsinuse.com",
+"store.wallpaper.com",
+"wallpaper.com",
+"www.wallpaper.com"
 ],
 "Campaigns": [
 "2 News Oklahoma KJRH Tulsa",
@@ -443,6 +443,7 @@
 "Beauty Independent",
 "Beauty Packaging",
 "BeautyMatter",
+"Belfast News Letter",
 "Bell Media",
 "BellaNaija",
 "Bergen Record",
@@ -1521,7 +1522,6 @@
 "The Points Guy",
 "The Present Age | Parker Molloy",
 "The Register-Guard",
-"The Retail Jeweller India",
 "The Root",
 "The Shelby Report",
 "The Shorty Awards",
@@ -1826,6 +1826,7 @@
 "yespress.io",
 "Škoda Storyboard",
 "資生堂 企業情報",
+"동아일보",
 "디자인 나침반",
 "매일경제",
 "아시아경제"
@@ -1859,6 +1860,7 @@
 "Android Authority",
 "Android Central",
 "Android Developers Blog",
+"Android Headlines",
 "Android Police",
 "Anthropic",
 "AnyMind Group",
@@ -1938,7 +1940,6 @@
 "Cisco Newsroom",
 "Codrops",
 "Coin Bureau",
-"CoinEx",
 "Coinbase",
 "Coingecko",
 "College Mentor",
@@ -2026,7 +2027,6 @@
 "Geek Vibes Nation",
 "GeeksMint",
 "Geeky Gadgets",
-"Genpact",
 "GitLab",
 "Gizchina.com",
 "Gizmochina",
@@ -2247,6 +2247,7 @@
 "Steady",
 "Storyboard18",
 "StreamTV Insider",
+"Streaming Media",
 "Synopsys",
 "THISDAYLIVE",
 "TODAY.com",
@@ -2923,6 +2924,7 @@
 "East Anglian Daily Times",
 "Eater Atlanta",
 "Edify Edmonton",
+"Education News Canada",
 "Edward Russell | Substack",
 "Egypt Independent",
 "Egyptian Gazette",
@@ -3281,6 +3283,7 @@
 "Macau Business",
 "Machine Maker",
 "Magazyn WhiteMAD",
+"Mail & Guardian",
 "Malala Fund",
 "Manchester Evening News",
 "Manila Bulletin",
@@ -3352,6 +3355,7 @@
 "Modern Retail",
 "Monaco Life",
 "Moneycontrol.com",
+"Mongabay",
 "Monocle",
 "Monster Children",
 "Montclair Girl",
@@ -3444,6 +3448,7 @@
 "Nubia Magazine!",
 "Nursery World",
 "ODISHA RAY",
+"OK! Magazine USA",
 "OMG! Ubuntu",
 "OMR",
 "OPPO",
@@ -3468,6 +3473,7 @@
 "OrissaPOST",
 "Out Magazine",
 "Outdoor Sportswire",
+"Outsource Accelerator",
 "Overdrive",
 "PBS",
 "PEI Private Equity",
@@ -3869,6 +3875,7 @@
 "The Times-Independent",
 "The Trace",
 "The Trade Desk",
+"The Tribune",
 "The University of Melbourne",
 "The Verge",
 "The Walkley Foundation",
@@ -4101,12 +4108,10 @@
 "media-marketing.com",
 "nationalenquirer.com",
 "nationaljeweler.com",
-"news - Mongabay",
 "nss magazine",
 "nu.com",
 "nylon.com.sg",
 "observer.com",
-"okmagazine.com",
 "openPR.com",
 "pmexpressng.com",
 "pmg.com",
@@ -4390,6 +4395,7 @@
 "Down To Earth",
 "Drive Tesla Canada",
 "EBRD",
+"EIN Presswire",
 "ERP Today",
 "ESG Today",
 "ET Auto",
@@ -4508,6 +4514,7 @@
 "Inquirer.net",
 "Inside FMCG",
 "InsideEVs",
+"Insideradio.com",
 "Insurance Business",
 "Insurance News",
 "Interfaith America",
