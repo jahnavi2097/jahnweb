@@ -1,30 +1,30 @@
 {
-"updated": "2027-01-01",
-"total": 63925,
-"images": 23842,
+"updated": "2027-01-02",
+"total": 64145,
+"images": 23942,
 "shards": {
 "2027-01": {
-"img": 101,
-"txt": 61
+"img": 202,
+"txt": 140
 },
 "2026": {
-"img": 18114,
-"txt": 7397
+"img": 18113,
+"txt": 7406
 },
 "2025": {
 "img": 2789,
-"txt": 5477
+"txt": 5478
 },
 "2024": {
 "img": 950,
-"txt": 4865
+"txt": 4868
 },
 "2023": {
-"txt": 4605,
+"txt": 4608,
 "img": 402
 },
 "2022": {
-"txt": 4545,
+"txt": 4546,
 "img": 440
 },
 "2021": {
@@ -40,24 +40,24 @@
 "img": 99
 },
 "2018": {
-"txt": 753,
+"txt": 756,
 "img": 114
 },
 "2017": {
-"txt": 816,
+"txt": 822,
 "img": 144
 },
 "2016": {
 "img": 98,
-"txt": 383
+"txt": 386
 },
 "2015": {
-"txt": 265,
+"txt": 268,
 "img": 97
 },
 "2014": {
 "img": 74,
-"txt": 271
+"txt": 280
 },
 "2013": {
 "txt": 136,
@@ -170,12 +170,12 @@
 "Virgin Voyages Cabin for Content Program!",
 "WARC",
 "WGSN",
-"Web In Travel",
 "WizzAd Plus",
 "Yicai Global",
 "YouGov",
 "bandt.com.au",
-"eMarketer"
+"eMarketer",
+"webintravel.com"
 ],
 "Publications": [
 "ADWEEK",
@@ -443,7 +443,6 @@
 "Cannabis Business Times",
 "Cannes Lions",
 "Capital B News",
-"Captive Insurance Times",
 "Carwow",
 "Central Michigan University",
 "Chain Store Age",
@@ -878,6 +877,7 @@
 "OfficeChai",
 "One Mile at a Time",
 "Optometry Times",
+"Orlando City",
 "Orlando Sentinel",
 "Outdoor Sportswire",
 "PAP Magazine",
@@ -1516,6 +1516,7 @@
 "Dribbble",
 "Dribbble Developer",
 "Droid Life",
+"EEJournal",
 "EIN Presswire",
 "ERP Today",
 "ET BrandEquity",
@@ -1565,6 +1566,7 @@
 "Geek Vibes Nation",
 "GeeksMint",
 "Geeky Gadgets",
+"Genpact",
 "GitLab",
 "Gizchina.com",
 "Gizmochina",
@@ -1691,6 +1693,7 @@
 "Nieman Journalism Lab",
 "Nigerian NewsDirect",
 "Nokiamob",
+"Nokiapoweruser",
 "Notebookcheck",
 "OS X Daily",
 "OfficeChai",
@@ -2200,6 +2203,7 @@
 "Dhaka Tribune",
 "Diggit Magazine",
 "Digiday",
+"Digital Boom",
 "Digital Commerce 360",
 "Digital Information World",
 "Digital News Asia",
@@ -2490,6 +2494,7 @@
 "PharmExec.com",
 "Pharmaceutical Executive",
 "Pharmaphorum",
+"Philippine News Agency",
 "PhocusWire",
 "Phys.org",
 "PitchOnnet",
@@ -3941,6 +3946,7 @@
 "The List",
 "The Macau Post Daily",
 "The Maine Wire",
+"The Manila Times",
 "The Media Leader UK",
 "The Media Online",
 "The Mighty. Making health about people.",
